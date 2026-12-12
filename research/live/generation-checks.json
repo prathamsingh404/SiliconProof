@@ -1,0 +1,21 @@
+{
+  "candidate": "d08d2eaab74d21ffadd1752e36f673db20f6ef499302c562b897cd6af9bc839e",
+  "checks": [
+    {
+      "details": {
+        "diagnostics": [
+          "%Error-USEBEFOREDECL: design.sv:14:13: Reference to signal 'next_count' before its declaration (IEEE 1800-2023 6.5)",
+          "                      ... For error description see https://verilator.org/warn/USEBEFOREDECL?v=5.055",
+          "%Error-USEBEFOREDECL: design.sv:16:13: Reference to signal 'next_count' before its declaration (IEEE 1800-2023 6.5)",
+          "%Error-USEBEFOREDECL: design.sv:26:22: Reference to signal 'next_count' before its declaration (IEEE 1800-2023 6.5)",
+          "%Error: Exiting due to 3 error(s)"
+        ],
+        "warnings": []
+      },
+      "stage": "lint",
+      "status": "FAIL"
+    }
+  ],
+  "contract": "f78e78547377d7a0059362914788179d5b5e4776e03270c63b5471861f1001ca",
+  "verified": false
+}
