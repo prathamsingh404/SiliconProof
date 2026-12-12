@@ -13,6 +13,28 @@ from pathlib import Path
 from .core import Record, dump, now
 from .doctor import TOOLS, version
 
+ROAD_DRIVER = """
+from openroad import Tech,Design
+tech=Tech()
+tech.readLiberty('cells.lib')
+tech.readLef('tech.tlef')
+tech.readLef('cells.lef')
+design=Design(tech)
+for line in open('flow.tcl'):
+    print(line.strip(),flush=True)
+    if line.startswith('initialize_floorplan'):
+        from openroad import odb
+        f=design.getFloorplan()
+        f.initFloorplan(odb.Rect(0,0,100000,100000),odb.Rect(5000,6000,95000,94000),f.findSite("unithd"))
+        continue
+    if line.startswith("make_tracks"):
+        f.makeTracks()
+        continue
+    if design.evalTclString('catch {'+line+'} msg') != '0':
+        raise RuntimeError(design.evalTclString('set msg'))
+print('FLOW_COMPLETE')
+"""
+
 
 class ToolResult(Record):
     tool: str
@@ -57,7 +79,8 @@ class Runner:
 
     def run(self, d: Path, argv: list[str]) -> ToolResult:
         tool = argv[0]
-        if tool not in TOOLS or tool == "bwrap":
+        road = argv == ["openroad", "flow.tcl"]
+        if not road and (tool not in TOOLS or tool == "bwrap"):
             raise ValueError("unsupported tool")
         cad = Path(os.environ.get("SP_CAD", "/nonexistent")).resolve()
         begin = now()
@@ -124,15 +147,34 @@ class Runner:
             "C.UTF-8",
         ]
         for f in d.iterdir():
-            if f.suffix in (".sv", ".v", ".ys", ".sby") and f.is_file():
+            if (
+                f.suffix
+                in (".sv", ".v", ".ys", ".sby", ".tcl", ".sdc", ".lib", ".lef", ".tlef")
+                and f.is_file()
+            ):
                 cmd += ["--ro-bind", str(f.resolve()), "/work/" + f.name]
-        cmd += ["--", *argv]
+        if road:
+            cmd += [
+                "--ro-bind",
+                str(Path(os.environ["SP_ROAD"]).resolve()),
+                "/road",
+                "--setenv",
+                "PYTHONPATH",
+                "/road",
+                "--",
+                "/usr/bin/python3",
+                "-P",
+                "-c",
+                ROAD_DRIVER,
+            ]
+        else:
+            cmd += ["--", *argv]
         with (d / out).open("wb") as stdout, (d / err).open("wb") as stderr:
             try:
                 if limit <= 0:
                     status = "TIMEOUT"
                 elif (
-                    not (cad / "bin" / tool).is_file()
+                    (not road and not (cad / "bin" / tool).is_file())
                     or not shutil.which("bwrap")
                     or os.getuid() == 0
                 ):
@@ -176,7 +218,7 @@ class Runner:
             status = "BLOCKED"
         result = ToolResult(
             tool=tool,
-            version=version(tool),
+            version="Python openroad 0.0.1" if road else version(tool),
             argv=argv,
             environment=platform.release() + "/bwrap",
             started=begin,

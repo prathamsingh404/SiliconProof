@@ -142,3 +142,21 @@
 **Research review and unnecessary complexity** — reuse validated SBY miter, avoid another solver wrapper.
 
 **Requirements review and next decision** — Proceed. Investigate open physical flow.
+
+## Milestone 8 • Route a SKY130 counter
+
+**Original objective** — Route a SKY130 counter (§41, phase 8).
+
+**Actual implementation and files modified** — physical.py, runner.py, scripts/sky130.sh, test_physical.py, research/sky130.
+
+**Evidence** — pytest tests/test_physical.py, Yosys dfflibmap and abc, Python OpenROAD 0.0.1.
+
+**Actual results** — 2 passed. Tcl floorplan caused rc139, direct binding worked. Fixed PDN-1032 with Core. Extracted 17 nets, 140 µm², setup 8.89 ns and hold 0.34 ns slack, vectorless 38.7 µW.
+
+**Architecture and correctness review** — 10 ns TT, 0.5 ns IO. DRT-0349 skipped unsupported enclosures. GDS and LVS absent.
+
+**Security review** — pinned library files, read-only Python wheel mount.
+
+**Research review and unnecessary complexity** — [ORFS platform](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/tree/122fe36e0a435d654791eea9ac736360b24ab3b3/flow/platforms/sky130hd), [OpenROAD](https://openroad.readthedocs.io/) local help and SWIG signatures. Raw log preserves upstream spaces.
+
+**Requirements review and next decision** — Proceed. Restrict comparisons to matching conditions.

@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "openroad",
+    "flow.tcl"
+  ],
+  "artifacts": [
+    "cells.lef",
+    "cells.lib",
+    "design.spef",
+    "design.sv",
+    "drc.rpt",
+    "flow.tcl",
+    "map.ys",
+    "mapped.v",
+    "openroad.stderr",
+    "openroad.stdout",
+    "rcx.rules",
+    "routed.def",
+    "routed.v",
+    "tech.tlef",
+    "timing.sdc",
+    "yosys.json",
+    "yosys.stderr",
+    "yosys.stdout"
+  ],
+  "code": 0,
+  "diagnostics": [],
+  "duration": 10.502956316999871,
+  "environment": "6.6.87.2-microsoft-standard-WSL2/bwrap",
+  "execution": "EXITED",
+  "finished": "2026-12-12T13:28:24.017690+00:00",
+  "started": "2026-12-12T13:28:13.514744+00:00",
+  "stderr": "openroad.stderr",
+  "stdout": "openroad.stdout",
+  "timeout": 45.0,
+  "tool": "openroad",
+  "version": "Python openroad 0.0.1"
+}

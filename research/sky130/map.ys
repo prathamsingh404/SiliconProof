@@ -1,0 +1,7 @@
+read_verilog -sv -noautowire design.sv
+synth -top counter -noabc
+dfflibmap -liberty cells.lib
+abc -liberty cells.lib
+clean
+stat -liberty cells.lib
+write_verilog -noattr -noexpr -nodec mapped.v
