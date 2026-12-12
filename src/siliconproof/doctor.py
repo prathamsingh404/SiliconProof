@@ -1,0 +1,53 @@
+import importlib.metadata
+import os
+import platform
+import shutil
+import subprocess
+from functools import cache
+
+TOOLS = {
+    "iverilog": "-V",
+    "vvp": "-V",
+    "yosys": "-V",
+    "verilator": "--version",
+    "sby": "--version",
+    "z3": "--version",
+    "bwrap": "--version",
+}
+OPTIONAL = {
+    "eqy": "--version",
+    "boolector": "--version",
+    "bitwuzla": "--version",
+    "openroad": "-version",
+    "librelane": "--version",
+    "klayout": "-v",
+}
+
+
+@cache
+def version(tool: str) -> str | None:
+    if not shutil.which(tool):
+        return None
+    try:
+        p = subprocess.run(
+            [tool, (TOOLS | OPTIONAL)[tool]], capture_output=True, text=True, timeout=6
+        )
+        return (p.stdout or p.stderr).splitlines()[0] if not p.returncode else None
+    except (OSError, IndexError, subprocess.TimeoutExpired):
+        return None
+
+
+def discover() -> dict:
+    try:
+        cocotb = importlib.metadata.version("cocotb")
+    except importlib.metadata.PackageNotFoundError:
+        cocotb = None
+    return dict(
+        python=platform.python_version(),
+        os=platform.platform(),
+        cpu_count=os.cpu_count(),
+        ram_bytes=os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES"),
+        required={k: version(k) for k in TOOLS},
+        optional={k: version(k) for k in OPTIONAL} | {"cocotb": cocotb},
+        model_endpoint_configured=bool(os.getenv("SP_ENDPOINT")),
+    )
