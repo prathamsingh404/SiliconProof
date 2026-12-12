@@ -45,3 +45,31 @@ code column means implementation availability or compatibility was not verified.
   placement/routing, clock tree, extracted parasitics, setup and hold analysis.
   Geometry checks and netlist comparison answer different questions. Default
   switching power is an estimate. See phase 8 for tool-specific scope.
+
+## Additional release review
+
+* [AssertSolver](https://arxiv.org/abs/2503.04057), Jie Zhou et al.,
+  6 March 2025 preprint, [IEEE publication](https://ieeexplore.ieee.org/abstract/document/11133324).
+  Uses synthetic training cases and error responses for debugging simulation
+  assertion failures. Its bug-fixing benchmark motivates classifying failures
+  before prompting. Evaluation of the released model and its training stack
+  was outside this experiment. No cross-benchmark pass-rate comparison.
+* [AssertLLM](https://doi.org/10.1145/3658617.3697756), [Fang et al. preprint](https://arxiv.org/abs/2402.00386),
+  ASP-DAC 2025. Multi-LLM processing of specification documents produces
+  assertions for evaluation. Candidate assertions could be presented for
+  human review. They would require a new contract before controlling a run.
+  No dependency on this implementation and no reproduction claim.
+* The [Yosys technology mapping manual](https://yosyshq.readthedocs.io/projects/yosys/en/latest/cmd/index_passes_techmap.html),
+  installed Yosys help for setundef and the SBY abc adapter confirmed formal
+  lowering and support for PDR in prove mode. An induction failure and an
+  actual bounded counterexample must be handled separately.
+* [OpenROAD](https://openroad.readthedocs.io/), its installed Python binding
+  signatures and local help established floorplan, CTS, DRT, extraction and
+  reporting commands. [SKY130](https://skywater-pdk.readthedocs.io/en/main/)
+  platform files came from the pinned ORFS revision described in INSTALL.
+  The archive for OpenROAD Python 0.0.1 used SHA-256
+  4f6b8f946720b29e456828880bdacf065f1d543be6e42123159f03e25913acf6.
+* Upstream prompt smoke checks read VerilogEval v2 Prob001, RTLLM v2.1
+  Arithmetic/Adder/adder_8bit and the 50-entry RTL-BenchMT rtllm_v2.1.json.
+  Five records marked ambiguity_fixed. Only prompts and metadata entered the
+  adapter. No code, answers or benchmark text redistributed.
