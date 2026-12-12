@@ -1,4 +1,3 @@
-
 ## Milestone 0 • Research and environment
 
 **Original objective** — Research and environment (§41, phase 0).
@@ -196,3 +195,21 @@
 **Research review and unnecessary complexity** — First runs diagnose integration issues. Deterministic feedback study is not a model comparison.
 
 **Requirements review and next decision** — Proceed. Build distribution, CLI and evidence validation.
+
+## Milestone 11 • Install and audit the release
+
+**Original objective** — Install and audit the release (§41, phase 11).
+
+**Actual implementation and files modified** — CLI, evidence, tests, CI, installation guide, README, technical report, source and traceability records.
+
+**Evidence** — git archive 7f0528b into a fresh Linux directory, python -m build --wheel, isolated pip install, ruff check and format --check, pytest -q, installed CLI generation and repair replays, evidence verify and reproduce, paired two-worker benchmark, git diff --check and link scan.
+
+**Actual results** — 56 tests passed in 50.42 seconds with physical tools enabled. Before final source-field hardening, 45 then 54 tests passed. The installed counter repair manifest covered 230 files. A separate reproduction passed generic equivalence. Both two-worker partitions completed. Windows mount worked more slowly. Paths returned as model source motivated bounded retry validation. Revised live ALU passed, mux failed lint and counter failed wrap. A manually directed repair of that generated counter passed all rechecks.
+
+**Architecture and correctness review** — All phase acceptance experiments demonstrated at documented scale. Rejected and inconclusive records retained. No statistical model or signoff claim. See REQUIREMENTS_TRACEABILITY for partial objectives.
+
+**Security review** — archive excludes secrets, model weights, tool directories and private WSL helper. Source and reports reviewed for links and private paths. SHA-256 of the master spec matches the supplied attachment.
+
+**Research review and unnecessary complexity** — The bundled bwrap executable was a failing stub. Tested the system binary first and checked the sandbox startup. No dashboard dependency.
+
+**Requirements review and next decision** — Proceed. Release the documented scope. Next research step is repeated fresh model comparisons on previously unseen contracts.
