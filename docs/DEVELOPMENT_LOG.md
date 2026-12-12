@@ -52,3 +52,21 @@
 **Research review and unnecessary complexity** — SBY produces a trailing synthetic smt_step. Use the logged assertion frame for replay.
 
 **Requirements review and next decision** — Proceed. Normalize VCD and check simulation alignment.
+
+## Milestone 3 • Replay a real counterexample
+
+**Original objective** — Replay a real counterexample (§41, phase 3).
+
+**Actual implementation and files modified** — trace.py and test_trace.py.
+
+**Evidence** — pytest -q tests/test_trace.py and inspect trace.json.
+
+**Actual results** — six edges reproduced divergence only on faulty RTL, X input classified unsupported.
+
+**Architecture and correctness review** — match logged failure frame, heuristic assignment candidates included reset and wrap.
+
+**Security review** — only bounded numeric stimulus enters testbench.
+
+**Research review and unnecessary complexity** — Yosys VCD last dummy edge excluded. No general VCD timing inference.
+
+**Requirements review and next decision** — Proceed. Use Windows loopback client and Linux verification separately.
