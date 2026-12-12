@@ -43,6 +43,15 @@ def discover() -> dict:
     except importlib.metadata.PackageNotFoundError:
         cocotb = None
     return dict(
+        configured=os.getuid() != 0
+        and all(
+            os.path.isfile(os.path.join(os.getenv("SP_CAD", "/nonexistent"), "bin", k))
+            for k in TOOLS
+            if k != "bwrap"
+        ),
+        openroad_bindings=os.path.isfile(
+            os.path.join(os.getenv("SP_ROAD", "/nonexistent"), "_openroadpy.so")
+        ),
         python=platform.python_version(),
         os=platform.platform(),
         cpu_count=os.cpu_count(),

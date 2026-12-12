@@ -1,0 +1,3 @@
+* text=auto eol=lf
+*.png binary
+research/sky130/*.stdout -whitespace

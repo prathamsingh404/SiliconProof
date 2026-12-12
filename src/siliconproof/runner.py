@@ -1,5 +1,6 @@
 """Linux-only tool boundary. All command arguments come from adapters."""
 
+import logging
 import os
 import platform
 import re
@@ -85,6 +86,7 @@ class Runner:
 
     def run(self, d: Path, argv: list[str]) -> ToolResult:
         tool = argv[0]
+        logging.info("Running %s in %s", tool, d.name)
         road = argv == ["openroad", "flow.tcl"]
         if not road and (tool not in TOOLS or tool == "bwrap"):
             raise ValueError("unsupported tool")
