@@ -124,3 +124,21 @@
 **Research review and unnecessary complexity** — preserve counter cover and SAT counterexamples. More labels needed elsewhere.
 
 **Requirements review and next decision** — Proceed. Validate synthesis and equivalence.
+
+## Milestone 7 • Export and compare generic netlists
+
+**Original objective** — Export and compare generic netlists (§41, phase 7).
+
+**Actual implementation and files modified** — synthesis.py and test_synthesis.py.
+
+**Evidence** — pytest tests/test_synthesis.py twice and inspect stats.json.
+
+**Actual results** — mux 3 generic cells and counter 8 including 3 registers. Both post-synthesis proofs passed and both faulty designs failed comparison.
+
+**Architecture and correctness review** — same-cycle outputs after shared reset. Internal encoding free. No retiming.
+
+**Security review** — only internally generated Yosys commands.
+
+**Research review and unnecessary complexity** — reuse validated SBY miter, avoid another solver wrapper.
+
+**Requirements review and next decision** — Proceed. Investigate open physical flow.
