@@ -15,17 +15,25 @@ def harness(c: Contract, other="oracle") -> str:
     scenario = " && ".join("&" + k for k in c.inputs if k != "rst") or "1'b1"
     if c.clock:
         lines += [
-            "reg valid = 0;",
-            "always @(posedge clk) valid <= 1;",
-            "always @* if (!valid) assume(rst);",
-            f"always @* if (valid) begin matches_oracle: assert({comparison}); end",
+            "reg sp_past_valid = 0;",
+            "always @(posedge clk) sp_past_valid <= 1;",
+            "always @* if (!sp_past_valid) assume(rst);",
+            f"always @* if (sp_past_valid) begin matches_oracle: assert({comparison}); end",
         ]
-        scenario = f"valid && !rst && ({scenario})"
+        scenario = f"sp_past_valid && !rst && ({scenario})"
+        if c.design_id in ("fifo", "skid") and other == "oracle":
+            limit = 3 if c.design_id == "fifo" else 2
+            lines += [
+                f"always @* if(sp_past_valid) begin bounds: assert(level <= {limit}); end",
+                f"always @* cover(sp_past_valid && !rst && level=={limit} && !ready && vin);",
+                f"always @* cover(sp_past_valid && !rst && level=={limit} && ready);",
+                "always @* cover(sp_past_valid && !rst && level==1 && ready && vin && accept);",
+            ]
         if c.design_id == "counter":
             lines += [
                 "reg wrapping = 0;",
-                "always @(posedge clk) wrapping <= valid && !rst && en && count==4;",
-                "always @* if (valid) begin legal: assert(count < 5); end",
+                "always @(posedge clk) wrapping <= sp_past_valid && !rst && en && count==4;",
+                "always @* if (sp_past_valid) begin legal: assert(count < 5); end",
             ]
             scenario = "wrapping && count==0"
     else:
@@ -48,6 +56,19 @@ def formal(
 ) -> Check:
     if mode not in {"bmc", "prove", "cover"} or not 1 <= depth <= 256:
         raise ValueError("invalid formal configuration")
+    pdr = mode == "prove" and c.design_id in {
+        "regfile",
+        "sequence_detector",
+        "round_robin",
+        "elastic",
+        "skid",
+        "fifo",
+        "uart",
+        "lfsr",
+        "pwm",
+        "timer",
+        "updown",
+    }
     stage = stage or mode
     d = workspace(root, stage, c, rtl, oracle)
     (d / "formal.sv").write_text(harness(c, other))
@@ -56,11 +77,12 @@ mode {mode}
 depth {depth}
 
 [engines]
-smtbmc z3
+{"abc pdr" if pdr else "smtbmc z3"}
 
 [script]
 read -formal -sv design.sv oracle.sv formal.sv
 prep -top formal
+{"memory_map -formal; techmap; setundef -anyseq" if pdr else ""}
 
 [files]
 design.sv
@@ -89,7 +111,7 @@ formal.sv
         details=dict(
             mode=mode,
             depth=depth,
-            solver=version("z3"),
+            solver=("ABC PDR via " + str(version("yosys"))) if pdr else version("z3"),
             raw=raw,
             traces=traces,
             properties=c.properties,

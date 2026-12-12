@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "design_id": "sequence_detector",
+  "module": "sequence_detector",
+  "revision": 1,
+  "reason": "Initial reviewed fixture",
+  "description": "Assert hit after sampling 101, allowing overlaps. Reset clears hit and prior history.",
+  "ports": {
+    "clk": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "rst": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "din": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "hit": {
+      "direction": "output",
+      "width": 1,
+      "signed": false
+    }
+  },
+  "parameters": {},
+  "legal": {},
+  "clock": "posedge clk",
+  "reset": "sync active-high rst first edge",
+  "latency": 1,
+  "initial": "Ignore outputs until first reset edge",
+  "boundaries": "All bit patterns legal. Truncate to port width.",
+  "simultaneous": "Reset dominates all other inputs.",
+  "assumptions": [
+    "First sample has rst high, then unrestricted"
+  ],
+  "forbidden": [
+    "Observable divergence from specified output sequence"
+  ],
+  "requirements": {
+    "sequence_detector-REQ-001": "Assert hit after sampling 101, allowing overlaps. Reset clears hit and prior history.",
+    "sequence_detector-REQ-002": "All bit patterns legal. Truncate to port width.",
+    "sequence_detector-REQ-003": "Reset dominates all other inputs."
+  },
+  "properties": {
+    "matches_oracle": [
+      "sequence_detector-REQ-001",
+      "sequence_detector-REQ-002",
+      "sequence_detector-REQ-003"
+    ]
+  },
+  "cover": "Reset released with all data inputs high",
+  "period_ns": 10.0,
+  "approval": "approved",
+  "oracle_sha256": "a7c3a4b42bd40e206b91f11e911cc216fe9639d541ab7f0be3e56f4ebebbb1c9"
+}

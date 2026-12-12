@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "design_id": "regfile",
+  "module": "regfile",
+  "revision": 1,
+  "reason": "Initial reviewed fixture",
+  "description": "Two 4-bit words, synchronous read returns old data. Reset clears both words and output. Write only if we.",
+  "ports": {
+    "clk": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "rst": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "we": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "wa": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "ra": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "din": {
+      "direction": "input",
+      "width": 4,
+      "signed": false
+    },
+    "dout": {
+      "direction": "output",
+      "width": 4,
+      "signed": false
+    }
+  },
+  "parameters": {},
+  "legal": {},
+  "clock": "posedge clk",
+  "reset": "sync active-high rst first edge",
+  "latency": 1,
+  "initial": "Ignore outputs until first reset edge",
+  "boundaries": "All bit patterns legal. Truncate to port width.",
+  "simultaneous": "Reset wins. Read before write on same address.",
+  "assumptions": [
+    "First sample has rst high, then unrestricted"
+  ],
+  "forbidden": [
+    "Observable divergence from specified output sequence"
+  ],
+  "requirements": {
+    "regfile-REQ-001": "Two 4-bit words, synchronous read returns old data. Reset clears both words and output. Write only if we.",
+    "regfile-REQ-002": "All bit patterns legal. Truncate to port width.",
+    "regfile-REQ-003": "Reset wins. Read before write on same address."
+  },
+  "properties": {
+    "matches_oracle": [
+      "regfile-REQ-001",
+      "regfile-REQ-002",
+      "regfile-REQ-003"
+    ]
+  },
+  "cover": "Reset released with all data inputs high",
+  "period_ns": 10.0,
+  "approval": "approved",
+  "oracle_sha256": "934faacb933c0bad115d64b40cf52e290da7f91257b686821fa8b946855cbb58"
+}

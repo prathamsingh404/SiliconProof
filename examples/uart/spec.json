@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "design_id": "uart",
+  "module": "uart",
+  "revision": 1,
+  "reason": "Initial reviewed fixture",
+  "description": "8N1 transmitter, one bit per clock. Idle high. On start emit zero then 8 data bits LSB first then one stop bit. Busy spans all ten bits. Reset aborts to idle.",
+  "ports": {
+    "clk": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "rst": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "start": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "payload": {
+      "direction": "input",
+      "width": 8,
+      "signed": false
+    },
+    "tx": {
+      "direction": "output",
+      "width": 1,
+      "signed": false
+    },
+    "busy": {
+      "direction": "output",
+      "width": 1,
+      "signed": false
+    }
+  },
+  "parameters": {},
+  "legal": {},
+  "clock": "posedge clk",
+  "reset": "sync active-high rst first edge",
+  "latency": 1,
+  "initial": "Ignore outputs until first reset edge",
+  "boundaries": "All bit patterns legal. Truncate to port width.",
+  "simultaneous": "Ignore start throughout busy including stop. Reset dominates start.",
+  "assumptions": [
+    "First sample has rst high, then unrestricted"
+  ],
+  "forbidden": [
+    "Observable divergence from specified output sequence"
+  ],
+  "requirements": {
+    "uart-REQ-001": "8N1 transmitter, one bit per clock. Idle high. On start emit zero then 8 data bits LSB first then one stop bit. Busy spans all ten bits. Reset aborts to idle.",
+    "uart-REQ-002": "All bit patterns legal. Truncate to port width.",
+    "uart-REQ-003": "Ignore start throughout busy including stop. Reset dominates start."
+  },
+  "properties": {
+    "matches_oracle": [
+      "uart-REQ-001",
+      "uart-REQ-002",
+      "uart-REQ-003"
+    ]
+  },
+  "cover": "Reset released with all data inputs high",
+  "period_ns": 10.0,
+  "approval": "approved",
+  "oracle_sha256": "17685b4477198fae391003d7cb093d1a1048959c003e053e8d9e5e33f2cad999"
+}

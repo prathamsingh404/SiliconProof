@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "design_id": "fixed",
+  "module": "fixed",
+  "revision": 1,
+  "reason": "Initial reviewed fixture",
+  "description": "One-hot grant for lowest asserted bit, otherwise zero.",
+  "ports": {
+    "req": {
+      "direction": "input",
+      "width": 4,
+      "signed": false
+    },
+    "grant": {
+      "direction": "output",
+      "width": 4,
+      "signed": false
+    }
+  },
+  "parameters": {},
+  "legal": {},
+  "clock": null,
+  "reset": null,
+  "latency": 0,
+  "initial": "Stateless",
+  "boundaries": "All bit patterns legal. Truncate to port width.",
+  "simultaneous": "Evaluate all inputs together.",
+  "assumptions": [],
+  "forbidden": [
+    "Observable divergence from specified output sequence"
+  ],
+  "requirements": {
+    "fixed-REQ-001": "One-hot grant for lowest asserted bit, otherwise zero.",
+    "fixed-REQ-002": "All bit patterns legal. Truncate to port width.",
+    "fixed-REQ-003": "Evaluate all inputs together."
+  },
+  "properties": {
+    "matches_oracle": [
+      "fixed-REQ-001",
+      "fixed-REQ-002",
+      "fixed-REQ-003"
+    ]
+  },
+  "cover": "All inputs high",
+  "period_ns": null,
+  "approval": "approved",
+  "oracle_sha256": "702e610cd3e7710791a06a9d029b838d5874ae4f46a47ca7c4d5f82216220355"
+}

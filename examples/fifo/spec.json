@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "design_id": "fifo",
+  "module": "fifo",
+  "revision": 1,
+  "reason": "Initial reviewed fixture",
+  "description": "3-entry registered ready-valid queue. level counts words. valid if nonempty. dout is oldest or zero. accept while not full. Reset flushes. Hold output under backpressure.",
+  "ports": {
+    "clk": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "rst": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "vin": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "din": {
+      "direction": "input",
+      "width": 2,
+      "signed": false
+    },
+    "ready": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "accept": {
+      "direction": "output",
+      "width": 1,
+      "signed": false
+    },
+    "valid": {
+      "direction": "output",
+      "width": 1,
+      "signed": false
+    },
+    "dout": {
+      "direction": "output",
+      "width": 2,
+      "signed": false
+    },
+    "level": {
+      "direction": "output",
+      "width": 2,
+      "signed": false
+    }
+  },
+  "parameters": {},
+  "legal": {},
+  "clock": "posedge clk",
+  "reset": "sync active-high rst first edge",
+  "latency": 1,
+  "initial": "Ignore outputs until first reset edge",
+  "boundaries": "No bypass or overwrite. Transfers use pre-edge ready and valid.",
+  "simultaneous": "Reset dominates. Accept both when partially occupied. Full rejects input even during read. Empty rejects read even during write.",
+  "assumptions": [
+    "First sample has rst high, then unrestricted"
+  ],
+  "forbidden": [
+    "Observable divergence from specified output sequence"
+  ],
+  "requirements": {
+    "fifo-REQ-001": "3-entry registered ready-valid queue. level counts words. valid if nonempty. dout is oldest or zero. accept while not full. Reset flushes. Hold output under backpressure.",
+    "fifo-REQ-002": "No bypass or overwrite. Transfers use pre-edge ready and valid.",
+    "fifo-REQ-003": "Reset dominates. Accept both when partially occupied. Full rejects input even during read. Empty rejects read even during write."
+  },
+  "properties": {
+    "matches_oracle": [
+      "fifo-REQ-001",
+      "fifo-REQ-002",
+      "fifo-REQ-003"
+    ]
+  },
+  "cover": "Reach full, stall, consume and exercise simultaneous transfers.",
+  "period_ns": 10.0,
+  "approval": "approved",
+  "oracle_sha256": "f23be938a98f406fcae515b532a2300a69cd80dc423ad4745ba86243e6065a18"
+}

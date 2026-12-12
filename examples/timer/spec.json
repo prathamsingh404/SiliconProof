@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "design_id": "timer",
+  "module": "timer",
+  "revision": 1,
+  "reason": "Initial reviewed fixture",
+  "description": "Reset clears timer. Load preset, otherwise decrement nonzero remaining. expired indicates zero including after reset.",
+  "ports": {
+    "clk": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "rst": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "load": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "preset": {
+      "direction": "input",
+      "width": 4,
+      "signed": false
+    },
+    "remaining": {
+      "direction": "output",
+      "width": 4,
+      "signed": false
+    },
+    "expired": {
+      "direction": "output",
+      "width": 1,
+      "signed": false
+    }
+  },
+  "parameters": {},
+  "legal": {},
+  "clock": "posedge clk",
+  "reset": "sync active-high rst first edge",
+  "latency": 1,
+  "initial": "Ignore outputs until first reset edge",
+  "boundaries": "All bit patterns legal. Truncate to port width.",
+  "simultaneous": "Reset, then load, then count, in that priority.",
+  "assumptions": [
+    "First sample has rst high, then unrestricted"
+  ],
+  "forbidden": [
+    "Observable divergence from specified output sequence"
+  ],
+  "requirements": {
+    "timer-REQ-001": "Reset clears timer. Load preset, otherwise decrement nonzero remaining. expired indicates zero including after reset.",
+    "timer-REQ-002": "All bit patterns legal. Truncate to port width.",
+    "timer-REQ-003": "Reset, then load, then count, in that priority."
+  },
+  "properties": {
+    "matches_oracle": [
+      "timer-REQ-001",
+      "timer-REQ-002",
+      "timer-REQ-003"
+    ]
+  },
+  "cover": "Reset released with all data inputs high",
+  "period_ns": 10.0,
+  "approval": "approved",
+  "oracle_sha256": "00c3db905c78acc0bde19be0cb4132dad7b19f5a33ce1e48b421d85bf9c98e97"
+}

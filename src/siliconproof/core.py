@@ -99,6 +99,12 @@ class Contract(Record):
                 raise ValueError("invalid control")
             if not self.clock and key in self.ports:
                 raise ValueError("unexpected control")
+        if any(
+            k.startswith(("expected_", "sp_"))
+            or k in {"dut", "ref_i", "wrapping", "matches_oracle"}
+            for k in self.ports
+        ):
+            raise ValueError("port name collides with harness")
         if self.module in ("oracle", "tb", "formal", "gold"):
             raise ValueError("reserved module")
         return self

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "design_id": "round_robin",
+  "module": "round_robin",
+  "revision": 1,
+  "reason": "Initial reviewed fixture",
+  "description": "Registered one-hot two-client grant. Reset clears grant and favors client zero. Prefer the opposite of the last winner on ties. Idle grants zero and preserves priority.",
+  "ports": {
+    "clk": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "rst": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "req": {
+      "direction": "input",
+      "width": 2,
+      "signed": false
+    },
+    "grant": {
+      "direction": "output",
+      "width": 2,
+      "signed": false
+    }
+  },
+  "parameters": {},
+  "legal": {},
+  "clock": "posedge clk",
+  "reset": "sync active-high rst first edge",
+  "latency": 1,
+  "initial": "Ignore outputs until first reset edge",
+  "boundaries": "All bit patterns legal. Truncate to port width.",
+  "simultaneous": "Reset dominates all other inputs.",
+  "assumptions": [
+    "First sample has rst high, then unrestricted"
+  ],
+  "forbidden": [
+    "Observable divergence from specified output sequence"
+  ],
+  "requirements": {
+    "round_robin-REQ-001": "Registered one-hot two-client grant. Reset clears grant and favors client zero. Prefer the opposite of the last winner on ties. Idle grants zero and preserves priority.",
+    "round_robin-REQ-002": "All bit patterns legal. Truncate to port width.",
+    "round_robin-REQ-003": "Reset dominates all other inputs."
+  },
+  "properties": {
+    "matches_oracle": [
+      "round_robin-REQ-001",
+      "round_robin-REQ-002",
+      "round_robin-REQ-003"
+    ]
+  },
+  "cover": "Reset released with all data inputs high",
+  "period_ns": 10.0,
+  "approval": "approved",
+  "oracle_sha256": "4d6eed1e3f021d45c3ce2701170953e9ea33e7487759ba4504f8b32d32634c1e"
+}

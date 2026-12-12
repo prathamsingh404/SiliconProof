@@ -1,0 +1,3175 @@
+{
+  "rows": [
+    {
+      "artifact_bytes": 837215,
+      "cells": 18,
+      "contract": "1d054b7bd217f285f102cdcd30d173c2d04783f883958c64333c9309a93b8210",
+      "faulty": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "clk": [
+                  "input",
+                  1,
+                  false
+                ],
+                "count": [
+                  "output",
+                  4,
+                  false
+                ],
+                "en": [
+                  "input",
+                  1,
+                  false
+                ],
+                "rst": [
+                  "input",
+                  1,
+                  false
+                ],
+                "up": [
+                  "input",
+                  1,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 96,
+              "expected": [
+                "0001"
+              ],
+              "index": 1,
+              "observed": [
+                "0000"
+              ]
+            },
+            "stage": "simulation",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "updown-REQ-001",
+                  "updown-REQ-002",
+                  "updown-REQ-003"
+                ]
+              },
+              "raw": "FAIL",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "bmc/job/engine_0/trace.vcd"
+              ]
+            },
+            "stage": "bmc",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "cases": 2,
+              "expected": [
+                "0000"
+              ],
+              "index": 1,
+              "observed": [
+                "1111"
+              ]
+            },
+            "stage": "replay",
+            "status": "FAIL"
+          }
+        ],
+        "id": "e1e153e82945d9338b7f27d8a32df8b581284aebe0439e502c6ce33875109d7f",
+        "results": {
+          "bmc": "FAIL",
+          "interface": "PASS",
+          "lint": "PASS",
+          "replay": "FAIL",
+          "simulation": "FAIL"
+        }
+      },
+      "faulty_verified": false,
+      "name": "updown",
+      "reference": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "clk": [
+                  "input",
+                  1,
+                  false
+                ],
+                "count": [
+                  "output",
+                  4,
+                  false
+                ],
+                "en": [
+                  "input",
+                  1,
+                  false
+                ],
+                "rst": [
+                  "input",
+                  1,
+                  false
+                ],
+                "up": [
+                  "input",
+                  1,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 96
+            },
+            "stage": "simulation",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "updown-REQ-001",
+                  "updown-REQ-002",
+                  "updown-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "bmc",
+            "status": "BOUNDED_PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "prove",
+              "properties": {
+                "matches_oracle": [
+                  "updown-REQ-001",
+                  "updown-REQ-002",
+                  "updown-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "ABC PDR via Yosys 0.71+234 (git sha1 0cf34cb68, Release, Clang /usr/bin/clang++ 21.1.8)",
+              "traces": []
+            },
+            "stage": "prove",
+            "status": "PROVEN"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "cover",
+              "properties": {
+                "matches_oracle": [
+                  "updown-REQ-001",
+                  "updown-REQ-002",
+                  "updown-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "cover/job/engine_0/trace0.vcd"
+              ]
+            },
+            "stage": "cover",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "area_um2": null,
+              "cells": 18,
+              "combinational": 14,
+              "distribution": {
+                "$_AND_": 2,
+                "$_NAND_": 3,
+                "$_NOR_": 1,
+                "$_NOT_": 1,
+                "$_ORNOT_": 1,
+                "$_OR_": 1,
+                "$_SDFFE_PP0P_": 4,
+                "$_XNOR_": 5
+              },
+              "latches": 0,
+              "library_hash": null,
+              "memory_cells": 0,
+              "netlist_hash": "69dc2ca4f91b6a0e0942959cae65b4c1223d1833f64d65ccee5ebe52adefb082",
+              "registers": 4,
+              "wires": 17
+            },
+            "stage": "synthesis",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "comparison_sha256": "c3b90ec6a74555d93024333a6707aee5d3bb1de39629fe336a030481fbd003e5",
+              "depth": 12,
+              "mode": "prove",
+              "properties": [
+                "equal_outputs_each_observed_cycle"
+              ],
+              "raw": "PASS",
+              "solver": "ABC PDR via Yosys 0.71+234 (git sha1 0cf34cb68, Release, Clang /usr/bin/clang++ 21.1.8)",
+              "traces": []
+            },
+            "stage": "netlist_equivalence",
+            "status": "PROVEN"
+          }
+        ],
+        "id": "0664e3c243268d7fd29c8597b257b5fd8c8d868c0aeb488071192ae92b392916",
+        "results": {
+          "bmc": "BOUNDED_PASS",
+          "cover": "PASS",
+          "interface": "PASS",
+          "lint": "PASS",
+          "netlist_equivalence": "PROVEN",
+          "prove": "PROVEN",
+          "simulation": "PASS",
+          "synthesis": "PASS"
+        }
+      },
+      "reference_verified": true,
+      "seconds": 3.595517374999872
+    },
+    {
+      "artifact_bytes": 725944,
+      "cells": 5,
+      "contract": "b6c8dc80e83335d16c76ab2a35353297adf05e1a125c272993c3f0d29dc8e90f",
+      "faulty": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "clk": [
+                  "input",
+                  1,
+                  false
+                ],
+                "en": [
+                  "input",
+                  1,
+                  false
+                ],
+                "rst": [
+                  "input",
+                  1,
+                  false
+                ],
+                "state": [
+                  "output",
+                  4,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 96,
+              "expected": [
+                "0100"
+              ],
+              "index": 2,
+              "observed": [
+                "0101"
+              ]
+            },
+            "stage": "simulation",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "lfsr-REQ-001",
+                  "lfsr-REQ-002",
+                  "lfsr-REQ-003"
+                ]
+              },
+              "raw": "FAIL",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "bmc/job/engine_0/trace.vcd"
+              ]
+            },
+            "stage": "bmc",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "cases": 3,
+              "expected": [
+                "0100"
+              ],
+              "index": 2,
+              "observed": [
+                "0101"
+              ]
+            },
+            "stage": "replay",
+            "status": "FAIL"
+          }
+        ],
+        "id": "82dc8079fefe8ff7c61ccb57aea0a96c174a0bee7c753979e364f8b83b7c871a",
+        "results": {
+          "bmc": "FAIL",
+          "interface": "PASS",
+          "lint": "PASS",
+          "replay": "FAIL",
+          "simulation": "FAIL"
+        }
+      },
+      "faulty_verified": false,
+      "name": "lfsr",
+      "reference": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "clk": [
+                  "input",
+                  1,
+                  false
+                ],
+                "en": [
+                  "input",
+                  1,
+                  false
+                ],
+                "rst": [
+                  "input",
+                  1,
+                  false
+                ],
+                "state": [
+                  "output",
+                  4,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 96
+            },
+            "stage": "simulation",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "lfsr-REQ-001",
+                  "lfsr-REQ-002",
+                  "lfsr-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "bmc",
+            "status": "BOUNDED_PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "prove",
+              "properties": {
+                "matches_oracle": [
+                  "lfsr-REQ-001",
+                  "lfsr-REQ-002",
+                  "lfsr-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "ABC PDR via Yosys 0.71+234 (git sha1 0cf34cb68, Release, Clang /usr/bin/clang++ 21.1.8)",
+              "traces": []
+            },
+            "stage": "prove",
+            "status": "PROVEN"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "cover",
+              "properties": {
+                "matches_oracle": [
+                  "lfsr-REQ-001",
+                  "lfsr-REQ-002",
+                  "lfsr-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "cover/job/engine_0/trace0.vcd"
+              ]
+            },
+            "stage": "cover",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "area_um2": null,
+              "cells": 5,
+              "combinational": 1,
+              "distribution": {
+                "$_SDFFE_PP0P_": 3,
+                "$_SDFFE_PP1P_": 1,
+                "$_XOR_": 1
+              },
+              "latches": 0,
+              "library_hash": null,
+              "memory_cells": 0,
+              "netlist_hash": "97dfc23c3779c0d03a7761a1f851f3c926c305dab04cc7db7ddec05bd1991aa3",
+              "registers": 4,
+              "wires": 5
+            },
+            "stage": "synthesis",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "comparison_sha256": "5cfb19a9be3775bf918282899ab7ddcba8848df25f738cb027db84fd0079c6fa",
+              "depth": 12,
+              "mode": "prove",
+              "properties": [
+                "equal_outputs_each_observed_cycle"
+              ],
+              "raw": "PASS",
+              "solver": "ABC PDR via Yosys 0.71+234 (git sha1 0cf34cb68, Release, Clang /usr/bin/clang++ 21.1.8)",
+              "traces": []
+            },
+            "stage": "netlist_equivalence",
+            "status": "PROVEN"
+          }
+        ],
+        "id": "f3889743f1df1c63ae7ba2488e69463628267d8648e2e3b85c21713380af9686",
+        "results": {
+          "bmc": "BOUNDED_PASS",
+          "cover": "PASS",
+          "interface": "PASS",
+          "lint": "PASS",
+          "netlist_equivalence": "PROVEN",
+          "prove": "PROVEN",
+          "simulation": "PASS",
+          "synthesis": "PASS"
+        }
+      },
+      "reference_verified": true,
+      "seconds": 2.8965319500000533
+    },
+    {
+      "artifact_bytes": 794943,
+      "cells": 7,
+      "contract": "43f0f6f8874eb430a4d95b25e5803351f6c75d2939be7386020fc0642d84c03a",
+      "faulty": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "clk": [
+                  "input",
+                  1,
+                  false
+                ],
+                "din": [
+                  "input",
+                  1,
+                  false
+                ],
+                "hit": [
+                  "output",
+                  1,
+                  false
+                ],
+                "rst": [
+                  "input",
+                  1,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 96,
+              "expected": [
+                "0"
+              ],
+              "index": 2,
+              "observed": [
+                "1"
+              ]
+            },
+            "stage": "simulation",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "sequence_detector-REQ-001",
+                  "sequence_detector-REQ-002",
+                  "sequence_detector-REQ-003"
+                ]
+              },
+              "raw": "FAIL",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "bmc/job/engine_0/trace.vcd"
+              ]
+            },
+            "stage": "bmc",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "cases": 3,
+              "expected": [
+                "0"
+              ],
+              "index": 2,
+              "observed": [
+                "1"
+              ]
+            },
+            "stage": "replay",
+            "status": "FAIL"
+          }
+        ],
+        "id": "14179e7a5fb0c93fab1de02133304e01bac7b73c41ff6a5caa7a5f89272b6de9",
+        "results": {
+          "bmc": "FAIL",
+          "interface": "PASS",
+          "lint": "PASS",
+          "replay": "FAIL",
+          "simulation": "FAIL"
+        }
+      },
+      "faulty_verified": false,
+      "name": "sequence_detector",
+      "reference": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "clk": [
+                  "input",
+                  1,
+                  false
+                ],
+                "din": [
+                  "input",
+                  1,
+                  false
+                ],
+                "hit": [
+                  "output",
+                  1,
+                  false
+                ],
+                "rst": [
+                  "input",
+                  1,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 96
+            },
+            "stage": "simulation",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "sequence_detector-REQ-001",
+                  "sequence_detector-REQ-002",
+                  "sequence_detector-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "bmc",
+            "status": "BOUNDED_PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "prove",
+              "properties": {
+                "matches_oracle": [
+                  "sequence_detector-REQ-001",
+                  "sequence_detector-REQ-002",
+                  "sequence_detector-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "ABC PDR via Yosys 0.71+234 (git sha1 0cf34cb68, Release, Clang /usr/bin/clang++ 21.1.8)",
+              "traces": []
+            },
+            "stage": "prove",
+            "status": "PROVEN"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "cover",
+              "properties": {
+                "matches_oracle": [
+                  "sequence_detector-REQ-001",
+                  "sequence_detector-REQ-002",
+                  "sequence_detector-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "cover/job/engine_0/trace0.vcd"
+              ]
+            },
+            "stage": "cover",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "area_um2": null,
+              "cells": 7,
+              "combinational": 4,
+              "distribution": {
+                "$_ANDNOT_": 3,
+                "$_AND_": 1,
+                "$_DFF_P_": 2,
+                "$_SDFF_PP0_": 1
+              },
+              "latches": 0,
+              "library_hash": null,
+              "memory_cells": 0,
+              "netlist_hash": "312dee9da2a3aee64e2b5012da08277601506b4c32400a12f625dbb2e74b15ed",
+              "registers": 3,
+              "wires": 9
+            },
+            "stage": "synthesis",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "comparison_sha256": "30f44c366fc702368ff3d25b54cf9dbccf863b2e9ded6fcb420b54b4da1cdb48",
+              "depth": 12,
+              "mode": "prove",
+              "properties": [
+                "equal_outputs_each_observed_cycle"
+              ],
+              "raw": "PASS",
+              "solver": "ABC PDR via Yosys 0.71+234 (git sha1 0cf34cb68, Release, Clang /usr/bin/clang++ 21.1.8)",
+              "traces": []
+            },
+            "stage": "netlist_equivalence",
+            "status": "PROVEN"
+          }
+        ],
+        "id": "76f536b9f0ad44085ee65a3d4ebd974a3b9fb3b2a6e26092a76403d014e613e8",
+        "results": {
+          "bmc": "BOUNDED_PASS",
+          "cover": "PASS",
+          "interface": "PASS",
+          "lint": "PASS",
+          "netlist_equivalence": "PROVEN",
+          "prove": "PROVEN",
+          "simulation": "PASS",
+          "synthesis": "PASS"
+        }
+      },
+      "reference_verified": true,
+      "seconds": 2.756787574999862
+    },
+    {
+      "artifact_bytes": 910512,
+      "cells": 16,
+      "contract": "c4d7baea43641afb750270d7fe2578a98b80b0edb9d1520d272b877dc671f9e3",
+      "faulty": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "clk": [
+                  "input",
+                  1,
+                  false
+                ],
+                "expired": [
+                  "output",
+                  1,
+                  false
+                ],
+                "load": [
+                  "input",
+                  1,
+                  false
+                ],
+                "preset": [
+                  "input",
+                  4,
+                  false
+                ],
+                "remaining": [
+                  "output",
+                  4,
+                  false
+                ],
+                "rst": [
+                  "input",
+                  1,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 96,
+              "expected": [
+                "1110",
+                "0"
+              ],
+              "index": 14,
+              "observed": [
+                "1111",
+                "0"
+              ]
+            },
+            "stage": "simulation",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "timer-REQ-001",
+                  "timer-REQ-002",
+                  "timer-REQ-003"
+                ]
+              },
+              "raw": "FAIL",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "bmc/job/engine_0/trace.vcd"
+              ]
+            },
+            "stage": "bmc",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "cases": 2,
+              "expected": [
+                "0000",
+                "1"
+              ],
+              "index": 1,
+              "observed": [
+                "1111",
+                "0"
+              ]
+            },
+            "stage": "replay",
+            "status": "FAIL"
+          }
+        ],
+        "id": "42e3fb82349f1b931ff93b52b5d6b97e0a986d29287583737e665df6c527a23a",
+        "results": {
+          "bmc": "FAIL",
+          "interface": "PASS",
+          "lint": "PASS",
+          "replay": "FAIL",
+          "simulation": "FAIL"
+        }
+      },
+      "faulty_verified": false,
+      "name": "timer",
+      "reference": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "clk": [
+                  "input",
+                  1,
+                  false
+                ],
+                "expired": [
+                  "output",
+                  1,
+                  false
+                ],
+                "load": [
+                  "input",
+                  1,
+                  false
+                ],
+                "preset": [
+                  "input",
+                  4,
+                  false
+                ],
+                "remaining": [
+                  "output",
+                  4,
+                  false
+                ],
+                "rst": [
+                  "input",
+                  1,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 96
+            },
+            "stage": "simulation",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "timer-REQ-001",
+                  "timer-REQ-002",
+                  "timer-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "bmc",
+            "status": "BOUNDED_PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "prove",
+              "properties": {
+                "matches_oracle": [
+                  "timer-REQ-001",
+                  "timer-REQ-002",
+                  "timer-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "ABC PDR via Yosys 0.71+234 (git sha1 0cf34cb68, Release, Clang /usr/bin/clang++ 21.1.8)",
+              "traces": []
+            },
+            "stage": "prove",
+            "status": "PROVEN"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "cover",
+              "properties": {
+                "matches_oracle": [
+                  "timer-REQ-001",
+                  "timer-REQ-002",
+                  "timer-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "cover/job/engine_0/trace0.vcd"
+              ]
+            },
+            "stage": "cover",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "area_um2": null,
+              "cells": 16,
+              "combinational": 12,
+              "distribution": {
+                "$_MUX_": 4,
+                "$_NOR_": 1,
+                "$_NOT_": 1,
+                "$_ORNOT_": 1,
+                "$_OR_": 2,
+                "$_SDFFE_PP0P_": 4,
+                "$_XNOR_": 3
+              },
+              "latches": 0,
+              "library_hash": null,
+              "memory_cells": 0,
+              "netlist_hash": "763c82d5a569575089942d961191f8b51cd3f6d5673dc81e9f5d36766204f3a8",
+              "registers": 4,
+              "wires": 17
+            },
+            "stage": "synthesis",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "comparison_sha256": "d5f96eda198a7f10b73cdc966966bf2bb58a90f2dae8a5b70201385b7cd19ed1",
+              "depth": 12,
+              "mode": "prove",
+              "properties": [
+                "equal_outputs_each_observed_cycle"
+              ],
+              "raw": "PASS",
+              "solver": "ABC PDR via Yosys 0.71+234 (git sha1 0cf34cb68, Release, Clang /usr/bin/clang++ 21.1.8)",
+              "traces": []
+            },
+            "stage": "netlist_equivalence",
+            "status": "PROVEN"
+          }
+        ],
+        "id": "2172af388fb03904db404ea551656720737687671b99b5f65e07ed778704d612",
+        "results": {
+          "bmc": "BOUNDED_PASS",
+          "cover": "PASS",
+          "interface": "PASS",
+          "lint": "PASS",
+          "netlist_equivalence": "PROVEN",
+          "prove": "PROVEN",
+          "simulation": "PASS",
+          "synthesis": "PASS"
+        }
+      },
+      "reference_verified": true,
+      "seconds": 2.927986586000088
+    },
+    {
+      "artifact_bytes": 885592,
+      "cells": 20,
+      "contract": "b054f9a607752f32b6188b6bf9d263c02651518bf853a3686fbff77a8ad4951f",
+      "faulty": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "clk": [
+                  "input",
+                  1,
+                  false
+                ],
+                "duty": [
+                  "input",
+                  3,
+                  false
+                ],
+                "phase": [
+                  "output",
+                  3,
+                  false
+                ],
+                "pwm_out": [
+                  "output",
+                  1,
+                  false
+                ],
+                "rst": [
+                  "input",
+                  1,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 96,
+              "expected": [
+                "0",
+                "000"
+              ],
+              "index": 8,
+              "observed": [
+                "1",
+                "000"
+              ]
+            },
+            "stage": "simulation",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "pwm-REQ-001",
+                  "pwm-REQ-002",
+                  "pwm-REQ-003"
+                ]
+              },
+              "raw": "FAIL",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "bmc/job/engine_0/trace.vcd"
+              ]
+            },
+            "stage": "bmc",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "cases": 2,
+              "expected": [
+                "0",
+                "001"
+              ],
+              "index": 1,
+              "observed": [
+                "1",
+                "001"
+              ]
+            },
+            "stage": "replay",
+            "status": "FAIL"
+          }
+        ],
+        "id": "dab5c88cf8c5039b112da6a6b056b26ceb7e380725f4ddccc39be8aecbcd236b",
+        "results": {
+          "bmc": "FAIL",
+          "interface": "PASS",
+          "lint": "PASS",
+          "replay": "FAIL",
+          "simulation": "FAIL"
+        }
+      },
+      "faulty_verified": false,
+      "name": "pwm",
+      "reference": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "clk": [
+                  "input",
+                  1,
+                  false
+                ],
+                "duty": [
+                  "input",
+                  3,
+                  false
+                ],
+                "phase": [
+                  "output",
+                  3,
+                  false
+                ],
+                "pwm_out": [
+                  "output",
+                  1,
+                  false
+                ],
+                "rst": [
+                  "input",
+                  1,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 96
+            },
+            "stage": "simulation",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "pwm-REQ-001",
+                  "pwm-REQ-002",
+                  "pwm-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "bmc",
+            "status": "BOUNDED_PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "prove",
+              "properties": {
+                "matches_oracle": [
+                  "pwm-REQ-001",
+                  "pwm-REQ-002",
+                  "pwm-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "ABC PDR via Yosys 0.71+234 (git sha1 0cf34cb68, Release, Clang /usr/bin/clang++ 21.1.8)",
+              "traces": []
+            },
+            "stage": "prove",
+            "status": "PROVEN"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "cover",
+              "properties": {
+                "matches_oracle": [
+                  "pwm-REQ-001",
+                  "pwm-REQ-002",
+                  "pwm-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "cover/job/engine_0/trace0.vcd"
+              ]
+            },
+            "stage": "cover",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "area_um2": null,
+              "cells": 20,
+              "combinational": 16,
+              "distribution": {
+                "$_ANDNOT_": 3,
+                "$_AND_": 2,
+                "$_DFF_P_": 1,
+                "$_NAND_": 2,
+                "$_NOR_": 1,
+                "$_NOT_": 1,
+                "$_OR_": 2,
+                "$_SDFF_PP0_": 3,
+                "$_XNOR_": 4,
+                "$_XOR_": 1
+              },
+              "latches": 0,
+              "library_hash": null,
+              "memory_cells": 0,
+              "netlist_hash": "8a199b3f89b9bae46ae8a941e3a4048c3ed8d9d5e6c12b0288be55a43a33f8a1",
+              "registers": 4,
+              "wires": 16
+            },
+            "stage": "synthesis",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "comparison_sha256": "88a3f342226d12dbb9797a804e796bfc477d608b4cf240a44b8116a149a7cdf2",
+              "depth": 12,
+              "mode": "prove",
+              "properties": [
+                "equal_outputs_each_observed_cycle"
+              ],
+              "raw": "PASS",
+              "solver": "ABC PDR via Yosys 0.71+234 (git sha1 0cf34cb68, Release, Clang /usr/bin/clang++ 21.1.8)",
+              "traces": []
+            },
+            "stage": "netlist_equivalence",
+            "status": "PROVEN"
+          }
+        ],
+        "id": "25e510590e491e359e6721b2d0d905abfa4e6aa1a032e43b7612b22f24a521da",
+        "results": {
+          "bmc": "BOUNDED_PASS",
+          "cover": "PASS",
+          "interface": "PASS",
+          "lint": "PASS",
+          "netlist_equivalence": "PROVEN",
+          "prove": "PROVEN",
+          "simulation": "PASS",
+          "synthesis": "PASS"
+        }
+      },
+      "reference_verified": true,
+      "seconds": 3.0276375250000456
+    },
+    {
+      "artifact_bytes": 513474,
+      "cells": 5,
+      "contract": "840bc7a85e7f5ed369a9498327ff0f53232084a72dcda600024eb9e9a8ca4057",
+      "faulty": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "grant": [
+                  "output",
+                  4,
+                  false
+                ],
+                "req": [
+                  "input",
+                  4,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 16,
+              "expected": [
+                "0001"
+              ],
+              "index": 1,
+              "observed": [
+                "0000"
+              ]
+            },
+            "stage": "simulation",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "fixed-REQ-001",
+                  "fixed-REQ-002",
+                  "fixed-REQ-003"
+                ]
+              },
+              "raw": "FAIL",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "bmc/job/engine_0/trace.vcd"
+              ]
+            },
+            "stage": "bmc",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "cases": 1,
+              "expected": [
+                "0001"
+              ],
+              "index": 0,
+              "observed": [
+                "0000"
+              ]
+            },
+            "stage": "replay",
+            "status": "FAIL"
+          }
+        ],
+        "id": "2e6d254c36589a556f56b6da6797a4793c29aeb525a4426d41b3a8e2698ea8a4",
+        "results": {
+          "bmc": "FAIL",
+          "interface": "PASS",
+          "lint": "PASS",
+          "replay": "FAIL",
+          "simulation": "FAIL"
+        }
+      },
+      "faulty_verified": false,
+      "name": "fixed",
+      "reference": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "grant": [
+                  "output",
+                  4,
+                  false
+                ],
+                "req": [
+                  "input",
+                  4,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 16
+            },
+            "stage": "simulation",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "fixed-REQ-001",
+                  "fixed-REQ-002",
+                  "fixed-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "bmc",
+            "status": "BOUNDED_PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "prove",
+              "properties": {
+                "matches_oracle": [
+                  "fixed-REQ-001",
+                  "fixed-REQ-002",
+                  "fixed-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "prove",
+            "status": "PROVEN"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "cover",
+              "properties": {
+                "matches_oracle": [
+                  "fixed-REQ-001",
+                  "fixed-REQ-002",
+                  "fixed-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "cover/job/engine_0/trace0.vcd"
+              ]
+            },
+            "stage": "cover",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "area_um2": null,
+              "cells": 5,
+              "combinational": 5,
+              "distribution": {
+                "$_ANDNOT_": 2,
+                "$_AND_": 2,
+                "$_NOR_": 1
+              },
+              "latches": 0,
+              "library_hash": null,
+              "memory_cells": 0,
+              "netlist_hash": "89fc72bcb565c6985f39cee175aa5a1c7a528e4293d4dac56510aef4bcd47040",
+              "registers": 0,
+              "wires": 4
+            },
+            "stage": "synthesis",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "comparison_sha256": "759e4c38f0f16958935777f42f42b6759279627b6e8b6a2a07b1ed2f7220f601",
+              "depth": 12,
+              "mode": "prove",
+              "properties": [
+                "equal_outputs_each_observed_cycle"
+              ],
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "netlist_equivalence",
+            "status": "PROVEN"
+          }
+        ],
+        "id": "75d9c4211ff2cbc809ba2778fc0313e1d95f0893b006e6f784a54783ceaeb00d",
+        "results": {
+          "bmc": "BOUNDED_PASS",
+          "cover": "PASS",
+          "interface": "PASS",
+          "lint": "PASS",
+          "netlist_equivalence": "PROVEN",
+          "prove": "PROVEN",
+          "simulation": "PASS",
+          "synthesis": "PASS"
+        }
+      },
+      "reference_verified": true,
+      "seconds": 3.308844289000035
+    },
+    {
+      "artifact_bytes": 895773,
+      "cells": 8,
+      "contract": "eb7aa305dd6d1dc7f61a348f0a9a8ceb6946344bb3833d9e12c3a0e35e4563a1",
+      "faulty": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "clk": [
+                  "input",
+                  1,
+                  false
+                ],
+                "grant": [
+                  "output",
+                  2,
+                  false
+                ],
+                "req": [
+                  "input",
+                  2,
+                  false
+                ],
+                "rst": [
+                  "input",
+                  1,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 96,
+              "expected": [
+                "01"
+              ],
+              "index": 1,
+              "observed": [
+                "10"
+              ]
+            },
+            "stage": "simulation",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "round_robin-REQ-001",
+                  "round_robin-REQ-002",
+                  "round_robin-REQ-003"
+                ]
+              },
+              "raw": "FAIL",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "bmc/job/engine_0/trace.vcd"
+              ]
+            },
+            "stage": "bmc",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "cases": 2,
+              "expected": [
+                "01"
+              ],
+              "index": 1,
+              "observed": [
+                "10"
+              ]
+            },
+            "stage": "replay",
+            "status": "FAIL"
+          }
+        ],
+        "id": "ba7936f8576ca843772fa200debb8d449b1f2fb40dc372fc6e240ef5578462d3",
+        "results": {
+          "bmc": "FAIL",
+          "interface": "PASS",
+          "lint": "PASS",
+          "replay": "FAIL",
+          "simulation": "FAIL"
+        }
+      },
+      "faulty_verified": false,
+      "name": "round_robin",
+      "reference": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "clk": [
+                  "input",
+                  1,
+                  false
+                ],
+                "grant": [
+                  "output",
+                  2,
+                  false
+                ],
+                "req": [
+                  "input",
+                  2,
+                  false
+                ],
+                "rst": [
+                  "input",
+                  1,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 96
+            },
+            "stage": "simulation",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "round_robin-REQ-001",
+                  "round_robin-REQ-002",
+                  "round_robin-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "bmc",
+            "status": "BOUNDED_PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "prove",
+              "properties": {
+                "matches_oracle": [
+                  "round_robin-REQ-001",
+                  "round_robin-REQ-002",
+                  "round_robin-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "ABC PDR via Yosys 0.71+234 (git sha1 0cf34cb68, Release, Clang /usr/bin/clang++ 21.1.8)",
+              "traces": []
+            },
+            "stage": "prove",
+            "status": "PROVEN"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "cover",
+              "properties": {
+                "matches_oracle": [
+                  "round_robin-REQ-001",
+                  "round_robin-REQ-002",
+                  "round_robin-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "cover/job/engine_0/trace0.vcd"
+              ]
+            },
+            "stage": "cover",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "area_um2": null,
+              "cells": 8,
+              "combinational": 5,
+              "distribution": {
+                "$_AND_": 1,
+                "$_NOT_": 1,
+                "$_ORNOT_": 1,
+                "$_OR_": 2,
+                "$_SDFFE_PP0P_": 1,
+                "$_SDFF_PP0_": 2
+              },
+              "latches": 0,
+              "library_hash": null,
+              "memory_cells": 0,
+              "netlist_hash": "ba65bba56a13948841554b790a84aed858a28f29d5510c5479b10986fc0f81d3",
+              "registers": 3,
+              "wires": 10
+            },
+            "stage": "synthesis",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "comparison_sha256": "309d274102c863384267fd54500a2e9276f7bbc5888a3f590e80c508afa329e4",
+              "depth": 12,
+              "mode": "prove",
+              "properties": [
+                "equal_outputs_each_observed_cycle"
+              ],
+              "raw": "PASS",
+              "solver": "ABC PDR via Yosys 0.71+234 (git sha1 0cf34cb68, Release, Clang /usr/bin/clang++ 21.1.8)",
+              "traces": []
+            },
+            "stage": "netlist_equivalence",
+            "status": "PROVEN"
+          }
+        ],
+        "id": "043ce9a45ae95ee005f385f396e4815b96a900097918ded805645b360f9c232d",
+        "results": {
+          "bmc": "BOUNDED_PASS",
+          "cover": "PASS",
+          "interface": "PASS",
+          "lint": "PASS",
+          "netlist_equivalence": "PROVEN",
+          "prove": "PROVEN",
+          "simulation": "PASS",
+          "synthesis": "PASS"
+        }
+      },
+      "reference_verified": true,
+      "seconds": 3.1484340849999626
+    },
+    {
+      "artifact_bytes": 475946,
+      "contract": "0da6c6f9666ae97e959c603baf37c954fb343ccedb8dd104e1c05d13463f7104",
+      "faulty": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "accept": [
+                  "output",
+                  1,
+                  false
+                ],
+                "clk": [
+                  "input",
+                  1,
+                  false
+                ],
+                "din": [
+                  "input",
+                  4,
+                  false
+                ],
+                "dout": [
+                  "output",
+                  4,
+                  false
+                ],
+                "ready": [
+                  "input",
+                  1,
+                  false
+                ],
+                "rst": [
+                  "input",
+                  1,
+                  false
+                ],
+                "valid": [
+                  "output",
+                  1,
+                  false
+                ],
+                "vin": [
+                  "input",
+                  1,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 96,
+              "expected": [
+                "1",
+                "1",
+                "1111"
+              ],
+              "index": 1,
+              "observed": [
+                "0",
+                "1",
+                "1111"
+              ]
+            },
+            "stage": "simulation",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "elastic-REQ-001",
+                  "elastic-REQ-002",
+                  "elastic-REQ-003"
+                ]
+              },
+              "raw": "ERROR",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "bmc",
+            "status": "TOOL_ERROR"
+          }
+        ],
+        "id": "1f887e6954ce79b5008e28b6fd96cbfd190426ab6e80979fa43412feb98cfc60",
+        "results": {
+          "bmc": "TOOL_ERROR",
+          "interface": "PASS",
+          "lint": "PASS",
+          "simulation": "FAIL"
+        }
+      },
+      "faulty_verified": false,
+      "name": "elastic",
+      "reference": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "accept": [
+                  "output",
+                  1,
+                  false
+                ],
+                "clk": [
+                  "input",
+                  1,
+                  false
+                ],
+                "din": [
+                  "input",
+                  4,
+                  false
+                ],
+                "dout": [
+                  "output",
+                  4,
+                  false
+                ],
+                "ready": [
+                  "input",
+                  1,
+                  false
+                ],
+                "rst": [
+                  "input",
+                  1,
+                  false
+                ],
+                "valid": [
+                  "output",
+                  1,
+                  false
+                ],
+                "vin": [
+                  "input",
+                  1,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 96
+            },
+            "stage": "simulation",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "elastic-REQ-001",
+                  "elastic-REQ-002",
+                  "elastic-REQ-003"
+                ]
+              },
+              "raw": "ERROR",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "bmc",
+            "status": "TOOL_ERROR"
+          }
+        ],
+        "id": "0d18bd282a181ac32f45cf97a0625e2ada9dc2df3624b900a6f23625bb600514",
+        "results": {
+          "bmc": "TOOL_ERROR",
+          "interface": "PASS",
+          "lint": "PASS",
+          "simulation": "PASS"
+        }
+      },
+      "reference_verified": false,
+      "seconds": 1.0516372839999804
+    },
+    {
+      "artifact_bytes": 844189,
+      "contract": "31c04ae640127fefe86203ccc9291b00945ef059ea4fa78e2e3dc71406f213ec",
+      "faulty": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "accept": [
+                  "output",
+                  1,
+                  false
+                ],
+                "clk": [
+                  "input",
+                  1,
+                  false
+                ],
+                "din": [
+                  "input",
+                  2,
+                  false
+                ],
+                "dout": [
+                  "output",
+                  2,
+                  false
+                ],
+                "level": [
+                  "output",
+                  2,
+                  false
+                ],
+                "ready": [
+                  "input",
+                  1,
+                  false
+                ],
+                "rst": [
+                  "input",
+                  1,
+                  false
+                ],
+                "valid": [
+                  "output",
+                  1,
+                  false
+                ],
+                "vin": [
+                  "input",
+                  1,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 96,
+              "expected": [
+                "1",
+                "1",
+                "11",
+                "01"
+              ],
+              "index": 1,
+              "observed": [
+                "1",
+                "1",
+                "00",
+                "01"
+              ]
+            },
+            "stage": "simulation",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "skid-REQ-001",
+                  "skid-REQ-002",
+                  "skid-REQ-003"
+                ]
+              },
+              "raw": "ERROR",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "bmc",
+            "status": "TOOL_ERROR"
+          }
+        ],
+        "id": "1fc2496cfa049ab15feb671df7fd2292ccfdf95d25dc88d4c3aa8859502bccf1",
+        "results": {
+          "bmc": "TOOL_ERROR",
+          "interface": "PASS",
+          "lint": "PASS",
+          "simulation": "FAIL"
+        }
+      },
+      "faulty_verified": false,
+      "name": "skid",
+      "reference": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "accept": [
+                  "output",
+                  1,
+                  false
+                ],
+                "clk": [
+                  "input",
+                  1,
+                  false
+                ],
+                "din": [
+                  "input",
+                  2,
+                  false
+                ],
+                "dout": [
+                  "output",
+                  2,
+                  false
+                ],
+                "level": [
+                  "output",
+                  2,
+                  false
+                ],
+                "ready": [
+                  "input",
+                  1,
+                  false
+                ],
+                "rst": [
+                  "input",
+                  1,
+                  false
+                ],
+                "valid": [
+                  "output",
+                  1,
+                  false
+                ],
+                "vin": [
+                  "input",
+                  1,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 96
+            },
+            "stage": "simulation",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "skid-REQ-001",
+                  "skid-REQ-002",
+                  "skid-REQ-003"
+                ]
+              },
+              "raw": "ERROR",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "bmc",
+            "status": "TOOL_ERROR"
+          }
+        ],
+        "id": "1c22fda1b92f1fbc3eb3425715a7ba68f2def92c48a9d5e40c4910bb4c674191",
+        "results": {
+          "bmc": "TOOL_ERROR",
+          "interface": "PASS",
+          "lint": "PASS",
+          "simulation": "PASS"
+        }
+      },
+      "reference_verified": false,
+      "seconds": 1.2268037179999283
+    },
+    {
+      "artifact_bytes": 850223,
+      "contract": "337f19bfd89e36ab5518db9b59e8834449459ae0da9b9b5cd657bf868c2828bd",
+      "faulty": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "accept": [
+                  "output",
+                  1,
+                  false
+                ],
+                "clk": [
+                  "input",
+                  1,
+                  false
+                ],
+                "din": [
+                  "input",
+                  2,
+                  false
+                ],
+                "dout": [
+                  "output",
+                  2,
+                  false
+                ],
+                "level": [
+                  "output",
+                  2,
+                  false
+                ],
+                "ready": [
+                  "input",
+                  1,
+                  false
+                ],
+                "rst": [
+                  "input",
+                  1,
+                  false
+                ],
+                "valid": [
+                  "output",
+                  1,
+                  false
+                ],
+                "vin": [
+                  "input",
+                  1,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 96,
+              "expected": [
+                "1",
+                "1",
+                "00",
+                "10"
+              ],
+              "index": 47,
+              "observed": [
+                "0",
+                "1",
+                "00",
+                "10"
+              ]
+            },
+            "stage": "simulation",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "fifo-REQ-001",
+                  "fifo-REQ-002",
+                  "fifo-REQ-003"
+                ]
+              },
+              "raw": "ERROR",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "bmc",
+            "status": "TOOL_ERROR"
+          }
+        ],
+        "id": "5d0dfb4f6861408e8128c1a6955aea205fa887effd53c5bbf2d4dd6640629536",
+        "results": {
+          "bmc": "TOOL_ERROR",
+          "interface": "PASS",
+          "lint": "PASS",
+          "simulation": "FAIL"
+        }
+      },
+      "faulty_verified": false,
+      "name": "fifo",
+      "reference": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "accept": [
+                  "output",
+                  1,
+                  false
+                ],
+                "clk": [
+                  "input",
+                  1,
+                  false
+                ],
+                "din": [
+                  "input",
+                  2,
+                  false
+                ],
+                "dout": [
+                  "output",
+                  2,
+                  false
+                ],
+                "level": [
+                  "output",
+                  2,
+                  false
+                ],
+                "ready": [
+                  "input",
+                  1,
+                  false
+                ],
+                "rst": [
+                  "input",
+                  1,
+                  false
+                ],
+                "valid": [
+                  "output",
+                  1,
+                  false
+                ],
+                "vin": [
+                  "input",
+                  1,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 96
+            },
+            "stage": "simulation",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "fifo-REQ-001",
+                  "fifo-REQ-002",
+                  "fifo-REQ-003"
+                ]
+              },
+              "raw": "ERROR",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "bmc",
+            "status": "TOOL_ERROR"
+          }
+        ],
+        "id": "ca27910ba4c360b0b73036d670a6576febe202fba367bf9adf3558f463217b20",
+        "results": {
+          "bmc": "TOOL_ERROR",
+          "interface": "PASS",
+          "lint": "PASS",
+          "simulation": "PASS"
+        }
+      },
+      "reference_verified": false,
+      "seconds": 1.1400753379998605
+    },
+    {
+      "artifact_bytes": 1143240,
+      "cells": 21,
+      "contract": "86709ebb5b05c4fd44b6d85ac832842f7759c0fca29bd9b9815f24b7400342ba",
+      "faulty": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "clk": [
+                  "input",
+                  1,
+                  false
+                ],
+                "din": [
+                  "input",
+                  4,
+                  false
+                ],
+                "dout": [
+                  "output",
+                  4,
+                  false
+                ],
+                "ra": [
+                  "input",
+                  1,
+                  false
+                ],
+                "rst": [
+                  "input",
+                  1,
+                  false
+                ],
+                "wa": [
+                  "input",
+                  1,
+                  false
+                ],
+                "we": [
+                  "input",
+                  1,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 96,
+              "expected": [
+                "1111"
+              ],
+              "index": 2,
+              "observed": [
+                "0000"
+              ]
+            },
+            "stage": "simulation",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "regfile-REQ-001",
+                  "regfile-REQ-002",
+                  "regfile-REQ-003"
+                ]
+              },
+              "raw": "FAIL",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "bmc/job/engine_0/trace.vcd"
+              ]
+            },
+            "stage": "bmc",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "cases": 3,
+              "expected": [
+                "0000"
+              ],
+              "index": 2,
+              "observed": [
+                "1000"
+              ]
+            },
+            "stage": "replay",
+            "status": "FAIL"
+          }
+        ],
+        "id": "8769558dcf825ee04a7709bc0e4740ad333b0e6c20e04f37e8bd57288b718b2f",
+        "results": {
+          "bmc": "FAIL",
+          "interface": "PASS",
+          "lint": "PASS",
+          "replay": "FAIL",
+          "simulation": "FAIL"
+        }
+      },
+      "faulty_verified": false,
+      "name": "regfile",
+      "reference": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "clk": [
+                  "input",
+                  1,
+                  false
+                ],
+                "din": [
+                  "input",
+                  4,
+                  false
+                ],
+                "dout": [
+                  "output",
+                  4,
+                  false
+                ],
+                "ra": [
+                  "input",
+                  1,
+                  false
+                ],
+                "rst": [
+                  "input",
+                  1,
+                  false
+                ],
+                "wa": [
+                  "input",
+                  1,
+                  false
+                ],
+                "we": [
+                  "input",
+                  1,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 96
+            },
+            "stage": "simulation",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "regfile-REQ-001",
+                  "regfile-REQ-002",
+                  "regfile-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "bmc",
+            "status": "BOUNDED_PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "prove",
+              "properties": {
+                "matches_oracle": [
+                  "regfile-REQ-001",
+                  "regfile-REQ-002",
+                  "regfile-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "ABC PDR via Yosys 0.71+234 (git sha1 0cf34cb68, Release, Clang /usr/bin/clang++ 21.1.8)",
+              "traces": []
+            },
+            "stage": "prove",
+            "status": "PROVEN"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "cover",
+              "properties": {
+                "matches_oracle": [
+                  "regfile-REQ-001",
+                  "regfile-REQ-002",
+                  "regfile-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "cover/job/engine_0/trace0.vcd"
+              ]
+            },
+            "stage": "cover",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "area_um2": null,
+              "cells": 21,
+              "combinational": 9,
+              "distribution": {
+                "$_ANDNOT_": 2,
+                "$_AND_": 1,
+                "$_MUX_": 4,
+                "$_OR_": 2,
+                "$_SDFFCE_PN0P_": 8,
+                "$_SDFF_PP0_": 4
+              },
+              "latches": 0,
+              "library_hash": null,
+              "memory_cells": 0,
+              "netlist_hash": "79c9044efdb8dc7496fa44e287eeb5c2d4d85f8b89848a3bd61908b4103a29aa",
+              "registers": 12,
+              "wires": 15
+            },
+            "stage": "synthesis",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "comparison_sha256": "10a767c3d1e3c4d01889c5b6f41e8e587b53ea3b68fdf82c07d4d0d085fe4305",
+              "depth": 12,
+              "mode": "prove",
+              "properties": [
+                "equal_outputs_each_observed_cycle"
+              ],
+              "raw": "PASS",
+              "solver": "ABC PDR via Yosys 0.71+234 (git sha1 0cf34cb68, Release, Clang /usr/bin/clang++ 21.1.8)",
+              "traces": []
+            },
+            "stage": "netlist_equivalence",
+            "status": "PROVEN"
+          }
+        ],
+        "id": "b8de0ab133b9c140b32bf405c68a12f4adc686bebb5dc7b45489473d131f489d",
+        "results": {
+          "bmc": "BOUNDED_PASS",
+          "cover": "PASS",
+          "interface": "PASS",
+          "lint": "PASS",
+          "netlist_equivalence": "PROVEN",
+          "prove": "PROVEN",
+          "simulation": "PASS",
+          "synthesis": "PASS"
+        }
+      },
+      "reference_verified": true,
+      "seconds": 18.58068600499996
+    },
+    {
+      "artifact_bytes": 874319,
+      "contract": "3f0e3c4f522854e564ba2d9acf8ba725b53dc42362cede67c38b4805ef0dd1d8",
+      "faulty": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "busy": [
+                  "output",
+                  1,
+                  false
+                ],
+                "clk": [
+                  "input",
+                  1,
+                  false
+                ],
+                "payload": [
+                  "input",
+                  8,
+                  false
+                ],
+                "rst": [
+                  "input",
+                  1,
+                  false
+                ],
+                "start": [
+                  "input",
+                  1,
+                  false
+                ],
+                "tx": [
+                  "output",
+                  1,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 96,
+              "expected": [
+                "1",
+                "1"
+              ],
+              "index": 10,
+              "observed": [
+                "1",
+                "0"
+              ]
+            },
+            "stage": "simulation",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "uart-REQ-001",
+                  "uart-REQ-002",
+                  "uart-REQ-003"
+                ]
+              },
+              "raw": "FAIL",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "bmc/job/engine_0/trace.vcd"
+              ]
+            },
+            "stage": "bmc",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "cases": 11,
+              "expected": [
+                "1",
+                "1"
+              ],
+              "index": 10,
+              "observed": [
+                "1",
+                "0"
+              ]
+            },
+            "stage": "replay",
+            "status": "FAIL"
+          }
+        ],
+        "id": "00fa7c8b25e86432d65cffe14c3f493abc77ff08f6fda446806c3647663573c2",
+        "results": {
+          "bmc": "FAIL",
+          "interface": "PASS",
+          "lint": "PASS",
+          "replay": "FAIL",
+          "simulation": "FAIL"
+        }
+      },
+      "faulty_verified": false,
+      "name": "uart",
+      "reference": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "busy": [
+                  "output",
+                  1,
+                  false
+                ],
+                "clk": [
+                  "input",
+                  1,
+                  false
+                ],
+                "payload": [
+                  "input",
+                  8,
+                  false
+                ],
+                "rst": [
+                  "input",
+                  1,
+                  false
+                ],
+                "start": [
+                  "input",
+                  1,
+                  false
+                ],
+                "tx": [
+                  "output",
+                  1,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 96
+            },
+            "stage": "simulation",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "uart-REQ-001",
+                  "uart-REQ-002",
+                  "uart-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "bmc",
+            "status": "BOUNDED_PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "prove",
+              "properties": {
+                "matches_oracle": [
+                  "uart-REQ-001",
+                  "uart-REQ-002",
+                  "uart-REQ-003"
+                ]
+              },
+              "raw": "ERROR",
+              "solver": "ABC PDR via Yosys 0.71+234 (git sha1 0cf34cb68, Release, Clang /usr/bin/clang++ 21.1.8)",
+              "traces": []
+            },
+            "stage": "prove",
+            "status": "TOOL_ERROR"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "cover",
+              "properties": {
+                "matches_oracle": [
+                  "uart-REQ-001",
+                  "uart-REQ-002",
+                  "uart-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "cover/job/engine_0/trace0.vcd"
+              ]
+            },
+            "stage": "cover",
+            "status": "PASS"
+          }
+        ],
+        "id": "00d813884e0f78bd730327940edba67bd38ab5ee7322155cf2e4e455dd51363d",
+        "results": {
+          "bmc": "BOUNDED_PASS",
+          "cover": "PASS",
+          "interface": "PASS",
+          "lint": "PASS",
+          "prove": "TOOL_ERROR",
+          "simulation": "PASS"
+        }
+      },
+      "reference_verified": false,
+      "seconds": 2.7124768449998555
+    }
+  ],
+  "suite": "evaluation",
+  "summary": {
+    "bmc": 9,
+    "cover": 9,
+    "faulty_bmc_fail": 9,
+    "faulty_replay_fail": 9,
+    "faulty_simulation_fail": 12,
+    "interface": 12,
+    "lint": 12,
+    "n": 12,
+    "netlist_equivalence": 8,
+    "prove": 8,
+    "seconds_mean": 3.8644515479166253,
+    "seconds_median": 2.9122592680000707,
+    "seconds_sd": 4.717671386149444,
+    "simulation": 12,
+    "synthesis": 8,
+    "timeouts": 0,
+    "unknown_proofs": 0,
+    "verified": 8
+  }
+}

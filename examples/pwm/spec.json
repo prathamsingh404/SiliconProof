@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "design_id": "pwm",
+  "module": "pwm",
+  "revision": 1,
+  "reason": "Initial reviewed fixture",
+  "description": "Modulo-eight phase starts at zero. Register whether old phase is below duty, then increment phase. Reset clears both.",
+  "ports": {
+    "clk": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "rst": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "duty": {
+      "direction": "input",
+      "width": 3,
+      "signed": false
+    },
+    "pwm_out": {
+      "direction": "output",
+      "width": 1,
+      "signed": false
+    },
+    "phase": {
+      "direction": "output",
+      "width": 3,
+      "signed": false
+    }
+  },
+  "parameters": {},
+  "legal": {},
+  "clock": "posedge clk",
+  "reset": "sync active-high rst first edge",
+  "latency": 1,
+  "initial": "Ignore outputs until first reset edge",
+  "boundaries": "All bit patterns legal. Truncate to port width.",
+  "simultaneous": "Reset dominates all other inputs.",
+  "assumptions": [
+    "First sample has rst high, then unrestricted"
+  ],
+  "forbidden": [
+    "Observable divergence from specified output sequence"
+  ],
+  "requirements": {
+    "pwm-REQ-001": "Modulo-eight phase starts at zero. Register whether old phase is below duty, then increment phase. Reset clears both.",
+    "pwm-REQ-002": "All bit patterns legal. Truncate to port width.",
+    "pwm-REQ-003": "Reset dominates all other inputs."
+  },
+  "properties": {
+    "matches_oracle": [
+      "pwm-REQ-001",
+      "pwm-REQ-002",
+      "pwm-REQ-003"
+    ]
+  },
+  "cover": "Reset released with all data inputs high",
+  "period_ns": 10.0,
+  "approval": "approved",
+  "oracle_sha256": "b93bdeffad8f3b41a78ab346ea166e0dbf98d4268200c750325fff3f16855b90"
+}

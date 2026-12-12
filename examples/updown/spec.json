@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "design_id": "updown",
+  "module": "updown",
+  "revision": 1,
+  "reason": "Initial reviewed fixture",
+  "description": "Reset to zero. When enabled increment if up, otherwise decrement, modulo 16. Hold when disabled.",
+  "ports": {
+    "clk": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "rst": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "up": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "en": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "count": {
+      "direction": "output",
+      "width": 4,
+      "signed": false
+    }
+  },
+  "parameters": {},
+  "legal": {},
+  "clock": "posedge clk",
+  "reset": "sync active-high rst first edge",
+  "latency": 1,
+  "initial": "Ignore outputs until first reset edge",
+  "boundaries": "All bit patterns legal. Truncate to port width.",
+  "simultaneous": "Reset dominates all other inputs.",
+  "assumptions": [
+    "First sample has rst high, then unrestricted"
+  ],
+  "forbidden": [
+    "Observable divergence from specified output sequence"
+  ],
+  "requirements": {
+    "updown-REQ-001": "Reset to zero. When enabled increment if up, otherwise decrement, modulo 16. Hold when disabled.",
+    "updown-REQ-002": "All bit patterns legal. Truncate to port width.",
+    "updown-REQ-003": "Reset dominates all other inputs."
+  },
+  "properties": {
+    "matches_oracle": [
+      "updown-REQ-001",
+      "updown-REQ-002",
+      "updown-REQ-003"
+    ]
+  },
+  "cover": "Reset released with all data inputs high",
+  "period_ns": 10.0,
+  "approval": "approved",
+  "oracle_sha256": "310019770aa0bfd10175b93a4849c0b5fd6c6cfdab64020f98a65371ed4234fd"
+}
