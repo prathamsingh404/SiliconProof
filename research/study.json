@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "development": [
+    "counter",
+    "mux",
+    "alu",
+    "priority_encoder",
+    "popcount",
+    "comparator",
+    "shifter",
+    "ripple",
+    "lookahead",
+    "saturating",
+    "signed_unit",
+    "multiply"
+  ],
+  "evaluation": [
+    "updown",
+    "lfsr",
+    "sequence_detector",
+    "timer",
+    "pwm",
+    "fixed",
+    "round_robin",
+    "elastic",
+    "skid",
+    "fifo",
+    "regfile",
+    "uart"
+  ],
+  "seed": 42,
+  "depth": 12,
+  "seconds_per_tool": 45,
+  "seconds_per_design": 300,
+  "feedback_levels": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "disable": [
+    "compression",
+    "localization",
+    "replay",
+    "dedup",
+    "history"
+  ]
+}
