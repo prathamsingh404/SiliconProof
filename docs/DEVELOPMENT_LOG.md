@@ -34,3 +34,21 @@
 **Research review and unnecessary complexity** — direct Icarus avoids VPI. Current protocol checks each frozen parameter point separately.
 
 **Requirements review and next decision** — Proceed. Add independent formal miter.
+
+## Milestone 2 • Separate bounded, proof and reachability results
+
+**Original objective** — Separate bounded, proof and reachability results (§41, phase 2).
+
+**Actual implementation and files modified** — formal.py, test_formal.py and type comparison cleanup.
+
+**Evidence** — pytest -p no:cacheprovider -q, SBY smtbmc z3 depth 12 and cover depth 2.
+
+**Actual results** — 23 passed, step 6 failed legal and matches_oracle on faulty counter, short cover UNKNOWN, reference PROVEN.
+
+**Architecture and correctness review** — reset assumed only in first frame, compare every later observation.
+
+**Security review** — SBY inputs readonly, check rc and status and marker.
+
+**Research review and unnecessary complexity** — SBY produces a trailing synthetic smt_step. Use the logged assertion frame for replay.
+
+**Requirements review and next decision** — Proceed. Normalize VCD and check simulation alignment.

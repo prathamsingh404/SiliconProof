@@ -145,7 +145,7 @@ def simulate(
         or any(
             set(row) != set(c.inputs)
             or any(
-                type(v) != int or not 0 <= v < 2 ** c.ports[k].width
+                type(v) is not int or not 0 <= v < 2 ** c.ports[k].width
                 for k, v in row.items()
             )
             for row in rows
