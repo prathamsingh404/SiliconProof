@@ -70,3 +70,21 @@
 **Research review and unnecessary complexity** — Yosys VCD last dummy edge excluded. No general VCD timing inference.
 
 **Requirements review and next decision** — Proceed. Use Windows loopback client and Linux verification separately.
+
+## Milestone 4 • Evaluate a local model independently
+
+**Original objective** — Evaluate a local model independently (§41, phase 4).
+
+**Actual implementation and files modified** — providers.py, scripts/infer.py, pipeline.py and research/live.
+
+**Evidence** — Windows python scripts/infer.py examples/counter/spec.json runs/live-gen then Linux register/evaluate and nine provider/verification tests.
+
+**Actual results** — 9 passed. Existing Q4_K_M 9B generated 416 tokens in 21.37 s, 6148 MiB GPU use snapshot, rejected USEBEFOREDECL.
+
+**Architecture and correctness review** — missing enable and wrap too. Fresh response retained. Avoid inferring a success rate.
+
+**Security review** — loopback only, no credential forwarding or automatic downloads.
+
+**Research review and unnecessary complexity** — [Ollama chat](https://docs.ollama.com/api/chat) and [structured output](https://docs.ollama.com/capabilities/structured-outputs), [compatible endpoint](https://lmstudio.ai/docs/developer/openai-compat) untested.
+
+**Requirements review and next decision** — Proceed. Test constrained repairs.

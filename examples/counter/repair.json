@@ -1,0 +1,12 @@
+{
+  "interpretation": "Count reaches five at wrap.",
+  "locations": [
+    4
+  ],
+  "change": "Compare against four.",
+  "expected": "Enabled four wraps to zero.",
+  "uncertainty": "Needs regression and induction.",
+  "source": "",
+  "find": "== 3'd5",
+  "replace": "== 3'd4"
+}
