@@ -21,7 +21,7 @@ def harness(c: Contract, other="oracle") -> str:
             f"always @* if (valid) begin matches_oracle: assert({comparison}); end",
         ]
         scenario = f"valid && !rst && ({scenario})"
-        if c.design_id == "counter" and other == "oracle":
+        if c.design_id == "counter":
             lines += [
                 "reg wrapping = 0;",
                 "always @(posedge clk) wrapping <= valid && !rst && en && count==4;",

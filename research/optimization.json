@@ -1,0 +1,87 @@
+{
+  "baseline": "fa83d3061d261c3b7f338a21a0bd415aa5e9f2f19bc231795b7e1db8e8d20cf2",
+  "front": [
+    "fa83d3061d261c3b7f338a21a0bd415aa5e9f2f19bc231795b7e1db8e8d20cf2"
+  ],
+  "objectives": [
+    "area_um2",
+    "total_w",
+    "negative_setup_slack_ns"
+  ],
+  "rows": [
+    {
+      "area_um2": 140.0,
+      "cells": 8,
+      "checks": {
+        "bmc": "BOUNDED_PASS",
+        "cover": "PASS",
+        "interface": "PASS",
+        "lint": "PASS",
+        "netlist_equivalence": "PROVEN",
+        "prove": "PROVEN",
+        "simulation": "PASS",
+        "synthesis": "PASS"
+      },
+      "eligible": true,
+      "id": "fa83d3061d261c3b7f338a21a0bd415aa5e9f2f19bc231795b7e1db8e8d20cf2",
+      "index": 0,
+      "negative_setup_slack_ns": -8.89,
+      "physical": "PASS",
+      "total_w": 3.87e-05
+    },
+    {
+      "area_um2": 149.0,
+      "cells": 9,
+      "checks": {
+        "bmc": "BOUNDED_PASS",
+        "cover": "PASS",
+        "equivalence": "PROVEN",
+        "interface": "PASS",
+        "lint": "PASS",
+        "netlist_equivalence": "PROVEN",
+        "prove": "PROVEN",
+        "simulation": "PASS",
+        "synthesis": "PASS"
+      },
+      "eligible": true,
+      "id": "00681580f1106fb901989e79183b1a1fbb4d488292fa23d99a5dd019cef7ce6d",
+      "index": 1,
+      "negative_setup_slack_ns": -8.87,
+      "physical": "PASS",
+      "total_w": 3.87e-05
+    },
+    {
+      "area_um2": 161.0,
+      "cells": 9,
+      "checks": {
+        "bmc": "BOUNDED_PASS",
+        "cover": "PASS",
+        "equivalence": "PROVEN",
+        "interface": "PASS",
+        "lint": "PASS",
+        "netlist_equivalence": "PROVEN",
+        "prove": "PROVEN",
+        "simulation": "PASS",
+        "synthesis": "PASS"
+      },
+      "eligible": true,
+      "id": "88f5762d5361df14951eec18ab24346c80fe347fb858aa9807f5e51c874bf32c",
+      "index": 2,
+      "negative_setup_slack_ns": -8.88,
+      "physical": "PASS",
+      "total_w": 3.89e-05
+    },
+    {
+      "checks": {
+        "bmc": "FAIL",
+        "interface": "PASS",
+        "lint": "PASS",
+        "replay": "FAIL",
+        "simulation": "FAIL"
+      },
+      "eligible": false,
+      "id": "bf559716b88191d40e3f45de03f48e5c8a28258a10b2ffa94e72cc94c5668139",
+      "index": 3
+    }
+  ]
+}

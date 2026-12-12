@@ -160,3 +160,21 @@
 **Research review and unnecessary complexity** — [ORFS platform](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/tree/122fe36e0a435d654791eea9ac736360b24ab3b3/flow/platforms/sky130hd), [OpenROAD](https://openroad.readthedocs.io/) local help and SWIG signatures. Raw log preserves upstream spaces.
 
 **Requirements review and next decision** — Proceed. Restrict comparisons to matching conditions.
+
+## Milestone 9 • Select equivalent feasible designs
+
+**Original objective** — Select equivalent feasible designs (§41, phase 9).
+
+**Actual implementation and files modified** — optimize.py, test_optimize.py, formal.py, research/optimization*.json.
+
+**Evidence** — pytest tests/test_optimize.py and optimize counter with 3 physical slots plus faulty extra.
+
+**Actual results** — 2 tests passed. First two variant equivalences UNKNOWN from failed step. Added assertion of count below five, both then proven. Routed 140,149,161 µm². Baseline dominates.
+
+**Architecture and correctness review** — stronger invariant proved, no added assumptions. Reject faulty before ranking.
+
+**Security review** — only verified candidates go to routing.
+
+**Research review and unnecessary complexity** — induction from arbitrary illegal counter values caused inconclusive comparisons. No general benefit claimed.
+
+**Requirements review and next decision** — Proceed. Expand fixtures and predefine study.
