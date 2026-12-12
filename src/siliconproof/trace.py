@@ -14,6 +14,10 @@ def normalize(root: Path, c: Contract, rtl: str, bmc: Check, window: int = 3) ->
     path = bmc.details["traces"][0]
     log = (root / "bmc/sby.stdout").read_text()
     failures = re.findall(r"failed assertion formal\.(\w+) .*?step (\d+)", log)
+    if not failures and not c.clock and "Checking assertions in step 0" in log:
+        failures = [
+            (name, "0") for name in re.findall(r"failed assertion formal\.(\w+)", log)
+        ]
     if not failures:
         raise ValueError("unsupported assertion log")
     cycle = min(int(k) for _, k in failures)

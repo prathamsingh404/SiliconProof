@@ -54,9 +54,15 @@ class ToolResult(Record):
 
 
 def volume(path: Path) -> int:
-    return sum(
-        f.stat().st_size for f in path.rglob("*") if not f.is_symlink() and f.is_file()
-    )
+    total = 0
+    for f in path.rglob("*"):
+        try:
+            if not f.is_symlink() and f.is_file():
+                total += f.stat().st_size
+        except FileNotFoundError:
+            # SQLite WAL files disappear as SBY closes a transaction.
+            continue
+    return total
 
 
 @dataclass

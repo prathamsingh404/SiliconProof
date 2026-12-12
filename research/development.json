@@ -1,0 +1,2973 @@
+{
+  "rows": [
+    {
+      "artifact_bytes": 840576,
+      "cells": 8,
+      "contract": "f78e78547377d7a0059362914788179d5b5e4776e03270c63b5471861f1001ca",
+      "faulty": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "clk": [
+                  "input",
+                  1,
+                  false
+                ],
+                "count": [
+                  "output",
+                  3,
+                  false
+                ],
+                "en": [
+                  "input",
+                  1,
+                  false
+                ],
+                "rst": [
+                  "input",
+                  1,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 96,
+              "expected": [
+                "000"
+              ],
+              "index": 5,
+              "observed": [
+                "101"
+              ]
+            },
+            "stage": "simulation",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "counter-REQ-001",
+                  "counter-REQ-002",
+                  "counter-REQ-003",
+                  "counter-REQ-004",
+                  "counter-REQ-005"
+                ]
+              },
+              "raw": "FAIL",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "bmc/job/engine_0/trace.vcd"
+              ]
+            },
+            "stage": "bmc",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "cases": 6,
+              "expected": [
+                "000"
+              ],
+              "index": 5,
+              "observed": [
+                "101"
+              ]
+            },
+            "stage": "replay",
+            "status": "FAIL"
+          }
+        ],
+        "id": "bf559716b88191d40e3f45de03f48e5c8a28258a10b2ffa94e72cc94c5668139",
+        "results": {
+          "bmc": "FAIL",
+          "interface": "PASS",
+          "lint": "PASS",
+          "replay": "FAIL",
+          "simulation": "FAIL"
+        }
+      },
+      "faulty_verified": false,
+      "name": "counter",
+      "reference": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "clk": [
+                  "input",
+                  1,
+                  false
+                ],
+                "count": [
+                  "output",
+                  3,
+                  false
+                ],
+                "en": [
+                  "input",
+                  1,
+                  false
+                ],
+                "rst": [
+                  "input",
+                  1,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 96
+            },
+            "stage": "simulation",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "counter-REQ-001",
+                  "counter-REQ-002",
+                  "counter-REQ-003",
+                  "counter-REQ-004",
+                  "counter-REQ-005"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "bmc",
+            "status": "BOUNDED_PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "prove",
+              "properties": {
+                "matches_oracle": [
+                  "counter-REQ-001",
+                  "counter-REQ-002",
+                  "counter-REQ-003",
+                  "counter-REQ-004",
+                  "counter-REQ-005"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "prove",
+            "status": "PROVEN"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "cover",
+              "properties": {
+                "matches_oracle": [
+                  "counter-REQ-001",
+                  "counter-REQ-002",
+                  "counter-REQ-003",
+                  "counter-REQ-004",
+                  "counter-REQ-005"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "cover/job/engine_0/trace0.vcd"
+              ]
+            },
+            "stage": "cover",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "area_um2": null,
+              "cells": 8,
+              "combinational": 5,
+              "distribution": {
+                "$_ANDNOT_": 1,
+                "$_AND_": 1,
+                "$_MUX_": 1,
+                "$_NOR_": 1,
+                "$_SDFFE_PP0P_": 3,
+                "$_XOR_": 1
+              },
+              "latches": 0,
+              "library_hash": null,
+              "memory_cells": 0,
+              "netlist_hash": "4699253000b6ea95dc6c20df0adea08557a2cbc488017b8373a56a03e1a32c1d",
+              "registers": 3,
+              "wires": 9
+            },
+            "stage": "synthesis",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "comparison_sha256": "d9ecc0679243f9dedd92610df834aaaeb5e1e1fc53aba2755b85909bd20afb3f",
+              "depth": 12,
+              "mode": "prove",
+              "properties": [
+                "equal_outputs_each_observed_cycle"
+              ],
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "netlist_equivalence",
+            "status": "PROVEN"
+          }
+        ],
+        "id": "fa83d3061d261c3b7f338a21a0bd415aa5e9f2f19bc231795b7e1db8e8d20cf2",
+        "results": {
+          "bmc": "BOUNDED_PASS",
+          "cover": "PASS",
+          "interface": "PASS",
+          "lint": "PASS",
+          "netlist_equivalence": "PROVEN",
+          "prove": "PROVEN",
+          "simulation": "PASS",
+          "synthesis": "PASS"
+        }
+      },
+      "reference_verified": true,
+      "seconds": 3.703027289000147
+    },
+    {
+      "artifact_bytes": 517596,
+      "cells": 3,
+      "contract": "6c1fda33458a1498d931e37dcc23d65423f560f9caa67c5e49651702d2086420",
+      "faulty": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "d": [
+                  "input",
+                  4,
+                  false
+                ],
+                "sel": [
+                  "input",
+                  2,
+                  false
+                ],
+                "y": [
+                  "output",
+                  1,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 64,
+              "expected": [
+                "1"
+              ],
+              "index": 4,
+              "observed": [
+                "0"
+              ]
+            },
+            "stage": "simulation",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "mux-REQ-001",
+                  "mux-REQ-002",
+                  "mux-REQ-003"
+                ]
+              },
+              "raw": "FAIL",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "bmc/job/engine_0/trace.vcd"
+              ]
+            },
+            "stage": "bmc",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "reason": "unsupported assertion log"
+            },
+            "stage": "replay",
+            "status": "REPLAY_UNSUPPORTED"
+          }
+        ],
+        "id": "f4e292ee06c6eb173a1a52fbc014187c9689df446e047f51abdd5b68f767dc53",
+        "results": {
+          "bmc": "FAIL",
+          "interface": "PASS",
+          "lint": "PASS",
+          "replay": "REPLAY_UNSUPPORTED",
+          "simulation": "FAIL"
+        }
+      },
+      "faulty_verified": false,
+      "name": "mux",
+      "reference": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "d": [
+                  "input",
+                  4,
+                  false
+                ],
+                "sel": [
+                  "input",
+                  2,
+                  false
+                ],
+                "y": [
+                  "output",
+                  1,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 64
+            },
+            "stage": "simulation",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "mux-REQ-001",
+                  "mux-REQ-002",
+                  "mux-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "bmc",
+            "status": "BOUNDED_PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "prove",
+              "properties": {
+                "matches_oracle": [
+                  "mux-REQ-001",
+                  "mux-REQ-002",
+                  "mux-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "prove",
+            "status": "PROVEN"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "cover",
+              "properties": {
+                "matches_oracle": [
+                  "mux-REQ-001",
+                  "mux-REQ-002",
+                  "mux-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "cover/job/engine_0/trace0.vcd"
+              ]
+            },
+            "stage": "cover",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "area_um2": null,
+              "cells": 3,
+              "combinational": 3,
+              "distribution": {
+                "$_MUX_": 3
+              },
+              "latches": 0,
+              "library_hash": null,
+              "memory_cells": 0,
+              "netlist_hash": "c16202a275f7834337c4806f9b396bd9ed4bea7a1ef9e6764b24637032e8084d",
+              "registers": 0,
+              "wires": 5
+            },
+            "stage": "synthesis",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "comparison_sha256": "60baf29b380c626f29f6d37e017b33040ee099f187c825dc18376f4bed04c9e5",
+              "depth": 12,
+              "mode": "prove",
+              "properties": [
+                "equal_outputs_each_observed_cycle"
+              ],
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "netlist_equivalence",
+            "status": "PROVEN"
+          }
+        ],
+        "id": "fc8d8bafe712a01ae220eb7d8d241777c54f4a4819a9c96987f084e3e049425c",
+        "results": {
+          "bmc": "BOUNDED_PASS",
+          "cover": "PASS",
+          "interface": "PASS",
+          "lint": "PASS",
+          "netlist_equivalence": "PROVEN",
+          "prove": "PROVEN",
+          "simulation": "PASS",
+          "synthesis": "PASS"
+        }
+      },
+      "reference_verified": true,
+      "seconds": 2.9248654090001764
+    },
+    {
+      "artifact_bytes": 1624659,
+      "cells": 47,
+      "contract": "dcfd2fd99cc1ab5f39479f3c7aa8763c9270a9a6775b87d7c4a11f5368c0eb5d",
+      "faulty": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "a": [
+                  "input",
+                  4,
+                  false
+                ],
+                "b": [
+                  "input",
+                  4,
+                  false
+                ],
+                "op": [
+                  "input",
+                  2,
+                  false
+                ],
+                "y": [
+                  "output",
+                  4,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 1024,
+              "expected": [
+                "0000"
+              ],
+              "index": 70,
+              "observed": [
+                "0001"
+              ]
+            },
+            "stage": "simulation",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "alu-REQ-001",
+                  "alu-REQ-002",
+                  "alu-REQ-003"
+                ]
+              },
+              "raw": "FAIL",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "bmc/job/engine_0/trace.vcd"
+              ]
+            },
+            "stage": "bmc",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "reason": "unsupported assertion log"
+            },
+            "stage": "replay",
+            "status": "REPLAY_UNSUPPORTED"
+          }
+        ],
+        "id": "41ef0f619ca64989b9170ce5aa3ce4537c6e33abb780d7b2680cb2c507c4c7a2",
+        "results": {
+          "bmc": "FAIL",
+          "interface": "PASS",
+          "lint": "PASS",
+          "replay": "REPLAY_UNSUPPORTED",
+          "simulation": "FAIL"
+        }
+      },
+      "faulty_verified": false,
+      "name": "alu",
+      "reference": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "a": [
+                  "input",
+                  4,
+                  false
+                ],
+                "b": [
+                  "input",
+                  4,
+                  false
+                ],
+                "op": [
+                  "input",
+                  2,
+                  false
+                ],
+                "y": [
+                  "output",
+                  4,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 1024
+            },
+            "stage": "simulation",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "alu-REQ-001",
+                  "alu-REQ-002",
+                  "alu-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "bmc",
+            "status": "BOUNDED_PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "prove",
+              "properties": {
+                "matches_oracle": [
+                  "alu-REQ-001",
+                  "alu-REQ-002",
+                  "alu-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "prove",
+            "status": "PROVEN"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "cover",
+              "properties": {
+                "matches_oracle": [
+                  "alu-REQ-001",
+                  "alu-REQ-002",
+                  "alu-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "cover/job/engine_0/trace0.vcd"
+              ]
+            },
+            "stage": "cover",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "area_um2": null,
+              "cells": 47,
+              "combinational": 47,
+              "distribution": {
+                "$_ANDNOT_": 3,
+                "$_AND_": 5,
+                "$_MUX_": 1,
+                "$_NAND_": 17,
+                "$_NOR_": 1,
+                "$_ORNOT_": 2,
+                "$_OR_": 6,
+                "$_XNOR_": 9,
+                "$_XOR_": 3
+              },
+              "latches": 0,
+              "library_hash": null,
+              "memory_cells": 0,
+              "netlist_hash": "9491c346cef3affa4e86e18163fa5975288cd0650032f9ef54465a431e62eca1",
+              "registers": 0,
+              "wires": 47
+            },
+            "stage": "synthesis",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "comparison_sha256": "bde1c47e20eab4ec5cd1eed0ffaa8e99a2ede030faf90dd7c909cb7e5198491f",
+              "depth": 12,
+              "mode": "prove",
+              "properties": [
+                "equal_outputs_each_observed_cycle"
+              ],
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "netlist_equivalence",
+            "status": "PROVEN"
+          }
+        ],
+        "id": "bd6f08f5117a042d96862d69ee91d5a64484a18fe009a91dbfe9241fe2512205",
+        "results": {
+          "bmc": "BOUNDED_PASS",
+          "cover": "PASS",
+          "interface": "PASS",
+          "lint": "PASS",
+          "netlist_equivalence": "PROVEN",
+          "prove": "PROVEN",
+          "simulation": "PASS",
+          "synthesis": "PASS"
+        }
+      },
+      "reference_verified": true,
+      "seconds": 3.3877092770001127
+    },
+    {
+      "artifact_bytes": 566147,
+      "cells": 5,
+      "contract": "145bf3b22b95348daebc112f55938e962c6c8f8f18b32966931582264ffbd206",
+      "faulty": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "idx": [
+                  "output",
+                  2,
+                  false
+                ],
+                "req": [
+                  "input",
+                  4,
+                  false
+                ],
+                "valid": [
+                  "output",
+                  1,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 16,
+              "expected": [
+                "1",
+                "11"
+              ],
+              "index": 8,
+              "observed": [
+                "1",
+                "10"
+              ]
+            },
+            "stage": "simulation",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "priority_encoder-REQ-001",
+                  "priority_encoder-REQ-002",
+                  "priority_encoder-REQ-003"
+                ]
+              },
+              "raw": "FAIL",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "bmc/job/engine_0/trace.vcd"
+              ]
+            },
+            "stage": "bmc",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "reason": "unsupported assertion log"
+            },
+            "stage": "replay",
+            "status": "REPLAY_UNSUPPORTED"
+          }
+        ],
+        "id": "bf28545596291e0629a8c839459576945a7d25992709ed6a056d94fcab4af18f",
+        "results": {
+          "bmc": "FAIL",
+          "interface": "PASS",
+          "lint": "PASS",
+          "replay": "REPLAY_UNSUPPORTED",
+          "simulation": "FAIL"
+        }
+      },
+      "faulty_verified": false,
+      "name": "priority_encoder",
+      "reference": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "idx": [
+                  "output",
+                  2,
+                  false
+                ],
+                "req": [
+                  "input",
+                  4,
+                  false
+                ],
+                "valid": [
+                  "output",
+                  1,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 16
+            },
+            "stage": "simulation",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "priority_encoder-REQ-001",
+                  "priority_encoder-REQ-002",
+                  "priority_encoder-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "bmc",
+            "status": "BOUNDED_PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "prove",
+              "properties": {
+                "matches_oracle": [
+                  "priority_encoder-REQ-001",
+                  "priority_encoder-REQ-002",
+                  "priority_encoder-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "prove",
+            "status": "PROVEN"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "cover",
+              "properties": {
+                "matches_oracle": [
+                  "priority_encoder-REQ-001",
+                  "priority_encoder-REQ-002",
+                  "priority_encoder-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "cover/job/engine_0/trace0.vcd"
+              ]
+            },
+            "stage": "cover",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "area_um2": null,
+              "cells": 5,
+              "combinational": 5,
+              "distribution": {
+                "$_ANDNOT_": 1,
+                "$_OR_": 4
+              },
+              "latches": 0,
+              "library_hash": null,
+              "memory_cells": 0,
+              "netlist_hash": "eff34013578ca237acf33587771bc43151b2dc1fc59ebfa73e7093a2d756e135",
+              "registers": 0,
+              "wires": 5
+            },
+            "stage": "synthesis",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "comparison_sha256": "32bef8d51c3d5670e1b5b43cee19c2eee7ecd86470694a7a5ac96723b10b823b",
+              "depth": 12,
+              "mode": "prove",
+              "properties": [
+                "equal_outputs_each_observed_cycle"
+              ],
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "netlist_equivalence",
+            "status": "PROVEN"
+          }
+        ],
+        "id": "25d3948b566f9efe0fa0d3343b33851a58ea694c998ad2b917741ae53146f464",
+        "results": {
+          "bmc": "BOUNDED_PASS",
+          "cover": "PASS",
+          "interface": "PASS",
+          "lint": "PASS",
+          "netlist_equivalence": "PROVEN",
+          "prove": "PROVEN",
+          "simulation": "PASS",
+          "synthesis": "PASS"
+        }
+      },
+      "reference_verified": true,
+      "seconds": 3.00801576799995
+    },
+    {
+      "artifact_bytes": 553396,
+      "cells": 9,
+      "contract": "e8f2a8a126fa8f4c52cb191037336c9834543b91b86ec22ac8087cef7e173b98",
+      "faulty": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [
+                "%Warning-UNUSEDSIGNAL: design.sv:1:35: Bits of signal are not used: 'bits'[3]",
+                "                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.055"
+              ],
+              "warnings": [
+                "UNUSEDSIGNAL"
+              ]
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "bits": [
+                  "input",
+                  4,
+                  false
+                ],
+                "count": [
+                  "output",
+                  3,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 16,
+              "expected": [
+                "001"
+              ],
+              "index": 4,
+              "observed": [
+                "010"
+              ]
+            },
+            "stage": "simulation",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "popcount-REQ-001",
+                  "popcount-REQ-002",
+                  "popcount-REQ-003"
+                ]
+              },
+              "raw": "FAIL",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "bmc/job/engine_0/trace.vcd"
+              ]
+            },
+            "stage": "bmc",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "reason": "unsupported assertion log"
+            },
+            "stage": "replay",
+            "status": "REPLAY_UNSUPPORTED"
+          }
+        ],
+        "id": "d99e851475d1a140de02b3b4f718df4190e996929edb794cfb742465662187bd",
+        "results": {
+          "bmc": "FAIL",
+          "interface": "PASS",
+          "lint": "PASS",
+          "replay": "REPLAY_UNSUPPORTED",
+          "simulation": "FAIL"
+        }
+      },
+      "faulty_verified": false,
+      "name": "popcount",
+      "reference": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "bits": [
+                  "input",
+                  4,
+                  false
+                ],
+                "count": [
+                  "output",
+                  3,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 16
+            },
+            "stage": "simulation",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "popcount-REQ-001",
+                  "popcount-REQ-002",
+                  "popcount-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "bmc",
+            "status": "BOUNDED_PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "prove",
+              "properties": {
+                "matches_oracle": [
+                  "popcount-REQ-001",
+                  "popcount-REQ-002",
+                  "popcount-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "prove",
+            "status": "PROVEN"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "cover",
+              "properties": {
+                "matches_oracle": [
+                  "popcount-REQ-001",
+                  "popcount-REQ-002",
+                  "popcount-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "cover/job/engine_0/trace0.vcd"
+              ]
+            },
+            "stage": "cover",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "area_um2": null,
+              "cells": 9,
+              "combinational": 9,
+              "distribution": {
+                "$_ANDNOT_": 1,
+                "$_AND_": 1,
+                "$_NAND_": 3,
+                "$_XNOR_": 2,
+                "$_XOR_": 2
+              },
+              "latches": 0,
+              "library_hash": null,
+              "memory_cells": 0,
+              "netlist_hash": "a6684721a4226e13658657e548ed4cd0d711270ffe2a9561ff84d3af9b0f13cd",
+              "registers": 0,
+              "wires": 8
+            },
+            "stage": "synthesis",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "comparison_sha256": "a00a2d807f1205d5d2f0d07c427420932584703ee331ddc61ca139bb864de2d8",
+              "depth": 12,
+              "mode": "prove",
+              "properties": [
+                "equal_outputs_each_observed_cycle"
+              ],
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "netlist_equivalence",
+            "status": "PROVEN"
+          }
+        ],
+        "id": "524fcbbb8b79867b665051fa58b202a6ae2d0d14ee0e26b23b031c860e4906f8",
+        "results": {
+          "bmc": "BOUNDED_PASS",
+          "cover": "PASS",
+          "interface": "PASS",
+          "lint": "PASS",
+          "netlist_equivalence": "PROVEN",
+          "prove": "PROVEN",
+          "simulation": "PASS",
+          "synthesis": "PASS"
+        }
+      },
+      "reference_verified": true,
+      "seconds": 2.9642689329998575
+    },
+    {
+      "artifact_bytes": 516578,
+      "cells": 2,
+      "contract": "c6029581f09491e6913fbdacd2bc1393faaa6d79329708b102dd7adffaa68f1f",
+      "faulty": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {
+                "WIDTH": 1
+              },
+              "ports": {
+                "a": [
+                  "input",
+                  1,
+                  false
+                ],
+                "b": [
+                  "input",
+                  1,
+                  false
+                ],
+                "eq": [
+                  "output",
+                  1,
+                  false
+                ],
+                "lt": [
+                  "output",
+                  1,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 4,
+              "expected": [
+                "1",
+                "0"
+              ],
+              "index": 1,
+              "observed": [
+                "0",
+                "0"
+              ]
+            },
+            "stage": "simulation",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "comparator-REQ-001",
+                  "comparator-REQ-002",
+                  "comparator-REQ-003"
+                ]
+              },
+              "raw": "FAIL",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "bmc/job/engine_0/trace.vcd"
+              ]
+            },
+            "stage": "bmc",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "reason": "unsupported assertion log"
+            },
+            "stage": "replay",
+            "status": "REPLAY_UNSUPPORTED"
+          }
+        ],
+        "id": "48b4fc0844127209e7a26020db3a88baea5a20f7069cf003d9f9b0209dc6737b",
+        "results": {
+          "bmc": "FAIL",
+          "interface": "PASS",
+          "lint": "PASS",
+          "replay": "REPLAY_UNSUPPORTED",
+          "simulation": "FAIL"
+        }
+      },
+      "faulty_verified": false,
+      "name": "comparator",
+      "reference": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {
+                "WIDTH": 1
+              },
+              "ports": {
+                "a": [
+                  "input",
+                  1,
+                  false
+                ],
+                "b": [
+                  "input",
+                  1,
+                  false
+                ],
+                "eq": [
+                  "output",
+                  1,
+                  false
+                ],
+                "lt": [
+                  "output",
+                  1,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 4
+            },
+            "stage": "simulation",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "comparator-REQ-001",
+                  "comparator-REQ-002",
+                  "comparator-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "bmc",
+            "status": "BOUNDED_PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "prove",
+              "properties": {
+                "matches_oracle": [
+                  "comparator-REQ-001",
+                  "comparator-REQ-002",
+                  "comparator-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "prove",
+            "status": "PROVEN"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "cover",
+              "properties": {
+                "matches_oracle": [
+                  "comparator-REQ-001",
+                  "comparator-REQ-002",
+                  "comparator-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "cover/job/engine_0/trace0.vcd"
+              ]
+            },
+            "stage": "cover",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "area_um2": null,
+              "cells": 2,
+              "combinational": 2,
+              "distribution": {
+                "$_ANDNOT_": 1,
+                "$_XNOR_": 1
+              },
+              "latches": 0,
+              "library_hash": null,
+              "memory_cells": 0,
+              "netlist_hash": "86dd454e463a0c393d988df0d034ed8c403c20a8f783b1bfd911b57e0a614e49",
+              "registers": 0,
+              "wires": 4
+            },
+            "stage": "synthesis",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "comparison_sha256": "c3891df66be0cd0cc755d8500f8193f6ba0fc5d1bcd367fd9c98febaabeca30b",
+              "depth": 12,
+              "mode": "prove",
+              "properties": [
+                "equal_outputs_each_observed_cycle"
+              ],
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "netlist_equivalence",
+            "status": "PROVEN"
+          }
+        ],
+        "id": "818c8c1f49b6a27c70f1c03c1e52ef756c5059b688ba76e8c7180c3a15533740",
+        "results": {
+          "bmc": "BOUNDED_PASS",
+          "cover": "PASS",
+          "interface": "PASS",
+          "lint": "PASS",
+          "netlist_equivalence": "PROVEN",
+          "prove": "PROVEN",
+          "simulation": "PASS",
+          "synthesis": "PASS"
+        }
+      },
+      "reference_verified": true,
+      "seconds": 2.9240426679998563
+    },
+    {
+      "artifact_bytes": 525570,
+      "cells": 9,
+      "contract": "1ed62da89e6bc288145006629ddfe776371a9a60e4376f55d3e821d6c38c85ad",
+      "faulty": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "a": [
+                  "input",
+                  4,
+                  false
+                ],
+                "n": [
+                  "input",
+                  2,
+                  false
+                ],
+                "y": [
+                  "output",
+                  4,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 64,
+              "expected": [
+                "0010"
+              ],
+              "index": 5,
+              "observed": [
+                "0000"
+              ]
+            },
+            "stage": "simulation",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "shifter-REQ-001",
+                  "shifter-REQ-002",
+                  "shifter-REQ-003"
+                ]
+              },
+              "raw": "FAIL",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "bmc/job/engine_0/trace.vcd"
+              ]
+            },
+            "stage": "bmc",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "reason": "unsupported assertion log"
+            },
+            "stage": "replay",
+            "status": "REPLAY_UNSUPPORTED"
+          }
+        ],
+        "id": "206f3379647338457e9ca78c3fae1dcf84217e862b109e1175f1495bbb5b1a91",
+        "results": {
+          "bmc": "FAIL",
+          "interface": "PASS",
+          "lint": "PASS",
+          "replay": "REPLAY_UNSUPPORTED",
+          "simulation": "FAIL"
+        }
+      },
+      "faulty_verified": false,
+      "name": "shifter",
+      "reference": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "a": [
+                  "input",
+                  4,
+                  false
+                ],
+                "n": [
+                  "input",
+                  2,
+                  false
+                ],
+                "y": [
+                  "output",
+                  4,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 64
+            },
+            "stage": "simulation",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "shifter-REQ-001",
+                  "shifter-REQ-002",
+                  "shifter-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "bmc",
+            "status": "BOUNDED_PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "prove",
+              "properties": {
+                "matches_oracle": [
+                  "shifter-REQ-001",
+                  "shifter-REQ-002",
+                  "shifter-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "prove",
+            "status": "PROVEN"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "cover",
+              "properties": {
+                "matches_oracle": [
+                  "shifter-REQ-001",
+                  "shifter-REQ-002",
+                  "shifter-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "cover/job/engine_0/trace0.vcd"
+              ]
+            },
+            "stage": "cover",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "area_um2": null,
+              "cells": 9,
+              "combinational": 9,
+              "distribution": {
+                "$_ANDNOT_": 1,
+                "$_AND_": 2,
+                "$_MUX_": 5,
+                "$_NOT_": 1
+              },
+              "latches": 0,
+              "library_hash": null,
+              "memory_cells": 0,
+              "netlist_hash": "5d0ab0bacf67f21b4d163644b78a35d980da217f8adc145e6c16318bb8f71734",
+              "registers": 0,
+              "wires": 8
+            },
+            "stage": "synthesis",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "comparison_sha256": "024a482a60776719d27f28524ea74108b88dcc6ac4d797a78e062f0f7e603016",
+              "depth": 12,
+              "mode": "prove",
+              "properties": [
+                "equal_outputs_each_observed_cycle"
+              ],
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "netlist_equivalence",
+            "status": "PROVEN"
+          }
+        ],
+        "id": "66b1caf2b1afb5ea31a26b2c89d19bee696a7b57cbf0e51b3c03e6ef28514497",
+        "results": {
+          "bmc": "BOUNDED_PASS",
+          "cover": "PASS",
+          "interface": "PASS",
+          "lint": "PASS",
+          "netlist_equivalence": "PROVEN",
+          "prove": "PROVEN",
+          "simulation": "PASS",
+          "synthesis": "PASS"
+        }
+      },
+      "reference_verified": true,
+      "seconds": 3.0996624330000486
+    },
+    {
+      "artifact_bytes": 1187818,
+      "cells": 20,
+      "contract": "a982f6e5465c3905877eb2da7ca8b49907ac2dbc6c1262a185059d7c230a59c2",
+      "faulty": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "a": [
+                  "input",
+                  4,
+                  false
+                ],
+                "b": [
+                  "input",
+                  4,
+                  false
+                ],
+                "cin": [
+                  "input",
+                  1,
+                  false
+                ],
+                "sum": [
+                  "output",
+                  5,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 512,
+              "expected": [
+                "00000"
+              ],
+              "index": 0,
+              "observed": [
+                "00001"
+              ]
+            },
+            "stage": "simulation",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "ripple-REQ-001",
+                  "ripple-REQ-002",
+                  "ripple-REQ-003"
+                ]
+              },
+              "raw": "FAIL",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "bmc/job/engine_0/trace.vcd"
+              ]
+            },
+            "stage": "bmc",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "reason": "unsupported assertion log"
+            },
+            "stage": "replay",
+            "status": "REPLAY_UNSUPPORTED"
+          }
+        ],
+        "id": "c86f4a61050ec98696a0fa516c05d5bc66ba097194e8fb6a3f30c3dada27f52a",
+        "results": {
+          "bmc": "FAIL",
+          "interface": "PASS",
+          "lint": "PASS",
+          "replay": "REPLAY_UNSUPPORTED",
+          "simulation": "FAIL"
+        }
+      },
+      "faulty_verified": false,
+      "name": "ripple",
+      "reference": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "a": [
+                  "input",
+                  4,
+                  false
+                ],
+                "b": [
+                  "input",
+                  4,
+                  false
+                ],
+                "cin": [
+                  "input",
+                  1,
+                  false
+                ],
+                "sum": [
+                  "output",
+                  5,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 512
+            },
+            "stage": "simulation",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "ripple-REQ-001",
+                  "ripple-REQ-002",
+                  "ripple-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "bmc",
+            "status": "BOUNDED_PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "prove",
+              "properties": {
+                "matches_oracle": [
+                  "ripple-REQ-001",
+                  "ripple-REQ-002",
+                  "ripple-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "prove",
+            "status": "PROVEN"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "cover",
+              "properties": {
+                "matches_oracle": [
+                  "ripple-REQ-001",
+                  "ripple-REQ-002",
+                  "ripple-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "cover/job/engine_0/trace0.vcd"
+              ]
+            },
+            "stage": "cover",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "area_um2": null,
+              "cells": 20,
+              "combinational": 20,
+              "distribution": {
+                "$_NAND_": 12,
+                "$_XOR_": 8
+              },
+              "latches": 0,
+              "library_hash": null,
+              "memory_cells": 0,
+              "netlist_hash": "ff03ef0f4a13ac85f8fe16b6a665bf4026d33702219779985ce8515495c27638",
+              "registers": 0,
+              "wires": 20
+            },
+            "stage": "synthesis",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "comparison_sha256": "9df9d32eb23ede5c8e2bf90bc4b7193b156c0ac2945ec052a689f3583b4ce543",
+              "depth": 12,
+              "mode": "prove",
+              "properties": [
+                "equal_outputs_each_observed_cycle"
+              ],
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "netlist_equivalence",
+            "status": "PROVEN"
+          }
+        ],
+        "id": "2018b7ded13ca5b245c3473827310d882878022c5f87f29f6340d1200fb04b4e",
+        "results": {
+          "bmc": "BOUNDED_PASS",
+          "cover": "PASS",
+          "interface": "PASS",
+          "lint": "PASS",
+          "netlist_equivalence": "PROVEN",
+          "prove": "PROVEN",
+          "simulation": "PASS",
+          "synthesis": "PASS"
+        }
+      },
+      "reference_verified": true,
+      "seconds": 3.137188828999797
+    },
+    {
+      "artifact_bytes": 1268770,
+      "cells": 20,
+      "contract": "86436dbfcf34d8c75d46fe7c7f84f0fbd24a1aa29383c297689e07a3d82c65cd",
+      "faulty": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "a": [
+                  "input",
+                  4,
+                  false
+                ],
+                "b": [
+                  "input",
+                  4,
+                  false
+                ],
+                "cin": [
+                  "input",
+                  1,
+                  false
+                ],
+                "sum": [
+                  "output",
+                  5,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 512,
+              "expected": [
+                "10000"
+              ],
+              "index": 152,
+              "observed": [
+                "00000"
+              ]
+            },
+            "stage": "simulation",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "lookahead-REQ-001",
+                  "lookahead-REQ-002",
+                  "lookahead-REQ-003"
+                ]
+              },
+              "raw": "FAIL",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "bmc/job/engine_0/trace.vcd"
+              ]
+            },
+            "stage": "bmc",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "reason": "unsupported assertion log"
+            },
+            "stage": "replay",
+            "status": "REPLAY_UNSUPPORTED"
+          }
+        ],
+        "id": "ef559b0c74feb727dcf5450cdac6d7893252d02ad1a71a86fcdebcfb9f0d1571",
+        "results": {
+          "bmc": "FAIL",
+          "interface": "PASS",
+          "lint": "PASS",
+          "replay": "REPLAY_UNSUPPORTED",
+          "simulation": "FAIL"
+        }
+      },
+      "faulty_verified": false,
+      "name": "lookahead",
+      "reference": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "a": [
+                  "input",
+                  4,
+                  false
+                ],
+                "b": [
+                  "input",
+                  4,
+                  false
+                ],
+                "cin": [
+                  "input",
+                  1,
+                  false
+                ],
+                "sum": [
+                  "output",
+                  5,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 512
+            },
+            "stage": "simulation",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "lookahead-REQ-001",
+                  "lookahead-REQ-002",
+                  "lookahead-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "bmc",
+            "status": "BOUNDED_PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "prove",
+              "properties": {
+                "matches_oracle": [
+                  "lookahead-REQ-001",
+                  "lookahead-REQ-002",
+                  "lookahead-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "prove",
+            "status": "PROVEN"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "cover",
+              "properties": {
+                "matches_oracle": [
+                  "lookahead-REQ-001",
+                  "lookahead-REQ-002",
+                  "lookahead-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "cover/job/engine_0/trace0.vcd"
+              ]
+            },
+            "stage": "cover",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "area_um2": null,
+              "cells": 20,
+              "combinational": 20,
+              "distribution": {
+                "$_NAND_": 12,
+                "$_XOR_": 8
+              },
+              "latches": 0,
+              "library_hash": null,
+              "memory_cells": 0,
+              "netlist_hash": "f53769900f9cea8b5f968021bd5665ac5d0faff44ca15a3288d6c4c0a7946800",
+              "registers": 0,
+              "wires": 20
+            },
+            "stage": "synthesis",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "comparison_sha256": "c2297acfc947985f29857c732cb0de55869ec3b1ceedfc68f034d9907b5488d8",
+              "depth": 12,
+              "mode": "prove",
+              "properties": [
+                "equal_outputs_each_observed_cycle"
+              ],
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "netlist_equivalence",
+            "status": "PROVEN"
+          }
+        ],
+        "id": "ff93590e43d91fe1bba5691f68a06176e055648451d4e4330e13df65bbafe21c",
+        "results": {
+          "bmc": "BOUNDED_PASS",
+          "cover": "PASS",
+          "interface": "PASS",
+          "lint": "PASS",
+          "netlist_equivalence": "PROVEN",
+          "prove": "PROVEN",
+          "simulation": "PASS",
+          "synthesis": "PASS"
+        }
+      },
+      "reference_verified": true,
+      "seconds": 3.5851545479999913
+    },
+    {
+      "artifact_bytes": 580387,
+      "contract": "2669c48e66001dd0fb3cef1df098ea26a461a6249213a523e8f2d725aa67e014",
+      "faulty": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "a": [
+                  "input",
+                  4,
+                  false
+                ],
+                "b": [
+                  "input",
+                  4,
+                  false
+                ],
+                "y": [
+                  "output",
+                  4,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 256,
+              "expected": [
+                "1111"
+              ],
+              "index": 31,
+              "observed": [
+                "1110"
+              ]
+            },
+            "stage": "simulation",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "saturating-REQ-001",
+                  "saturating-REQ-002",
+                  "saturating-REQ-003"
+                ]
+              },
+              "raw": "FAIL",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "bmc/job/engine_0/trace.vcd"
+              ]
+            },
+            "stage": "bmc",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "reason": "unsupported assertion log"
+            },
+            "stage": "replay",
+            "status": "REPLAY_UNSUPPORTED"
+          }
+        ],
+        "id": "a2600299093dc26c9e2bedbbb8230b6adf5dc63b1e32e845417065caf12e4931",
+        "results": {
+          "bmc": "FAIL",
+          "interface": "PASS",
+          "lint": "PASS",
+          "replay": "REPLAY_UNSUPPORTED",
+          "simulation": "FAIL"
+        }
+      },
+      "faulty_verified": false,
+      "name": "saturating",
+      "reference": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "a": [
+                  "input",
+                  4,
+                  false
+                ],
+                "b": [
+                  "input",
+                  4,
+                  false
+                ],
+                "y": [
+                  "output",
+                  4,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 256
+            },
+            "stage": "simulation",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "saturating-REQ-001",
+                  "saturating-REQ-002",
+                  "saturating-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "bmc",
+            "status": "BOUNDED_PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "prove",
+              "properties": {
+                "matches_oracle": [
+                  "saturating-REQ-001",
+                  "saturating-REQ-002",
+                  "saturating-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "prove",
+            "status": "PROVEN"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "cover",
+              "properties": {
+                "matches_oracle": [
+                  "saturating-REQ-001",
+                  "saturating-REQ-002",
+                  "saturating-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "cover/job/engine_0/trace0.vcd"
+              ]
+            },
+            "stage": "cover",
+            "status": "BLOCKED"
+          }
+        ],
+        "id": "ce00a36369b27933b0e377289f1b88c99259f968080f69a704c80300dd91cdc8",
+        "results": {
+          "bmc": "BOUNDED_PASS",
+          "cover": "BLOCKED",
+          "interface": "PASS",
+          "lint": "PASS",
+          "prove": "PROVEN",
+          "simulation": "PASS"
+        }
+      },
+      "reference_verified": false,
+      "seconds": 2.422388184000056
+    },
+    {
+      "artifact_bytes": 1037346,
+      "cells": 30,
+      "contract": "37721fd52a4cddde20ff39255af1f70ce99c308e45af95264a57f5b4b8a5e43a",
+      "faulty": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "a": [
+                  "input",
+                  4,
+                  true
+                ],
+                "b": [
+                  "input",
+                  4,
+                  true
+                ],
+                "sub": [
+                  "input",
+                  1,
+                  false
+                ],
+                "y": [
+                  "output",
+                  5,
+                  true
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 512,
+              "expected": [
+                "11111"
+              ],
+              "index": 3,
+              "observed": [
+                "00001"
+              ]
+            },
+            "stage": "simulation",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "signed_unit-REQ-001",
+                  "signed_unit-REQ-002",
+                  "signed_unit-REQ-003"
+                ]
+              },
+              "raw": "FAIL",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "bmc/job/engine_0/trace.vcd"
+              ]
+            },
+            "stage": "bmc",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "reason": "unsupported assertion log"
+            },
+            "stage": "replay",
+            "status": "REPLAY_UNSUPPORTED"
+          }
+        ],
+        "id": "b74f0441bdf2de3bb2f0029bbac6651361aa599af7bd868b1e1f160be35a957d",
+        "results": {
+          "bmc": "FAIL",
+          "interface": "PASS",
+          "lint": "PASS",
+          "replay": "REPLAY_UNSUPPORTED",
+          "simulation": "FAIL"
+        }
+      },
+      "faulty_verified": false,
+      "name": "signed_unit",
+      "reference": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "a": [
+                  "input",
+                  4,
+                  true
+                ],
+                "b": [
+                  "input",
+                  4,
+                  true
+                ],
+                "sub": [
+                  "input",
+                  1,
+                  false
+                ],
+                "y": [
+                  "output",
+                  5,
+                  true
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 512
+            },
+            "stage": "simulation",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "signed_unit-REQ-001",
+                  "signed_unit-REQ-002",
+                  "signed_unit-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "bmc",
+            "status": "BOUNDED_PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "prove",
+              "properties": {
+                "matches_oracle": [
+                  "signed_unit-REQ-001",
+                  "signed_unit-REQ-002",
+                  "signed_unit-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "prove",
+            "status": "PROVEN"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "depth": 12,
+              "mode": "cover",
+              "properties": {
+                "matches_oracle": [
+                  "signed_unit-REQ-001",
+                  "signed_unit-REQ-002",
+                  "signed_unit-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "cover/job/engine_0/trace0.vcd"
+              ]
+            },
+            "stage": "cover",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "area_um2": null,
+              "cells": 30,
+              "combinational": 30,
+              "distribution": {
+                "$_ANDNOT_": 2,
+                "$_AND_": 1,
+                "$_MUX_": 2,
+                "$_NAND_": 11,
+                "$_NOR_": 2,
+                "$_OR_": 2,
+                "$_XNOR_": 3,
+                "$_XOR_": 7
+              },
+              "latches": 0,
+              "library_hash": null,
+              "memory_cells": 0,
+              "netlist_hash": "84e955aeefa5cb680874e05d314dd98fa649a39cfadaceee124dc5847c9b5a7a",
+              "registers": 0,
+              "wires": 29
+            },
+            "stage": "synthesis",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "comparison_sha256": "ddf53c5253d8e41796a168e42a3d01f2949eb3e1d6480b6a62d5d8e1bbf0256b",
+              "depth": 12,
+              "mode": "prove",
+              "properties": [
+                "equal_outputs_each_observed_cycle"
+              ],
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "netlist_equivalence",
+            "status": "PROVEN"
+          }
+        ],
+        "id": "e9816c4f14bd1b3ee505536c783ca87558c9bd51a8ef489536ad3d01d321db26",
+        "results": {
+          "bmc": "BOUNDED_PASS",
+          "cover": "PASS",
+          "interface": "PASS",
+          "lint": "PASS",
+          "netlist_equivalence": "PROVEN",
+          "prove": "PROVEN",
+          "simulation": "PASS",
+          "synthesis": "PASS"
+        }
+      },
+      "reference_verified": true,
+      "seconds": 3.592015253999989
+    },
+    {
+      "artifact_bytes": 828027,
+      "cells": 72,
+      "contract": "00b558ac45d72c7b3ae8294824092d2e52eaa7b459b5b977d4fbb3dd24be608c",
+      "faulty": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [
+                "%Warning-WIDTHEXPAND: design.sv:3:28: Operator ADD expects 8 bits on the LHS, but LHS's VARREF 'a' generates 4 bits.",
+                "                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.055",
+                "%Warning-WIDTHEXPAND: design.sv:3:28: Operator ADD expects 8 bits on the RHS, but RHS's VARREF 'b' generates 4 bits."
+              ],
+              "warnings": [
+                "WIDTHEXPAND",
+                "WIDTHEXPAND"
+              ]
+            },
+            "stage": "lint",
+            "status": "FAIL"
+          }
+        ],
+        "id": "51c1fd5d7716c7bf618ec4c224ef8474fba68df9fb11f05f76c494da20d46c14",
+        "results": {
+          "lint": "FAIL"
+        }
+      },
+      "faulty_verified": false,
+      "name": "multiply",
+      "reference": {
+        "details": [
+          {
+            "details": {
+              "diagnostics": [],
+              "warnings": []
+            },
+            "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "a": [
+                  "input",
+                  4,
+                  false
+                ],
+                "b": [
+                  "input",
+                  4,
+                  false
+                ],
+                "clk": [
+                  "input",
+                  1,
+                  false
+                ],
+                "product": [
+                  "output",
+                  8,
+                  false
+                ],
+                "rst": [
+                  "input",
+                  1,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 96
+            },
+            "stage": "simulation",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "multiply-REQ-001",
+                  "multiply-REQ-002",
+                  "multiply-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "bmc",
+            "status": "BOUNDED_PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "prove",
+              "properties": {
+                "matches_oracle": [
+                  "multiply-REQ-001",
+                  "multiply-REQ-002",
+                  "multiply-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "prove",
+            "status": "PROVEN"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "cover",
+              "properties": {
+                "matches_oracle": [
+                  "multiply-REQ-001",
+                  "multiply-REQ-002",
+                  "multiply-REQ-003"
+                ]
+              },
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "cover/job/engine_0/trace0.vcd"
+              ]
+            },
+            "stage": "cover",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "area_um2": null,
+              "cells": 72,
+              "combinational": 64,
+              "distribution": {
+                "$_ANDNOT_": 1,
+                "$_AND_": 18,
+                "$_NAND_": 24,
+                "$_NOR_": 1,
+                "$_OR_": 2,
+                "$_SDFF_PP0_": 8,
+                "$_XNOR_": 5,
+                "$_XOR_": 13
+              },
+              "latches": 0,
+              "library_hash": null,
+              "memory_cells": 0,
+              "netlist_hash": "7d84a67efcf64c4ca6f128ce65e5c98385d65a3c354eebd7063c77104a9d9526",
+              "registers": 8,
+              "wires": 67
+            },
+            "stage": "synthesis",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "comparison_sha256": "df93cd41e6f8e176dd156d6f74ff5abfa20d8ccb77b7aacff1ce6534be542571",
+              "depth": 12,
+              "mode": "prove",
+              "properties": [
+                "equal_outputs_each_observed_cycle"
+              ],
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "netlist_equivalence",
+            "status": "PROVEN"
+          }
+        ],
+        "id": "d52f9a93055a65d6d3b2adf580b457ba4060602b14db70edabd19ad70dae5966",
+        "results": {
+          "bmc": "BOUNDED_PASS",
+          "cover": "PASS",
+          "interface": "PASS",
+          "lint": "PASS",
+          "netlist_equivalence": "PROVEN",
+          "prove": "PROVEN",
+          "simulation": "PASS",
+          "synthesis": "PASS"
+        }
+      },
+      "reference_verified": true,
+      "seconds": 3.038189685999896
+    }
+  ],
+  "suite": "development",
+  "summary": {
+    "bmc": 12,
+    "cover": 11,
+    "faulty_bmc_fail": 11,
+    "faulty_replay_fail": 1,
+    "faulty_simulation_fail": 11,
+    "interface": 12,
+    "lint": 12,
+    "n": 12,
+    "netlist_equivalence": 11,
+    "prove": 12,
+    "seconds_mean": 3.1488773564999897,
+    "seconds_median": 3.0689260594999723,
+    "seconds_sd": 0.3628276667575153,
+    "simulation": 12,
+    "synthesis": 11,
+    "timeouts": 0,
+    "unknown_proofs": 0,
+    "verified": 11
+  }
+}
