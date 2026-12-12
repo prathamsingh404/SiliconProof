@@ -178,3 +178,21 @@
 **Research review and unnecessary complexity** — induction from arbitrary illegal counter values caused inconclusive comparisons. No general benefit claimed.
 
 **Requirements review and next decision** — Proceed. Expand fixtures and predefine study.
+
+## Milestone 10 • Benchmark original designs and ablate controller feedback
+
+**Original objective** — Benchmark original designs and ablate controller feedback (§41, phase 10).
+
+**Actual implementation and files modified** — scripts fixtures, study.json, benchmark.py, upstream.py, research JSON and analyze.py.
+
+**Evidence** — benchmark development/evaluation, scripts/ablate.py, scripts/analyze.py, pytest benchmark and trace.
+
+**Actual results** — 24/24 references verified with synthesis equivalence, 24/24 authored faults replayed. Initial cover hit SQLite file race. Fixed frame zero parser, width-invalid multiplier mutant, shadowed valid signal and UART index. First runs retained.
+
+**Architecture and correctness review** — ABC PDR for hidden sequential state with formal memory lowering and anyseq undef per Yosys help. Prompt-only smoke on one VerilogEval v2 and one RTLLM file plus 50 BenchMT cases, five marked revised.
+
+**Security review** — never execute downloaded datasets.
+
+**Research review and unnecessary complexity** — First runs diagnose integration issues. Deterministic feedback study is not a model comparison.
+
+**Requirements review and next decision** — Proceed. Build distribution, CLI and evidence validation.

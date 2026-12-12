@@ -1,7 +1,7 @@
 {
   "rows": [
     {
-      "artifact_bytes": 840576,
+      "artifact_bytes": 840564,
       "cells": 8,
       "contract": "f78e78547377d7a0059362914788179d5b5e4776e03270c63b5471861f1001ca",
       "faulty": {
@@ -280,10 +280,10 @@
         }
       },
       "reference_verified": true,
-      "seconds": 3.703027289000147
+      "seconds": 3.943198802000097
     },
     {
-      "artifact_bytes": 517596,
+      "artifact_bytes": 522957,
       "cells": 3,
       "contract": "6c1fda33458a1498d931e37dcc23d65423f560f9caa67c5e49651702d2086420",
       "faulty": {
@@ -357,10 +357,17 @@
           },
           {
             "details": {
-              "reason": "unsupported assertion log"
+              "cases": 1,
+              "expected": [
+                "0"
+              ],
+              "index": 0,
+              "observed": [
+                "1"
+              ]
             },
             "stage": "replay",
-            "status": "REPLAY_UNSUPPORTED"
+            "status": "FAIL"
           }
         ],
         "id": "f4e292ee06c6eb173a1a52fbc014187c9689df446e047f51abdd5b68f767dc53",
@@ -368,7 +375,7 @@
           "bmc": "FAIL",
           "interface": "PASS",
           "lint": "PASS",
-          "replay": "REPLAY_UNSUPPORTED",
+          "replay": "FAIL",
           "simulation": "FAIL"
         }
       },
@@ -522,10 +529,10 @@
         }
       },
       "reference_verified": true,
-      "seconds": 2.9248654090001764
+      "seconds": 3.140662526000142
     },
     {
-      "artifact_bytes": 1624659,
+      "artifact_bytes": 1634464,
       "cells": 47,
       "contract": "dcfd2fd99cc1ab5f39479f3c7aa8763c9270a9a6775b87d7c4a11f5368c0eb5d",
       "faulty": {
@@ -604,10 +611,17 @@
           },
           {
             "details": {
-              "reason": "unsupported assertion log"
+              "cases": 1,
+              "expected": [
+                "0100"
+              ],
+              "index": 0,
+              "observed": [
+                "0110"
+              ]
             },
             "stage": "replay",
-            "status": "REPLAY_UNSUPPORTED"
+            "status": "FAIL"
           }
         ],
         "id": "41ef0f619ca64989b9170ce5aa3ce4537c6e33abb780d7b2680cb2c507c4c7a2",
@@ -615,7 +629,7 @@
           "bmc": "FAIL",
           "interface": "PASS",
           "lint": "PASS",
-          "replay": "REPLAY_UNSUPPORTED",
+          "replay": "FAIL",
           "simulation": "FAIL"
         }
       },
@@ -782,10 +796,10 @@
         }
       },
       "reference_verified": true,
-      "seconds": 3.3877092770001127
+      "seconds": 3.4878445360000114
     },
     {
-      "artifact_bytes": 566147,
+      "artifact_bytes": 574634,
       "cells": 5,
       "contract": "145bf3b22b95348daebc112f55938e962c6c8f8f18b32966931582264ffbd206",
       "faulty": {
@@ -861,10 +875,19 @@
           },
           {
             "details": {
-              "reason": "unsupported assertion log"
+              "cases": 1,
+              "expected": [
+                "1",
+                "11"
+              ],
+              "index": 0,
+              "observed": [
+                "1",
+                "10"
+              ]
             },
             "stage": "replay",
-            "status": "REPLAY_UNSUPPORTED"
+            "status": "FAIL"
           }
         ],
         "id": "bf28545596291e0629a8c839459576945a7d25992709ed6a056d94fcab4af18f",
@@ -872,7 +895,7 @@
           "bmc": "FAIL",
           "interface": "PASS",
           "lint": "PASS",
-          "replay": "REPLAY_UNSUPPORTED",
+          "replay": "FAIL",
           "simulation": "FAIL"
         }
       },
@@ -1027,10 +1050,10 @@
         }
       },
       "reference_verified": true,
-      "seconds": 3.00801576799995
+      "seconds": 3.223368943000196
     },
     {
-      "artifact_bytes": 553396,
+      "artifact_bytes": 560700,
       "cells": 9,
       "contract": "e8f2a8a126fa8f4c52cb191037336c9834543b91b86ec22ac8087cef7e173b98",
       "faulty": {
@@ -1104,10 +1127,17 @@
           },
           {
             "details": {
-              "reason": "unsupported assertion log"
+              "cases": 1,
+              "expected": [
+                "010"
+              ],
+              "index": 0,
+              "observed": [
+                "011"
+              ]
             },
             "stage": "replay",
-            "status": "REPLAY_UNSUPPORTED"
+            "status": "FAIL"
           }
         ],
         "id": "d99e851475d1a140de02b3b4f718df4190e996929edb794cfb742465662187bd",
@@ -1115,7 +1145,7 @@
           "bmc": "FAIL",
           "interface": "PASS",
           "lint": "PASS",
-          "replay": "REPLAY_UNSUPPORTED",
+          "replay": "FAIL",
           "simulation": "FAIL"
         }
       },
@@ -1268,10 +1298,10 @@
         }
       },
       "reference_verified": true,
-      "seconds": 2.9642689329998575
+      "seconds": 3.203842899000165
     },
     {
-      "artifact_bytes": 516578,
+      "artifact_bytes": 522621,
       "cells": 2,
       "contract": "c6029581f09491e6913fbdacd2bc1393faaa6d79329708b102dd7adffaa68f1f",
       "faulty": {
@@ -1354,10 +1384,19 @@
           },
           {
             "details": {
-              "reason": "unsupported assertion log"
+              "cases": 1,
+              "expected": [
+                "0",
+                "0"
+              ],
+              "index": 0,
+              "observed": [
+                "1",
+                "0"
+              ]
             },
             "stage": "replay",
-            "status": "REPLAY_UNSUPPORTED"
+            "status": "FAIL"
           }
         ],
         "id": "48b4fc0844127209e7a26020db3a88baea5a20f7069cf003d9f9b0209dc6737b",
@@ -1365,7 +1404,7 @@
           "bmc": "FAIL",
           "interface": "PASS",
           "lint": "PASS",
-          "replay": "REPLAY_UNSUPPORTED",
+          "replay": "FAIL",
           "simulation": "FAIL"
         }
       },
@@ -1527,10 +1566,10 @@
         }
       },
       "reference_verified": true,
-      "seconds": 2.9240426679998563
+      "seconds": 2.9230900399998063
     },
     {
-      "artifact_bytes": 525570,
+      "artifact_bytes": 531731,
       "cells": 9,
       "contract": "1ed62da89e6bc288145006629ddfe776371a9a60e4376f55d3e821d6c38c85ad",
       "faulty": {
@@ -1604,10 +1643,17 @@
           },
           {
             "details": {
-              "reason": "unsupported assertion log"
+              "cases": 1,
+              "expected": [
+                "1000"
+              ],
+              "index": 0,
+              "observed": [
+                "0000"
+              ]
             },
             "stage": "replay",
-            "status": "REPLAY_UNSUPPORTED"
+            "status": "FAIL"
           }
         ],
         "id": "206f3379647338457e9ca78c3fae1dcf84217e862b109e1175f1495bbb5b1a91",
@@ -1615,7 +1661,7 @@
           "bmc": "FAIL",
           "interface": "PASS",
           "lint": "PASS",
-          "replay": "REPLAY_UNSUPPORTED",
+          "replay": "FAIL",
           "simulation": "FAIL"
         }
       },
@@ -1772,10 +1818,10 @@
         }
       },
       "reference_verified": true,
-      "seconds": 3.0996624330000486
+      "seconds": 3.2456595769999694
     },
     {
-      "artifact_bytes": 1187818,
+      "artifact_bytes": 1203119,
       "cells": 20,
       "contract": "a982f6e5465c3905877eb2da7ca8b49907ac2dbc6c1262a185059d7c230a59c2",
       "faulty": {
@@ -1854,10 +1900,17 @@
           },
           {
             "details": {
-              "reason": "unsupported assertion log"
+              "cases": 1,
+              "expected": [
+                "10100"
+              ],
+              "index": 0,
+              "observed": [
+                "10101"
+              ]
             },
             "stage": "replay",
-            "status": "REPLAY_UNSUPPORTED"
+            "status": "FAIL"
           }
         ],
         "id": "c86f4a61050ec98696a0fa516c05d5bc66ba097194e8fb6a3f30c3dada27f52a",
@@ -1865,7 +1918,7 @@
           "bmc": "FAIL",
           "interface": "PASS",
           "lint": "PASS",
-          "replay": "REPLAY_UNSUPPORTED",
+          "replay": "FAIL",
           "simulation": "FAIL"
         }
       },
@@ -2025,10 +2078,10 @@
         }
       },
       "reference_verified": true,
-      "seconds": 3.137188828999797
+      "seconds": 3.229070180000008
     },
     {
-      "artifact_bytes": 1268770,
+      "artifact_bytes": 1282164,
       "cells": 20,
       "contract": "86436dbfcf34d8c75d46fe7c7f84f0fbd24a1aa29383c297689e07a3d82c65cd",
       "faulty": {
@@ -2107,10 +2160,17 @@
           },
           {
             "details": {
-              "reason": "unsupported assertion log"
+              "cases": 1,
+              "expected": [
+                "10100"
+              ],
+              "index": 0,
+              "observed": [
+                "00100"
+              ]
             },
             "stage": "replay",
-            "status": "REPLAY_UNSUPPORTED"
+            "status": "FAIL"
           }
         ],
         "id": "ef559b0c74feb727dcf5450cdac6d7893252d02ad1a71a86fcdebcfb9f0d1571",
@@ -2118,7 +2178,7 @@
           "bmc": "FAIL",
           "interface": "PASS",
           "lint": "PASS",
-          "replay": "REPLAY_UNSUPPORTED",
+          "replay": "FAIL",
           "simulation": "FAIL"
         }
       },
@@ -2278,10 +2338,11 @@
         }
       },
       "reference_verified": true,
-      "seconds": 3.5851545479999913
+      "seconds": 3.7315157709999767
     },
     {
-      "artifact_bytes": 580387,
+      "artifact_bytes": 765528,
+      "cells": 20,
       "contract": "2669c48e66001dd0fb3cef1df098ea26a461a6249213a523e8f2d725aa67e014",
       "faulty": {
         "details": [
@@ -2354,10 +2415,17 @@
           },
           {
             "details": {
-              "reason": "unsupported assertion log"
+              "cases": 1,
+              "expected": [
+                "1111"
+              ],
+              "index": 0,
+              "observed": [
+                "1110"
+              ]
             },
             "stage": "replay",
-            "status": "REPLAY_UNSUPPORTED"
+            "status": "FAIL"
           }
         ],
         "id": "a2600299093dc26c9e2bedbbb8230b6adf5dc63b1e32e845417065caf12e4931",
@@ -2365,7 +2433,7 @@
           "bmc": "FAIL",
           "interface": "PASS",
           "lint": "PASS",
-          "replay": "REPLAY_UNSUPPORTED",
+          "replay": "FAIL",
           "simulation": "FAIL"
         }
       },
@@ -2469,24 +2537,65 @@
               ]
             },
             "stage": "cover",
-            "status": "BLOCKED"
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "area_um2": null,
+              "cells": 20,
+              "combinational": 20,
+              "distribution": {
+                "$_AND_": 3,
+                "$_NAND_": 10,
+                "$_NOR_": 1,
+                "$_OR_": 1,
+                "$_XNOR_": 3,
+                "$_XOR_": 2
+              },
+              "latches": 0,
+              "library_hash": null,
+              "memory_cells": 0,
+              "netlist_hash": "46afbffc6b3231bf9bd6bd5264ef727f87e0f52ea25ecf52383a6f087e9bd6b5",
+              "registers": 0,
+              "wires": 19
+            },
+            "stage": "synthesis",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "assumptions": [],
+              "comparison_sha256": "7bdc03b170d223eb71346d66045fbbb68cac2501ca9bd500f2514c5c8b0317cc",
+              "depth": 12,
+              "mode": "prove",
+              "properties": [
+                "equal_outputs_each_observed_cycle"
+              ],
+              "raw": "PASS",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": []
+            },
+            "stage": "netlist_equivalence",
+            "status": "PROVEN"
           }
         ],
         "id": "ce00a36369b27933b0e377289f1b88c99259f968080f69a704c80300dd91cdc8",
         "results": {
           "bmc": "BOUNDED_PASS",
-          "cover": "BLOCKED",
+          "cover": "PASS",
           "interface": "PASS",
           "lint": "PASS",
+          "netlist_equivalence": "PROVEN",
           "prove": "PROVEN",
-          "simulation": "PASS"
+          "simulation": "PASS",
+          "synthesis": "PASS"
         }
       },
-      "reference_verified": false,
-      "seconds": 2.422388184000056
+      "reference_verified": true,
+      "seconds": 3.1342534989998967
     },
     {
-      "artifact_bytes": 1037346,
+      "artifact_bytes": 1044701,
       "cells": 30,
       "contract": "37721fd52a4cddde20ff39255af1f70ce99c308e45af95264a57f5b4b8a5e43a",
       "faulty": {
@@ -2565,10 +2674,17 @@
           },
           {
             "details": {
-              "reason": "unsupported assertion log"
+              "cases": 1,
+              "expected": [
+                "11000"
+              ],
+              "index": 0,
+              "observed": [
+                "01000"
+              ]
             },
             "stage": "replay",
-            "status": "REPLAY_UNSUPPORTED"
+            "status": "FAIL"
           }
         ],
         "id": "b74f0441bdf2de3bb2f0029bbac6651361aa599af7bd868b1e1f160be35a957d",
@@ -2576,7 +2692,7 @@
           "bmc": "FAIL",
           "interface": "PASS",
           "lint": "PASS",
-          "replay": "REPLAY_UNSUPPORTED",
+          "replay": "FAIL",
           "simulation": "FAIL"
         }
       },
@@ -2742,33 +2858,115 @@
         }
       },
       "reference_verified": true,
-      "seconds": 3.592015253999989
+      "seconds": 3.4422935290001533
     },
     {
-      "artifact_bytes": 828027,
+      "artifact_bytes": 1034381,
       "cells": 72,
       "contract": "00b558ac45d72c7b3ae8294824092d2e52eaa7b459b5b977d4fbb3dd24be608c",
       "faulty": {
         "details": [
           {
             "details": {
-              "diagnostics": [
-                "%Warning-WIDTHEXPAND: design.sv:3:28: Operator ADD expects 8 bits on the LHS, but LHS's VARREF 'a' generates 4 bits.",
-                "                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.055",
-                "%Warning-WIDTHEXPAND: design.sv:3:28: Operator ADD expects 8 bits on the RHS, but RHS's VARREF 'b' generates 4 bits."
-              ],
-              "warnings": [
-                "WIDTHEXPAND",
-                "WIDTHEXPAND"
-              ]
+              "diagnostics": [],
+              "warnings": []
             },
             "stage": "lint",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "parameters": {},
+              "ports": {
+                "a": [
+                  "input",
+                  4,
+                  false
+                ],
+                "b": [
+                  "input",
+                  4,
+                  false
+                ],
+                "clk": [
+                  "input",
+                  1,
+                  false
+                ],
+                "product": [
+                  "output",
+                  8,
+                  false
+                ],
+                "rst": [
+                  "input",
+                  1,
+                  false
+                ]
+              }
+            },
+            "stage": "interface",
+            "status": "PASS"
+          },
+          {
+            "details": {
+              "cases": 96,
+              "expected": [
+                "11100001"
+              ],
+              "index": 1,
+              "observed": [
+                "00011110"
+              ]
+            },
+            "stage": "simulation",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "assumptions": [
+                "First sample has rst high, then unrestricted"
+              ],
+              "depth": 12,
+              "mode": "bmc",
+              "properties": {
+                "matches_oracle": [
+                  "multiply-REQ-001",
+                  "multiply-REQ-002",
+                  "multiply-REQ-003"
+                ]
+              },
+              "raw": "FAIL",
+              "solver": "Z3 version 4.15.5 - 64 bit",
+              "traces": [
+                "bmc/job/engine_0/trace.vcd"
+              ]
+            },
+            "stage": "bmc",
+            "status": "FAIL"
+          },
+          {
+            "details": {
+              "cases": 2,
+              "expected": [
+                "00000000"
+              ],
+              "index": 1,
+              "observed": [
+                "00000100"
+              ]
+            },
+            "stage": "replay",
             "status": "FAIL"
           }
         ],
-        "id": "51c1fd5d7716c7bf618ec4c224ef8474fba68df9fb11f05f76c494da20d46c14",
+        "id": "9bccaa120bcb2b850e0031d8503bd98236d0391477f27ca8835f779f9d4783be",
         "results": {
-          "lint": "FAIL"
+          "bmc": "FAIL",
+          "interface": "PASS",
+          "lint": "PASS",
+          "replay": "FAIL",
+          "simulation": "FAIL"
         }
       },
       "faulty_verified": false,
@@ -2946,28 +3144,28 @@
         }
       },
       "reference_verified": true,
-      "seconds": 3.038189685999896
+      "seconds": 3.899918347000039
     }
   ],
   "suite": "development",
   "summary": {
     "bmc": 12,
-    "cover": 11,
-    "faulty_bmc_fail": 11,
-    "faulty_replay_fail": 1,
-    "faulty_simulation_fail": 11,
+    "cover": 12,
+    "faulty_bmc_fail": 12,
+    "faulty_replay_fail": 12,
+    "faulty_simulation_fail": 12,
     "interface": 12,
     "lint": 12,
     "n": 12,
-    "netlist_equivalence": 11,
+    "netlist_equivalence": 12,
     "prove": 12,
-    "seconds_mean": 3.1488773564999897,
-    "seconds_median": 3.0689260594999723,
-    "seconds_sd": 0.3628276667575153,
+    "seconds_mean": 3.383726554083372,
+    "seconds_median": 3.2373648784999887,
+    "seconds_sd": 0.32322914042911993,
     "simulation": 12,
-    "synthesis": 11,
+    "synthesis": 12,
     "timeouts": 0,
     "unknown_proofs": 0,
-    "verified": 11
+    "verified": 12
   }
 }

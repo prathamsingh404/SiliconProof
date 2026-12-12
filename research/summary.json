@@ -1,0 +1,33 @@
+{
+  "artifact_bytes": 101234951,
+  "bmc": 24,
+  "cover": 24,
+  "faulty_bmc_fail": 24,
+  "faulty_replay_fail": 24,
+  "faulty_simulation_fail": 24,
+  "interface": 24,
+  "lint": 24,
+  "n": 24,
+  "netlist_equivalence": 24,
+  "prove": 24,
+  "replay_controller": {
+    "accepted": 11,
+    "calls": 11,
+    "duplicates": 0,
+    "mean_attempts": 0.8461538461538461,
+    "median_attempts": 1,
+    "trials": 13
+  },
+  "screening": {
+    "baseline_only_retains_front": true,
+    "full_routes": 3
+  },
+  "seconds_mean": 5.256429389500037,
+  "seconds_median": 3.2373648784999887,
+  "seconds_sd": 5.576138416987456,
+  "simulation": 24,
+  "synthesis": 24,
+  "timeouts": 0,
+  "unknown_proofs": 0,
+  "verified": 24
+}

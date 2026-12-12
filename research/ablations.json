@@ -1,0 +1,336 @@
+[
+  {
+    "attempts": [],
+    "calls": 0,
+    "characters": 0,
+    "checks": {
+      "bmc": "FAIL",
+      "interface": "PASS",
+      "lint": "PASS",
+      "replay": "FAIL",
+      "simulation": "FAIL"
+    },
+    "disable": "",
+    "level": 0,
+    "seconds": 1.3477109499999642,
+    "verified": false
+  },
+  {
+    "attempts": [],
+    "calls": 0,
+    "characters": 0,
+    "checks": {
+      "bmc": "FAIL",
+      "interface": "PASS",
+      "lint": "PASS",
+      "replay": "FAIL",
+      "simulation": "FAIL"
+    },
+    "disable": "",
+    "level": 1,
+    "seconds": 0.8587022250001155,
+    "verified": false
+  },
+  {
+    "attempts": [
+      {
+        "changed_lines": 2,
+        "decision": "accepted",
+        "evidence": "attempt-1",
+        "failure": "simulation",
+        "original": "bf559716b88191d40e3f45de03f48e5c8a28258a10b2ffa94e72cc94c5668139",
+        "proposed": "fa83d3061d261c3b7f338a21a0bd415aa5e9f2f19bc231795b7e1db8e8d20cf2",
+        "seconds": 1.6866837600000508
+      }
+    ],
+    "calls": 1,
+    "characters": 3053,
+    "checks": {
+      "bmc": "BOUNDED_PASS",
+      "cover": "PASS",
+      "interface": "PASS",
+      "lint": "PASS",
+      "prove": "PROVEN",
+      "simulation": "PASS"
+    },
+    "disable": "",
+    "level": 2,
+    "seconds": 2.545234123,
+    "verified": true
+  },
+  {
+    "attempts": [
+      {
+        "changed_lines": 2,
+        "decision": "accepted",
+        "evidence": "attempt-1",
+        "failure": "simulation",
+        "original": "bf559716b88191d40e3f45de03f48e5c8a28258a10b2ffa94e72cc94c5668139",
+        "proposed": "fa83d3061d261c3b7f338a21a0bd415aa5e9f2f19bc231795b7e1db8e8d20cf2",
+        "seconds": 1.7163425559999723
+      }
+    ],
+    "calls": 1,
+    "characters": 3423,
+    "checks": {
+      "bmc": "BOUNDED_PASS",
+      "cover": "PASS",
+      "interface": "PASS",
+      "lint": "PASS",
+      "prove": "PROVEN",
+      "simulation": "PASS"
+    },
+    "disable": "",
+    "level": 3,
+    "seconds": 2.5705463210001653,
+    "verified": true
+  },
+  {
+    "attempts": [
+      {
+        "changed_lines": 2,
+        "decision": "accepted",
+        "evidence": "attempt-1",
+        "failure": "simulation",
+        "original": "bf559716b88191d40e3f45de03f48e5c8a28258a10b2ffa94e72cc94c5668139",
+        "proposed": "fa83d3061d261c3b7f338a21a0bd415aa5e9f2f19bc231795b7e1db8e8d20cf2",
+        "seconds": 1.693374466000023
+      }
+    ],
+    "calls": 1,
+    "characters": 5113,
+    "checks": {
+      "bmc": "BOUNDED_PASS",
+      "cover": "PASS",
+      "interface": "PASS",
+      "lint": "PASS",
+      "prove": "PROVEN",
+      "simulation": "PASS"
+    },
+    "disable": "",
+    "level": 4,
+    "seconds": 2.630100375999973,
+    "verified": true
+  },
+  {
+    "attempts": [
+      {
+        "changed_lines": 2,
+        "decision": "accepted",
+        "evidence": "attempt-1",
+        "failure": "simulation",
+        "original": "bf559716b88191d40e3f45de03f48e5c8a28258a10b2ffa94e72cc94c5668139",
+        "proposed": "fa83d3061d261c3b7f338a21a0bd415aa5e9f2f19bc231795b7e1db8e8d20cf2",
+        "seconds": 1.8155123090000416
+      }
+    ],
+    "calls": 1,
+    "characters": 3943,
+    "checks": {
+      "bmc": "BOUNDED_PASS",
+      "cover": "PASS",
+      "interface": "PASS",
+      "lint": "PASS",
+      "prove": "PROVEN",
+      "simulation": "PASS"
+    },
+    "disable": "",
+    "level": 5,
+    "seconds": 2.6679560929999298,
+    "verified": true
+  },
+  {
+    "attempts": [
+      {
+        "changed_lines": 2,
+        "decision": "accepted",
+        "evidence": "attempt-1",
+        "failure": "simulation",
+        "original": "bf559716b88191d40e3f45de03f48e5c8a28258a10b2ffa94e72cc94c5668139",
+        "proposed": "fa83d3061d261c3b7f338a21a0bd415aa5e9f2f19bc231795b7e1db8e8d20cf2",
+        "seconds": 1.6998618709999391
+      }
+    ],
+    "calls": 1,
+    "characters": 4058,
+    "checks": {
+      "bmc": "BOUNDED_PASS",
+      "cover": "PASS",
+      "interface": "PASS",
+      "lint": "PASS",
+      "prove": "PROVEN",
+      "simulation": "PASS"
+    },
+    "disable": "",
+    "level": 6,
+    "seconds": 2.5799818269999832,
+    "verified": true
+  },
+  {
+    "attempts": [
+      {
+        "changed_lines": 2,
+        "decision": "accepted",
+        "evidence": "attempt-1",
+        "failure": "simulation",
+        "original": "bf559716b88191d40e3f45de03f48e5c8a28258a10b2ffa94e72cc94c5668139",
+        "proposed": "fa83d3061d261c3b7f338a21a0bd415aa5e9f2f19bc231795b7e1db8e8d20cf2",
+        "seconds": 1.8163507019999088
+      }
+    ],
+    "calls": 1,
+    "characters": 4058,
+    "checks": {
+      "bmc": "BOUNDED_PASS",
+      "cover": "PASS",
+      "interface": "PASS",
+      "lint": "PASS",
+      "prove": "PROVEN",
+      "regression-0": "PASS",
+      "simulation": "PASS"
+    },
+    "disable": "",
+    "level": 7,
+    "seconds": 2.6502208169999903,
+    "verified": true
+  },
+  {
+    "attempts": [
+      {
+        "changed_lines": 2,
+        "decision": "accepted",
+        "evidence": "attempt-1",
+        "failure": "simulation",
+        "original": "bf559716b88191d40e3f45de03f48e5c8a28258a10b2ffa94e72cc94c5668139",
+        "proposed": "fa83d3061d261c3b7f338a21a0bd415aa5e9f2f19bc231795b7e1db8e8d20cf2",
+        "seconds": 1.8000380989999485
+      }
+    ],
+    "calls": 1,
+    "characters": 5228,
+    "checks": {
+      "bmc": "BOUNDED_PASS",
+      "cover": "PASS",
+      "interface": "PASS",
+      "lint": "PASS",
+      "prove": "PROVEN",
+      "regression-0": "PASS",
+      "simulation": "PASS"
+    },
+    "disable": "compression",
+    "level": 7,
+    "seconds": 2.652419968000004,
+    "verified": true
+  },
+  {
+    "attempts": [
+      {
+        "changed_lines": 2,
+        "decision": "accepted",
+        "evidence": "attempt-1",
+        "failure": "simulation",
+        "original": "bf559716b88191d40e3f45de03f48e5c8a28258a10b2ffa94e72cc94c5668139",
+        "proposed": "fa83d3061d261c3b7f338a21a0bd415aa5e9f2f19bc231795b7e1db8e8d20cf2",
+        "seconds": 1.900850637000076
+      }
+    ],
+    "calls": 1,
+    "characters": 3943,
+    "checks": {
+      "bmc": "BOUNDED_PASS",
+      "cover": "PASS",
+      "interface": "PASS",
+      "lint": "PASS",
+      "prove": "PROVEN",
+      "regression-0": "PASS",
+      "simulation": "PASS"
+    },
+    "disable": "localization",
+    "level": 7,
+    "seconds": 2.7169814549999955,
+    "verified": true
+  },
+  {
+    "attempts": [
+      {
+        "changed_lines": 2,
+        "decision": "accepted",
+        "evidence": "attempt-1",
+        "failure": "simulation",
+        "original": "bf559716b88191d40e3f45de03f48e5c8a28258a10b2ffa94e72cc94c5668139",
+        "proposed": "fa83d3061d261c3b7f338a21a0bd415aa5e9f2f19bc231795b7e1db8e8d20cf2",
+        "seconds": 1.7202759920000972
+      }
+    ],
+    "calls": 1,
+    "characters": 4058,
+    "checks": {
+      "bmc": "BOUNDED_PASS",
+      "cover": "PASS",
+      "interface": "PASS",
+      "lint": "PASS",
+      "prove": "PROVEN",
+      "simulation": "PASS"
+    },
+    "disable": "replay",
+    "level": 7,
+    "seconds": 2.5906484110000747,
+    "verified": true
+  },
+  {
+    "attempts": [
+      {
+        "changed_lines": 2,
+        "decision": "accepted",
+        "evidence": "attempt-1",
+        "failure": "simulation",
+        "original": "bf559716b88191d40e3f45de03f48e5c8a28258a10b2ffa94e72cc94c5668139",
+        "proposed": "fa83d3061d261c3b7f338a21a0bd415aa5e9f2f19bc231795b7e1db8e8d20cf2",
+        "seconds": 1.8118536340000446
+      }
+    ],
+    "calls": 1,
+    "characters": 4058,
+    "checks": {
+      "bmc": "BOUNDED_PASS",
+      "cover": "PASS",
+      "interface": "PASS",
+      "lint": "PASS",
+      "prove": "PROVEN",
+      "regression-0": "PASS",
+      "simulation": "PASS"
+    },
+    "disable": "dedup",
+    "level": 7,
+    "seconds": 2.691039859000057,
+    "verified": true
+  },
+  {
+    "attempts": [
+      {
+        "changed_lines": 2,
+        "decision": "accepted",
+        "evidence": "attempt-1",
+        "failure": "simulation",
+        "original": "bf559716b88191d40e3f45de03f48e5c8a28258a10b2ffa94e72cc94c5668139",
+        "proposed": "fa83d3061d261c3b7f338a21a0bd415aa5e9f2f19bc231795b7e1db8e8d20cf2",
+        "seconds": 1.8942113269999936
+      }
+    ],
+    "calls": 1,
+    "characters": 4043,
+    "checks": {
+      "bmc": "BOUNDED_PASS",
+      "cover": "PASS",
+      "interface": "PASS",
+      "lint": "PASS",
+      "prove": "PROVEN",
+      "regression-0": "PASS",
+      "simulation": "PASS"
+    },
+    "disable": "history",
+    "level": 7,
+    "seconds": 2.7251962749999166,
+    "verified": true
+  }
+]
