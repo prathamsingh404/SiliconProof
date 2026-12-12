@@ -1,0 +1,27 @@
+{
+  "configured": true,
+  "cpu_count": 16,
+  "model_endpoint_configured": false,
+  "openroad_bindings": true,
+  "optional": {
+    "bitwuzla": "0.9.1",
+    "boolector": "3.2.4",
+    "cocotb": null,
+    "eqy": "EQY v0.71-3-gd35005d",
+    "klayout": null,
+    "librelane": null,
+    "openroad": null
+  },
+  "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "ram_bytes": 12081889280,
+  "required": {
+    "bwrap": "bubblewrap 0.9.0",
+    "iverilog": "Icarus Verilog version 14.0 (devel) (s20260301-1495-g44c6434c9-dirty)",
+    "sby": "SBY v0.71-7-gb21f778",
+    "verilator": "Verilator 5.055 devel rev v5.054-600-ga3626904f (mod)",
+    "vvp": "Icarus Verilog runtime version 14.0 (devel) (s20260301-1495-g44c6434c9-dirty)",
+    "yosys": "Yosys 0.71+234 (git sha1 0cf34cb68, Release, Clang /usr/bin/clang++ 21.1.8)",
+    "z3": "Z3 version 4.15.5 - 64 bit"
+  }
+}

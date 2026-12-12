@@ -1,0 +1,197 @@
+{
+  "failure_cycle": 6,
+  "properties": [
+    "legal",
+    "matches_oracle"
+  ],
+  "raw": "bmc/job/engine_0/trace.vcd",
+  "rows": [
+    {
+      "cycle": 0,
+      "values": {
+        "clk": "1",
+        "count": "000",
+        "dut.clk": "1",
+        "dut.count": "000",
+        "dut.en": "0",
+        "dut.rst": "1",
+        "en": "0",
+        "expected_count": "000",
+        "legal_EN": "0",
+        "matches_oracle_EN": "0",
+        "rst": "1",
+        "sp_past_valid": "0"
+      }
+    },
+    {
+      "cycle": 1,
+      "values": {
+        "clk": "1",
+        "count": "000",
+        "dut.clk": "1",
+        "dut.count": "000",
+        "dut.en": "1",
+        "dut.rst": "0",
+        "en": "1",
+        "expected_count": "000",
+        "legal_EN": "1",
+        "matches_oracle_EN": "1",
+        "rst": "0",
+        "sp_past_valid": "1"
+      }
+    },
+    {
+      "cycle": 2,
+      "values": {
+        "clk": "1",
+        "count": "001",
+        "dut.clk": "1",
+        "dut.count": "001",
+        "dut.en": "1",
+        "dut.rst": "0",
+        "en": "1",
+        "expected_count": "001",
+        "legal_EN": "1",
+        "matches_oracle_EN": "1",
+        "rst": "0",
+        "sp_past_valid": "1"
+      }
+    },
+    {
+      "cycle": 3,
+      "values": {
+        "clk": "1",
+        "count": "010",
+        "dut.clk": "1",
+        "dut.count": "010",
+        "dut.en": "1",
+        "dut.rst": "0",
+        "en": "1",
+        "expected_count": "010",
+        "legal_EN": "1",
+        "matches_oracle_EN": "1",
+        "rst": "0",
+        "sp_past_valid": "1"
+      }
+    },
+    {
+      "cycle": 4,
+      "values": {
+        "clk": "1",
+        "count": "011",
+        "dut.clk": "1",
+        "dut.count": "011",
+        "dut.en": "1",
+        "dut.rst": "0",
+        "en": "1",
+        "expected_count": "011",
+        "legal_EN": "1",
+        "matches_oracle_EN": "1",
+        "rst": "0",
+        "sp_past_valid": "1"
+      }
+    },
+    {
+      "cycle": 5,
+      "values": {
+        "clk": "1",
+        "count": "100",
+        "dut.clk": "1",
+        "dut.count": "100",
+        "dut.en": "1",
+        "dut.rst": "0",
+        "en": "1",
+        "expected_count": "100",
+        "legal_EN": "1",
+        "matches_oracle_EN": "1",
+        "rst": "0",
+        "sp_past_valid": "1"
+      }
+    },
+    {
+      "cycle": 6,
+      "values": {
+        "clk": "1",
+        "count": "101",
+        "dut.clk": "1",
+        "dut.count": "101",
+        "dut.en": "0",
+        "dut.rst": "0",
+        "en": "0",
+        "expected_count": "000",
+        "legal_EN": "1",
+        "matches_oracle_EN": "1",
+        "rst": "0",
+        "sp_past_valid": "1"
+      }
+    }
+  ],
+  "summary": [
+    {
+      "count": "000",
+      "cycle": 0,
+      "en": "0",
+      "expected_count": "000",
+      "rst": "1"
+    },
+    {
+      "count": "000",
+      "cycle": 1,
+      "en": "1",
+      "expected_count": "000",
+      "rst": "0"
+    },
+    {
+      "count": "010",
+      "cycle": 3,
+      "en": "1",
+      "expected_count": "010",
+      "rst": "0"
+    },
+    {
+      "count": "011",
+      "cycle": 4,
+      "en": "1",
+      "expected_count": "011",
+      "rst": "0"
+    },
+    {
+      "count": "100",
+      "cycle": 5,
+      "en": "1",
+      "expected_count": "100",
+      "rst": "0"
+    },
+    {
+      "count": "101",
+      "cycle": 6,
+      "en": "0",
+      "expected_count": "000",
+      "rst": "0"
+    }
+  ],
+  "suspected_lines": [
+    [
+      3,
+      "if (rst) count <= 3'd0;"
+    ],
+    [
+      4,
+      "else if (en) count <= (count == 3'd5) ? 3'd0 : count + 3'd1;"
+    ]
+  ],
+  "widths": {
+    "clk": 1,
+    "count": 3,
+    "dut.clk": 1,
+    "dut.count": 3,
+    "dut.en": 1,
+    "dut.rst": 1,
+    "en": 1,
+    "expected_count": 3,
+    "legal_EN": 1,
+    "matches_oracle_EN": 1,
+    "rst": 1,
+    "sp_past_valid": 1
+  }
+}

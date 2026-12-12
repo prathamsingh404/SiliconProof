@@ -1,0 +1,412 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>SiliconProof evidence</title><style>
+body{max-width:1050px;margin:auto;padding:2rem;color:#162f40;font:16px/1.5 system-ui}
+h1{border-bottom:3px solid #167b70} h2{margin-top:2em}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #cad6df;padding:.45em;text-align:left}
+pre{padding:1rem;background:#f2f6f8;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:#146254}code{overflow-wrap:anywhere}
+</style><main><b>SiliconProof · Run evidence</b>
+<h1>repair / VERIFIED</h1>
+<p>Scope is limited to recorded configurations and assumptions. A bounded pass applies only to the specified depth.</p>
+<h2>Enabled unsigned modulo-five counter</h2><details><summary>Contract, assumptions and obligations</summary><pre>{
+  &quot;schema_version&quot;: 1,
+  &quot;revision&quot;: 1,
+  &quot;reason&quot;: &quot;Initial reviewed fixture&quot;,
+  &quot;design_id&quot;: &quot;counter&quot;,
+  &quot;module&quot;: &quot;counter&quot;,
+  &quot;description&quot;: &quot;Enabled unsigned modulo-five counter&quot;,
+  &quot;ports&quot;: {
+    &quot;clk&quot;: {
+      &quot;direction&quot;: &quot;input&quot;,
+      &quot;width&quot;: 1,
+      &quot;signed&quot;: false
+    },
+    &quot;rst&quot;: {
+      &quot;direction&quot;: &quot;input&quot;,
+      &quot;width&quot;: 1,
+      &quot;signed&quot;: false
+    },
+    &quot;en&quot;: {
+      &quot;direction&quot;: &quot;input&quot;,
+      &quot;width&quot;: 1,
+      &quot;signed&quot;: false
+    },
+    &quot;count&quot;: {
+      &quot;direction&quot;: &quot;output&quot;,
+      &quot;width&quot;: 3,
+      &quot;signed&quot;: false
+    }
+  },
+  &quot;parameters&quot;: {},
+  &quot;legal&quot;: {},
+  &quot;clock&quot;: &quot;posedge clk&quot;,
+  &quot;reset&quot;: &quot;sync active-high rst first edge&quot;,
+  &quot;latency&quot;: 1,
+  &quot;initial&quot;: &quot;Ignore outputs until first reset edge&quot;,
+  &quot;boundaries&quot;: &quot;Count ranges from 0 to 4. Enabled 4 wraps to 0.&quot;,
+  &quot;simultaneous&quot;: &quot;Reset dominates enable.&quot;,
+  &quot;assumptions&quot;: [
+    &quot;First sample has rst high, then unrestricted&quot;
+  ],
+  &quot;forbidden&quot;: [
+    &quot;Observable divergence from specified output sequence&quot;
+  ],
+  &quot;requirements&quot;: {
+    &quot;counter-REQ-001&quot;: &quot;Reset sets count to zero&quot;,
+    &quot;counter-REQ-002&quot;: &quot;Count stays below five&quot;,
+    &quot;counter-REQ-003&quot;: &quot;Enable increments counts below four&quot;,
+    &quot;counter-REQ-004&quot;: &quot;Disabled holds&quot;,
+    &quot;counter-REQ-005&quot;: &quot;Enabled four wraps to zero&quot;
+  },
+  &quot;properties&quot;: {
+    &quot;matches_oracle&quot;: [
+      &quot;counter-REQ-001&quot;,
+      &quot;counter-REQ-002&quot;,
+      &quot;counter-REQ-003&quot;,
+      &quot;counter-REQ-004&quot;,
+      &quot;counter-REQ-005&quot;
+    ]
+  },
+  &quot;cover&quot;: &quot;Enabled four followed by zero without reset&quot;,
+  &quot;period_ns&quot;: 10.0,
+  &quot;approval&quot;: &quot;approved&quot;,
+  &quot;oracle_sha256&quot;: &quot;1109c4d109ec3ddd02f44164c02abf8d5db071b2a9c56e28b80ad7108cb2ccec&quot;
+}</pre></details>
+<h2>import · bf559716b881</h2>
+<details><summary>Lineage and source</summary><pre>{
+  &quot;contract_hash&quot;: &quot;f78e78547377d7a0059362914788179d5b5e4776e03270c63b5471861f1001ca&quot;,
+  &quot;created&quot;: &quot;2026-12-12T13:49:06.715250+00:00&quot;,
+  &quot;design_id&quot;: &quot;counter&quot;,
+  &quot;id&quot;: &quot;bf559716b88191d40e3f45de03f48e5c8a28258a10b2ffa94e72cc94c5668139&quot;,
+  &quot;iteration&quot;: 0,
+  &quot;metadata&quot;: {
+    &quot;model&quot;: {}
+  },
+  &quot;method&quot;: &quot;import&quot;,
+  &quot;parent&quot;: null,
+  &quot;path&quot;: &quot;design.sv&quot;
+}</pre><pre>module counter(input logic clk, rst, en, output logic [2:0] count);
+  always_ff @(posedge clk) begin
+    if (rst) count &lt;= 3&#x27;d0;
+    else if (en) count &lt;= (count == 3&#x27;d5) ? 3&#x27;d0 : count + 3&#x27;d1;
+  end
+endmodule
+</pre></details>
+<table><tr><th>Stage</th><th>Result</th><th>Evidence</th></tr>
+<tr><td>lint</td><td>PASS</td><td><details><summary>Details</summary><pre>{
+  &quot;diagnostics&quot;: [],
+  &quot;warnings&quot;: []
+}</pre></details></td></tr>
+<tr><td>interface</td><td>PASS</td><td><details><summary>Details</summary><pre>{
+  &quot;parameters&quot;: {},
+  &quot;ports&quot;: {
+    &quot;clk&quot;: [
+      &quot;input&quot;,
+      1,
+      false
+    ],
+    &quot;count&quot;: [
+      &quot;output&quot;,
+      3,
+      false
+    ],
+    &quot;en&quot;: [
+      &quot;input&quot;,
+      1,
+      false
+    ],
+    &quot;rst&quot;: [
+      &quot;input&quot;,
+      1,
+      false
+    ]
+  }
+}</pre></details></td></tr>
+<tr><td>simulation</td><td>FAIL</td><td><details><summary>Details</summary><pre>{
+  &quot;cases&quot;: 96,
+  &quot;expected&quot;: [
+    &quot;000&quot;
+  ],
+  &quot;index&quot;: 5,
+  &quot;observed&quot;: [
+    &quot;101&quot;
+  ]
+}</pre></details></td></tr>
+<tr><td>bmc</td><td>FAIL</td><td><details><summary>Details</summary><pre>{
+  &quot;assumptions&quot;: [
+    &quot;First sample has rst high, then unrestricted&quot;
+  ],
+  &quot;depth&quot;: 12,
+  &quot;mode&quot;: &quot;bmc&quot;,
+  &quot;properties&quot;: {
+    &quot;matches_oracle&quot;: [
+      &quot;counter-REQ-001&quot;,
+      &quot;counter-REQ-002&quot;,
+      &quot;counter-REQ-003&quot;,
+      &quot;counter-REQ-004&quot;,
+      &quot;counter-REQ-005&quot;
+    ]
+  },
+  &quot;raw&quot;: &quot;FAIL&quot;,
+  &quot;solver&quot;: &quot;Z3 version 4.15.5 - 64 bit&quot;,
+  &quot;traces&quot;: [
+    &quot;bmc/job/engine_0/trace.vcd&quot;
+  ]
+}</pre></details></td></tr>
+<tr><td>replay</td><td>FAIL</td><td><details><summary>Details</summary><pre>{
+  &quot;cases&quot;: 6,
+  &quot;expected&quot;: [
+    &quot;000&quot;
+  ],
+  &quot;index&quot;: 5,
+  &quot;observed&quot;: [
+    &quot;101&quot;
+  ]
+}</pre></details></td></tr>
+</table>
+<h3>Witness · legal, matches_oracle</h3><table>
+<tr><th>Frame 0</th><td><code>count=000  en=0  expected_count=000  rst=1</code></td></tr>
+<tr><th>Frame 1</th><td><code>count=000  en=1  expected_count=000  rst=0</code></td></tr>
+<tr><th>Frame 3</th><td><code>count=010  en=1  expected_count=010  rst=0</code></td></tr>
+<tr><th>Frame 4</th><td><code>count=011  en=1  expected_count=011  rst=0</code></td></tr>
+<tr><th>Frame 5</th><td><code>count=100  en=1  expected_count=100  rst=0</code></td></tr>
+<tr><th>Frame 6</th><td><code>count=101  en=0  expected_count=000  rst=0</code></td></tr>
+</table>
+<h2>repair · fa83d3061d26</h2>
+<details><summary>Lineage and source</summary><pre>{
+  &quot;contract_hash&quot;: &quot;f78e78547377d7a0059362914788179d5b5e4776e03270c63b5471861f1001ca&quot;,
+  &quot;created&quot;: &quot;2026-12-12T13:49:07.885543+00:00&quot;,
+  &quot;design_id&quot;: &quot;counter&quot;,
+  &quot;id&quot;: &quot;fa83d3061d261c3b7f338a21a0bd415aa5e9f2f19bc231795b7e1db8e8d20cf2&quot;,
+  &quot;iteration&quot;: 1,
+  &quot;metadata&quot;: {
+    &quot;attempt&quot;: &quot;attempt-1&quot;,
+    &quot;change&quot;: &quot;find and replace&quot;
+  },
+  &quot;method&quot;: &quot;repair&quot;,
+  &quot;parent&quot;: &quot;bf559716b88191d40e3f45de03f48e5c8a28258a10b2ffa94e72cc94c5668139&quot;,
+  &quot;path&quot;: &quot;design.sv&quot;
+}</pre><pre>module counter(input logic clk, rst, en, output logic [2:0] count);
+  always_ff @(posedge clk) begin
+    if (rst) count &lt;= 3&#x27;d0;
+    else if (en) count &lt;= (count == 3&#x27;d4) ? 3&#x27;d0 : count + 3&#x27;d1;
+  end
+endmodule
+</pre></details>
+<table><tr><th>Stage</th><th>Result</th><th>Evidence</th></tr>
+<tr><td>lint</td><td>PASS</td><td><details><summary>Details</summary><pre>{
+  &quot;diagnostics&quot;: [],
+  &quot;warnings&quot;: []
+}</pre></details></td></tr>
+<tr><td>interface</td><td>PASS</td><td><details><summary>Details</summary><pre>{
+  &quot;parameters&quot;: {},
+  &quot;ports&quot;: {
+    &quot;clk&quot;: [
+      &quot;input&quot;,
+      1,
+      false
+    ],
+    &quot;count&quot;: [
+      &quot;output&quot;,
+      3,
+      false
+    ],
+    &quot;en&quot;: [
+      &quot;input&quot;,
+      1,
+      false
+    ],
+    &quot;rst&quot;: [
+      &quot;input&quot;,
+      1,
+      false
+    ]
+  }
+}</pre></details></td></tr>
+<tr><td>simulation</td><td>PASS</td><td><details><summary>Details</summary><pre>{
+  &quot;cases&quot;: 96
+}</pre></details></td></tr>
+<tr><td>regression-0</td><td>PASS</td><td><details><summary>Details</summary><pre>{
+  &quot;cases&quot;: 6
+}</pre></details></td></tr>
+<tr><td>bmc</td><td>BOUNDED_PASS</td><td><details><summary>Details</summary><pre>{
+  &quot;assumptions&quot;: [
+    &quot;First sample has rst high, then unrestricted&quot;
+  ],
+  &quot;depth&quot;: 12,
+  &quot;mode&quot;: &quot;bmc&quot;,
+  &quot;properties&quot;: {
+    &quot;matches_oracle&quot;: [
+      &quot;counter-REQ-001&quot;,
+      &quot;counter-REQ-002&quot;,
+      &quot;counter-REQ-003&quot;,
+      &quot;counter-REQ-004&quot;,
+      &quot;counter-REQ-005&quot;
+    ]
+  },
+  &quot;raw&quot;: &quot;PASS&quot;,
+  &quot;solver&quot;: &quot;Z3 version 4.15.5 - 64 bit&quot;,
+  &quot;traces&quot;: []
+}</pre></details></td></tr>
+<tr><td>prove</td><td>PROVEN</td><td><details><summary>Details</summary><pre>{
+  &quot;assumptions&quot;: [
+    &quot;First sample has rst high, then unrestricted&quot;
+  ],
+  &quot;depth&quot;: 12,
+  &quot;mode&quot;: &quot;prove&quot;,
+  &quot;properties&quot;: {
+    &quot;matches_oracle&quot;: [
+      &quot;counter-REQ-001&quot;,
+      &quot;counter-REQ-002&quot;,
+      &quot;counter-REQ-003&quot;,
+      &quot;counter-REQ-004&quot;,
+      &quot;counter-REQ-005&quot;
+    ]
+  },
+  &quot;raw&quot;: &quot;PASS&quot;,
+  &quot;solver&quot;: &quot;Z3 version 4.15.5 - 64 bit&quot;,
+  &quot;traces&quot;: []
+}</pre></details></td></tr>
+<tr><td>cover</td><td>PASS</td><td><details><summary>Details</summary><pre>{
+  &quot;assumptions&quot;: [
+    &quot;First sample has rst high, then unrestricted&quot;
+  ],
+  &quot;depth&quot;: 12,
+  &quot;mode&quot;: &quot;cover&quot;,
+  &quot;properties&quot;: {
+    &quot;matches_oracle&quot;: [
+      &quot;counter-REQ-001&quot;,
+      &quot;counter-REQ-002&quot;,
+      &quot;counter-REQ-003&quot;,
+      &quot;counter-REQ-004&quot;,
+      &quot;counter-REQ-005&quot;
+    ]
+  },
+  &quot;raw&quot;: &quot;PASS&quot;,
+  &quot;solver&quot;: &quot;Z3 version 4.15.5 - 64 bit&quot;,
+  &quot;traces&quot;: [
+    &quot;cover/job/engine_0/trace0.vcd&quot;
+  ]
+}</pre></details></td></tr>
+<tr><td>synthesis</td><td>PASS</td><td><details><summary>Details</summary><pre>{
+  &quot;area_um2&quot;: null,
+  &quot;cells&quot;: 8,
+  &quot;combinational&quot;: 5,
+  &quot;distribution&quot;: {
+    &quot;$_ANDNOT_&quot;: 1,
+    &quot;$_AND_&quot;: 1,
+    &quot;$_MUX_&quot;: 1,
+    &quot;$_NOR_&quot;: 1,
+    &quot;$_SDFFE_PP0P_&quot;: 3,
+    &quot;$_XOR_&quot;: 1
+  },
+  &quot;latches&quot;: 0,
+  &quot;library_hash&quot;: null,
+  &quot;memory_cells&quot;: 0,
+  &quot;netlist_hash&quot;: &quot;4699253000b6ea95dc6c20df0adea08557a2cbc488017b8373a56a03e1a32c1d&quot;,
+  &quot;registers&quot;: 3,
+  &quot;wires&quot;: 9
+}</pre></details></td></tr>
+<tr><td>netlist_equivalence</td><td>PROVEN</td><td><details><summary>Details</summary><pre>{
+  &quot;assumptions&quot;: [
+    &quot;First sample has rst high, then unrestricted&quot;
+  ],
+  &quot;comparison_sha256&quot;: &quot;d9ecc0679243f9dedd92610df834aaaeb5e1e1fc53aba2755b85909bd20afb3f&quot;,
+  &quot;depth&quot;: 12,
+  &quot;mode&quot;: &quot;prove&quot;,
+  &quot;properties&quot;: [
+    &quot;equal_outputs_each_observed_cycle&quot;
+  ],
+  &quot;raw&quot;: &quot;PASS&quot;,
+  &quot;solver&quot;: &quot;Z3 version 4.15.5 - 64 bit&quot;,
+  &quot;traces&quot;: []
+}</pre></details></td></tr>
+</table>
+<h3>attempt-1</h3><pre>--- parent.sv
++++ design.sv
+@@ -1,6 +1,6 @@
+ module counter(input logic clk, rst, en, output logic [2:0] count);
+   always_ff @(posedge clk) begin
+     if (rst) count &lt;= 3&#x27;d0;
+-    else if (en) count &lt;= (count == 3&#x27;d5) ? 3&#x27;d0 : count + 3&#x27;d1;
++    else if (en) count &lt;= (count == 3&#x27;d4) ? 3&#x27;d0 : count + 3&#x27;d1;
+   end
+ endmodule
+</pre>
+<h2>Decision and metrics</h2><pre>{
+  &quot;action&quot;: &quot;repair&quot;,
+  &quot;started&quot;: &quot;2026-12-12T13:49:06.697131+00:00&quot;,
+  &quot;profile&quot;: &quot;verified&quot;,
+  &quot;status&quot;: &quot;VERIFIED&quot;,
+  &quot;candidate&quot;: &quot;fa83d3061d261c3b7f338a21a0bd415aa5e9f2f19bc231795b7e1db8e8d20cf2&quot;,
+  &quot;stages&quot;: {
+    &quot;lint&quot;: &quot;PASS&quot;,
+    &quot;interface&quot;: &quot;PASS&quot;,
+    &quot;simulation&quot;: &quot;PASS&quot;,
+    &quot;regression-0&quot;: &quot;PASS&quot;,
+    &quot;bmc&quot;: &quot;BOUNDED_PASS&quot;,
+    &quot;prove&quot;: &quot;PROVEN&quot;,
+    &quot;cover&quot;: &quot;PASS&quot;,
+    &quot;synthesis&quot;: &quot;PASS&quot;,
+    &quot;netlist_equivalence&quot;: &quot;PROVEN&quot;
+  },
+  &quot;implementation&quot;: [
+    {
+      &quot;stage&quot;: &quot;synthesis&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;details&quot;: {
+        &quot;wires&quot;: 9,
+        &quot;cells&quot;: 8,
+        &quot;registers&quot;: 3,
+        &quot;latches&quot;: 0,
+        &quot;memory_cells&quot;: 0,
+        &quot;combinational&quot;: 5,
+        &quot;distribution&quot;: {
+          &quot;$_AND_&quot;: 1,
+          &quot;$_XOR_&quot;: 1,
+          &quot;$_MUX_&quot;: 1,
+          &quot;$_ANDNOT_&quot;: 1,
+          &quot;$_NOR_&quot;: 1,
+          &quot;$_SDFFE_PP0P_&quot;: 3
+        },
+        &quot;area_um2&quot;: null,
+        &quot;netlist_hash&quot;: &quot;4699253000b6ea95dc6c20df0adea08557a2cbc488017b8373a56a03e1a32c1d&quot;,
+        &quot;library_hash&quot;: null
+      }
+    },
+    {
+      &quot;stage&quot;: &quot;netlist_equivalence&quot;,
+      &quot;status&quot;: &quot;PROVEN&quot;,
+      &quot;details&quot;: {
+        &quot;mode&quot;: &quot;prove&quot;,
+        &quot;depth&quot;: 12,
+        &quot;solver&quot;: &quot;Z3 version 4.15.5 - 64 bit&quot;,
+        &quot;raw&quot;: &quot;PASS&quot;,
+        &quot;traces&quot;: [],
+        &quot;properties&quot;: [
+          &quot;equal_outputs_each_observed_cycle&quot;
+        ],
+        &quot;assumptions&quot;: [
+          &quot;First sample has rst high, then unrestricted&quot;
+        ],
+        &quot;comparison_sha256&quot;: &quot;d9ecc0679243f9dedd92610df834aaaeb5e1e1fc53aba2755b85909bd20afb3f&quot;
+      }
+    }
+  ],
+  &quot;attempts&quot;: [
+    {
+      &quot;original&quot;: &quot;bf559716b88191d40e3f45de03f48e5c8a28258a10b2ffa94e72cc94c5668139&quot;,
+      &quot;proposed&quot;: &quot;fa83d3061d261c3b7f338a21a0bd415aa5e9f2f19bc231795b7e1db8e8d20cf2&quot;,
+      &quot;failure&quot;: &quot;simulation&quot;,
+      &quot;decision&quot;: &quot;accepted&quot;,
+      &quot;seconds&quot;: 1.75370423700042,
+      &quot;changed_lines&quot;: 2,
+      &quot;evidence&quot;: &quot;attempt-1&quot;
+    }
+  ],
+  &quot;finished&quot;: &quot;2026-12-12T13:49:10.196985+00:00&quot;
+}</pre><h2>Reproduction</h2><pre>siliconproof evidence verify RUN_DIR
+siliconproof reproduce RUN_DIR
+See manifest.json for individual artifact hashes.</pre></main></html>
