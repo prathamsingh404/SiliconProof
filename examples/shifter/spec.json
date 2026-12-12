@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "design_id": "shifter",
+  "module": "shifter",
+  "revision": 1,
+  "reason": "Initial reviewed fixture",
+  "description": "Logical left shift by n. Drop high bits and zero fill.",
+  "ports": {
+    "a": {
+      "direction": "input",
+      "width": 4,
+      "signed": false
+    },
+    "n": {
+      "direction": "input",
+      "width": 2,
+      "signed": false
+    },
+    "y": {
+      "direction": "output",
+      "width": 4,
+      "signed": false
+    }
+  },
+  "parameters": {},
+  "legal": {},
+  "clock": null,
+  "reset": null,
+  "latency": 0,
+  "initial": "Stateless",
+  "boundaries": "All bit patterns legal. Truncate to port width.",
+  "simultaneous": "Evaluate all inputs together.",
+  "assumptions": [],
+  "forbidden": [
+    "Observable divergence from specified output sequence"
+  ],
+  "requirements": {
+    "shifter-REQ-001": "Logical left shift by n. Drop high bits and zero fill.",
+    "shifter-REQ-002": "All bit patterns legal. Truncate to port width.",
+    "shifter-REQ-003": "Evaluate all inputs together."
+  },
+  "properties": {
+    "matches_oracle": [
+      "shifter-REQ-001",
+      "shifter-REQ-002",
+      "shifter-REQ-003"
+    ]
+  },
+  "cover": "All inputs high",
+  "period_ns": null,
+  "approval": "approved",
+  "oracle_sha256": "ba85a8e4d31241c8194e9fce9263309067aa4f7e90c98f3fbde70e9266de77fd"
+}

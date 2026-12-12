@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "design_id": "popcount",
+  "module": "popcount",
+  "revision": 1,
+  "reason": "Initial reviewed fixture",
+  "description": "Number of asserted input bits, zero to four.",
+  "ports": {
+    "bits": {
+      "direction": "input",
+      "width": 4,
+      "signed": false
+    },
+    "count": {
+      "direction": "output",
+      "width": 3,
+      "signed": false
+    }
+  },
+  "parameters": {},
+  "legal": {},
+  "clock": null,
+  "reset": null,
+  "latency": 0,
+  "initial": "Stateless",
+  "boundaries": "All bit patterns legal. Truncate to port width.",
+  "simultaneous": "Evaluate all inputs together.",
+  "assumptions": [],
+  "forbidden": [
+    "Observable divergence from specified output sequence"
+  ],
+  "requirements": {
+    "popcount-REQ-001": "Number of asserted input bits, zero to four.",
+    "popcount-REQ-002": "All bit patterns legal. Truncate to port width.",
+    "popcount-REQ-003": "Evaluate all inputs together."
+  },
+  "properties": {
+    "matches_oracle": [
+      "popcount-REQ-001",
+      "popcount-REQ-002",
+      "popcount-REQ-003"
+    ]
+  },
+  "cover": "All inputs high",
+  "period_ns": null,
+  "approval": "approved",
+  "oracle_sha256": "489bc3de009d27fb5321b2b9dedc1af7811af9b77dce1d42a1fd18a1a22c6853"
+}

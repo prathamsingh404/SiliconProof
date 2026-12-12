@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "design_id": "lookahead",
+  "module": "lookahead",
+  "revision": 1,
+  "reason": "Initial reviewed fixture",
+  "description": "Unsigned exact sum including carry input with parallel carries.",
+  "ports": {
+    "a": {
+      "direction": "input",
+      "width": 4,
+      "signed": false
+    },
+    "b": {
+      "direction": "input",
+      "width": 4,
+      "signed": false
+    },
+    "cin": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "sum": {
+      "direction": "output",
+      "width": 5,
+      "signed": false
+    }
+  },
+  "parameters": {},
+  "legal": {},
+  "clock": null,
+  "reset": null,
+  "latency": 0,
+  "initial": "Stateless",
+  "boundaries": "All bit patterns legal. Truncate to port width.",
+  "simultaneous": "Evaluate all inputs together.",
+  "assumptions": [],
+  "forbidden": [
+    "Observable divergence from specified output sequence"
+  ],
+  "requirements": {
+    "lookahead-REQ-001": "Unsigned exact sum including carry input with parallel carries.",
+    "lookahead-REQ-002": "All bit patterns legal. Truncate to port width.",
+    "lookahead-REQ-003": "Evaluate all inputs together."
+  },
+  "properties": {
+    "matches_oracle": [
+      "lookahead-REQ-001",
+      "lookahead-REQ-002",
+      "lookahead-REQ-003"
+    ]
+  },
+  "cover": "All inputs high",
+  "period_ns": null,
+  "approval": "approved",
+  "oracle_sha256": "ab50d0bb17319b62d73a3e8c5a318203c36cb73b0532b701ef2336f1d64f986c"
+}

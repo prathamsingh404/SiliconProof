@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "design_id": "priority_encoder",
+  "module": "priority_encoder",
+  "revision": 1,
+  "reason": "Initial reviewed fixture",
+  "description": "Highest asserted bit index, zero and invalid for empty input.",
+  "ports": {
+    "req": {
+      "direction": "input",
+      "width": 4,
+      "signed": false
+    },
+    "valid": {
+      "direction": "output",
+      "width": 1,
+      "signed": false
+    },
+    "idx": {
+      "direction": "output",
+      "width": 2,
+      "signed": false
+    }
+  },
+  "parameters": {},
+  "legal": {},
+  "clock": null,
+  "reset": null,
+  "latency": 0,
+  "initial": "Stateless",
+  "boundaries": "All bit patterns legal. Truncate to port width.",
+  "simultaneous": "Evaluate all inputs together.",
+  "assumptions": [],
+  "forbidden": [
+    "Observable divergence from specified output sequence"
+  ],
+  "requirements": {
+    "priority_encoder-REQ-001": "Highest asserted bit index, zero and invalid for empty input.",
+    "priority_encoder-REQ-002": "All bit patterns legal. Truncate to port width.",
+    "priority_encoder-REQ-003": "Evaluate all inputs together."
+  },
+  "properties": {
+    "matches_oracle": [
+      "priority_encoder-REQ-001",
+      "priority_encoder-REQ-002",
+      "priority_encoder-REQ-003"
+    ]
+  },
+  "cover": "All inputs high",
+  "period_ns": null,
+  "approval": "approved",
+  "oracle_sha256": "2cbd5a8bf65b96c73c390fd39e226c054470e0e03db616429b8500dceafdde6d"
+}

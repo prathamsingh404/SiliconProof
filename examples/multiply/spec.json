@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "design_id": "multiply",
+  "module": "multiply",
+  "revision": 1,
+  "reason": "Initial reviewed fixture",
+  "description": "Register the unsigned product every edge. Reset clears product.",
+  "ports": {
+    "clk": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "rst": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "a": {
+      "direction": "input",
+      "width": 4,
+      "signed": false
+    },
+    "b": {
+      "direction": "input",
+      "width": 4,
+      "signed": false
+    },
+    "product": {
+      "direction": "output",
+      "width": 8,
+      "signed": false
+    }
+  },
+  "parameters": {},
+  "legal": {},
+  "clock": "posedge clk",
+  "reset": "sync active-high rst first edge",
+  "latency": 1,
+  "initial": "Ignore outputs until first reset edge",
+  "boundaries": "All bit patterns legal. Truncate to port width.",
+  "simultaneous": "Reset dominates sampling.",
+  "assumptions": [
+    "First sample has rst high, then unrestricted"
+  ],
+  "forbidden": [
+    "Observable divergence from specified output sequence"
+  ],
+  "requirements": {
+    "multiply-REQ-001": "Register the unsigned product every edge. Reset clears product.",
+    "multiply-REQ-002": "All bit patterns legal. Truncate to port width.",
+    "multiply-REQ-003": "Reset dominates sampling."
+  },
+  "properties": {
+    "matches_oracle": [
+      "multiply-REQ-001",
+      "multiply-REQ-002",
+      "multiply-REQ-003"
+    ]
+  },
+  "cover": "Reset released with all data inputs high",
+  "period_ns": 10.0,
+  "approval": "approved",
+  "oracle_sha256": "6b76e035e513cb729aeec211c4c27a1827b201a74f436d53e818e2c679664a2a"
+}

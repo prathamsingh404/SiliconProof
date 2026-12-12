@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "design_id": "comparator",
+  "module": "comparator",
+  "revision": 1,
+  "reason": "Initial reviewed fixture",
+  "description": "Unsigned less-than and equality. WIDTH=1.",
+  "ports": {
+    "a": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "b": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "lt": {
+      "direction": "output",
+      "width": 1,
+      "signed": false
+    },
+    "eq": {
+      "direction": "output",
+      "width": 1,
+      "signed": false
+    }
+  },
+  "parameters": {
+    "WIDTH": 1
+  },
+  "legal": {
+    "WIDTH": [
+      1
+    ]
+  },
+  "clock": null,
+  "reset": null,
+  "latency": 0,
+  "initial": "Stateless",
+  "boundaries": "All bit patterns legal. Truncate to port width.",
+  "simultaneous": "Evaluate all inputs together.",
+  "assumptions": [],
+  "forbidden": [
+    "Observable divergence from specified output sequence"
+  ],
+  "requirements": {
+    "comparator-REQ-001": "Unsigned less-than and equality. WIDTH=1.",
+    "comparator-REQ-002": "All bit patterns legal. Truncate to port width.",
+    "comparator-REQ-003": "Evaluate all inputs together."
+  },
+  "properties": {
+    "matches_oracle": [
+      "comparator-REQ-001",
+      "comparator-REQ-002",
+      "comparator-REQ-003"
+    ]
+  },
+  "cover": "All inputs high",
+  "period_ns": null,
+  "approval": "approved",
+  "oracle_sha256": "f9335ee8da2d5c73296bc75f913d275e31b01ef413312a37d3bb9ee23ec706be"
+}

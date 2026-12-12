@@ -48,7 +48,13 @@ def design(
     def module(top, body):
         return f"module {top}{paramstr if top == name else ''}({header});\n{body.strip()}\nendmodule\n"
 
+    if name == "comparator":
+        param_header = header.replace("logic a,", "logic [WIDTH-1:0] a,").replace(
+            "logic b,", "logic [WIDTH-1:0] b,"
+        )
     ref = module(name, dut) if dut else (folder / "reference.sv").read_text()
+    if name == "comparator":
+        ref = ref.replace(header, param_header)
     assert ref.count(mutation[0]) == 1, name
     gold = module("oracle", oracle)
     for file, text in [

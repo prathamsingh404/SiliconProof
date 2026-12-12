@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "design_id": "ripple",
+  "module": "ripple",
+  "revision": 1,
+  "reason": "Initial reviewed fixture",
+  "description": "Unsigned exact sum including carry input.",
+  "ports": {
+    "a": {
+      "direction": "input",
+      "width": 4,
+      "signed": false
+    },
+    "b": {
+      "direction": "input",
+      "width": 4,
+      "signed": false
+    },
+    "cin": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "sum": {
+      "direction": "output",
+      "width": 5,
+      "signed": false
+    }
+  },
+  "parameters": {},
+  "legal": {},
+  "clock": null,
+  "reset": null,
+  "latency": 0,
+  "initial": "Stateless",
+  "boundaries": "All bit patterns legal. Truncate to port width.",
+  "simultaneous": "Evaluate all inputs together.",
+  "assumptions": [],
+  "forbidden": [
+    "Observable divergence from specified output sequence"
+  ],
+  "requirements": {
+    "ripple-REQ-001": "Unsigned exact sum including carry input.",
+    "ripple-REQ-002": "All bit patterns legal. Truncate to port width.",
+    "ripple-REQ-003": "Evaluate all inputs together."
+  },
+  "properties": {
+    "matches_oracle": [
+      "ripple-REQ-001",
+      "ripple-REQ-002",
+      "ripple-REQ-003"
+    ]
+  },
+  "cover": "All inputs high",
+  "period_ns": null,
+  "approval": "approved",
+  "oracle_sha256": "ab50d0bb17319b62d73a3e8c5a318203c36cb73b0532b701ef2336f1d64f986c"
+}

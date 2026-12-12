@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "design_id": "saturating",
+  "module": "saturating",
+  "revision": 1,
+  "reason": "Initial reviewed fixture",
+  "description": "Unsigned add clamped at fifteen.",
+  "ports": {
+    "a": {
+      "direction": "input",
+      "width": 4,
+      "signed": false
+    },
+    "b": {
+      "direction": "input",
+      "width": 4,
+      "signed": false
+    },
+    "y": {
+      "direction": "output",
+      "width": 4,
+      "signed": false
+    }
+  },
+  "parameters": {},
+  "legal": {},
+  "clock": null,
+  "reset": null,
+  "latency": 0,
+  "initial": "Stateless",
+  "boundaries": "Clamp overflow to 15.",
+  "simultaneous": "Evaluate all inputs together.",
+  "assumptions": [],
+  "forbidden": [
+    "Observable divergence from specified output sequence"
+  ],
+  "requirements": {
+    "saturating-REQ-001": "Unsigned add clamped at fifteen.",
+    "saturating-REQ-002": "Clamp overflow to 15.",
+    "saturating-REQ-003": "Evaluate all inputs together."
+  },
+  "properties": {
+    "matches_oracle": [
+      "saturating-REQ-001",
+      "saturating-REQ-002",
+      "saturating-REQ-003"
+    ]
+  },
+  "cover": "All inputs high",
+  "period_ns": null,
+  "approval": "approved",
+  "oracle_sha256": "0133b4c3b77cab79a1a96e4b15f45cfbd6739b1fe82e75f6e82030a06d1545aa"
+}

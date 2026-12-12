@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "design_id": "signed_unit",
+  "module": "signed_unit",
+  "revision": 1,
+  "reason": "Initial reviewed fixture",
+  "description": "Exact signed two's complement a minus b when sub, otherwise a plus b.",
+  "ports": {
+    "a": {
+      "direction": "input",
+      "width": 4,
+      "signed": true
+    },
+    "b": {
+      "direction": "input",
+      "width": 4,
+      "signed": true
+    },
+    "sub": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "y": {
+      "direction": "output",
+      "width": 5,
+      "signed": true
+    }
+  },
+  "parameters": {},
+  "legal": {},
+  "clock": null,
+  "reset": null,
+  "latency": 0,
+  "initial": "Stateless",
+  "boundaries": "All bit patterns legal. Truncate to port width.",
+  "simultaneous": "Evaluate all inputs together.",
+  "assumptions": [],
+  "forbidden": [
+    "Observable divergence from specified output sequence"
+  ],
+  "requirements": {
+    "signed_unit-REQ-001": "Exact signed two's complement a minus b when sub, otherwise a plus b.",
+    "signed_unit-REQ-002": "All bit patterns legal. Truncate to port width.",
+    "signed_unit-REQ-003": "Evaluate all inputs together."
+  },
+  "properties": {
+    "matches_oracle": [
+      "signed_unit-REQ-001",
+      "signed_unit-REQ-002",
+      "signed_unit-REQ-003"
+    ]
+  },
+  "cover": "All inputs high",
+  "period_ns": null,
+  "approval": "approved",
+  "oracle_sha256": "0f6559afb642adbc4b83d9740b01ed7fa113294f6f2d1249de69c69b66fab75a"
+}
