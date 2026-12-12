@@ -1,0 +1,79 @@
+{
+  "confirmed_non_equivalent": 4,
+  "guidance": "Add replay cases for formal-only detections. Review unresolved proofs before scoring.",
+  "mutants": [
+    {
+      "candidate": "bf559716b88191d40e3f45de03f48e5c8a28258a10b2ffa94e72cc94c5668139",
+      "category": "both",
+      "name": "faulty",
+      "results": {
+        "bmc": "FAIL",
+        "interface": "PASS",
+        "lint": "PASS",
+        "replay": "FAIL",
+        "simulation": "FAIL"
+      }
+    },
+    {
+      "candidate": "4eb92b819401b493d8d5652f10b45cd6a34a130fe83d637a25c306f0804c31ca",
+      "category": "both",
+      "name": "reset",
+      "results": {
+        "bmc": "FAIL",
+        "interface": "PASS",
+        "lint": "PASS",
+        "replay": "FAIL",
+        "simulation": "FAIL"
+      }
+    },
+    {
+      "candidate": "a8ee3c7753c5ef2270fb414d5b9e2c7e447cd6d9d6233a163d1f13e5c5bd6d0b",
+      "category": "formal_only",
+      "name": "sequence",
+      "results": {
+        "bmc": "FAIL",
+        "interface": "PASS",
+        "lint": "PASS",
+        "replay": "FAIL",
+        "simulation": "PASS"
+      }
+    },
+    {
+      "candidate": "87b897ab6f901d3c1e5159e542ca4bccbfa9de45223113b9016b3223865ea560",
+      "category": "both",
+      "name": "inverted",
+      "results": {
+        "bmc": "FAIL",
+        "interface": "PASS",
+        "lint": "PASS",
+        "replay": "FAIL",
+        "simulation": "FAIL"
+      }
+    },
+    {
+      "candidate": "00681580f1106fb901989e79183b1a1fbb4d488292fa23d99a5dd019cef7ce6d",
+      "category": "survived_observationally_equivalent",
+      "name": "equivalent",
+      "results": {
+        "bmc": "BOUNDED_PASS",
+        "cover": "PASS",
+        "interface": "PASS",
+        "lint": "PASS",
+        "prove": "PROVEN",
+        "simulation": "PASS"
+      }
+    }
+  ],
+  "properties": {
+    "matches_oracle": [
+      "counter-REQ-001",
+      "counter-REQ-002",
+      "counter-REQ-003",
+      "counter-REQ-004",
+      "counter-REQ-005"
+    ]
+  },
+  "score": 1.0,
+  "score_reason": "Four intended defects and one equivalent control for the reviewed counter only",
+  "unresolved": 0
+}

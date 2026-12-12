@@ -106,3 +106,21 @@
 **Research review and unnecessary complexity** — JSON formatting alone does not ensure consistent fields. Normalized CRLF and recalculated prompt hash on retry.
 
 **Requirements review and next decision** — Proceed. Measure mutations.
+
+## Milestone 6 • Compare mutation detection
+
+**Original objective** — Compare mutation detection (§41, phase 6).
+
+**Actual implementation and files modified** — mutations.py, test_mutations.py, research/mutations.json.
+
+**Evidence** — pytest tests/test_mutations.py, inspected normalized results.
+
+**Actual results** — first reset mutant also failed simulation due to X state. Kept it and added a deliberately uncovered 101000 sequence. Three both, one formal-only and one equivalent control.
+
+**Architecture and correctness review** — sequence chosen after inspecting stimulus, diagnostic example only. Score uses four labeled defects.
+
+**Security review** — mutation source kept separate from oracle.
+
+**Research review and unnecessary complexity** — preserve counter cover and SAT counterexamples. More labels needed elsewhere.
+
+**Requirements review and next decision** — Proceed. Validate synthesis and equivalence.
