@@ -1,4 +1,6 @@
-import argparse, json
+import argparse
+import json
+
 from .doctor import discover
 
 

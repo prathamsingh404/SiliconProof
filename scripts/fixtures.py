@@ -1,6 +1,7 @@
 """Reviewed input data compiler. Never run on provider output."""
 
-import json, hashlib
+import hashlib
+import json
 from pathlib import Path
 
 

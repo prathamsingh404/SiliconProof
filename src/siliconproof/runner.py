@@ -1,10 +1,17 @@
 """Linux-only tool boundary. All command arguments come from adapters."""
 
-import os, signal, subprocess, shutil, time, platform, re
-from pathlib import Path
+import os
+import platform
+import re
+import shutil
+import signal
+import subprocess
+import time
 from dataclasses import dataclass, field
+from pathlib import Path
+
 from .core import Record, dump, now
-from .doctor import version, TOOLS
+from .doctor import TOOLS, version
 
 
 class ToolResult(Record):
@@ -185,7 +192,7 @@ class Runner:
             diagnostics=[
                 line
                 for line in lines
-                if re.search("warning|error|fatal|bwrap", line, re.I)
+                if re.search("warning|error|fatal|bwrap", line, re.IGNORECASE)
             ][:20],
             timeout=limit,
         )

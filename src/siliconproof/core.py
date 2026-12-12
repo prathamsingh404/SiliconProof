@@ -1,7 +1,10 @@
-import hashlib, json, re
-from datetime import datetime, timezone
+import hashlib
+import json
+import re
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Annotated, Literal
+
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 Name = Annotated[str, Field(pattern=r"^[a-zA-Z_][a-zA-Z0-9_]{0,62}$")]
@@ -22,7 +25,7 @@ Status = Literal[
 
 
 def now() -> str:
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
 def sha(data: str | bytes) -> str:
@@ -131,14 +134,14 @@ def source(text: str, top: str) -> str:
         or re.search(
             r'[$\x60"\\]|\(\*|translate_off|verilator|synopsys|pragma|\b(initial|force|release|bind|import|assert|assume|cover|restrict|specify|final|defparam|primitive|wait|fork|forever|class|program|interface)\b',
             text,
-            re.I,
+            re.IGNORECASE,
         )
     ):
         raise ValueError("unsupported source construct")
-    stripped = re.sub(r"//[^\n]*|/\*.*?\*/", " ", text, flags=re.S).strip()
+    stripped = re.sub(r"//[^\n]*|/\*.*?\*/", " ", text, flags=re.DOTALL).strip()
     if (
         not re.fullmatch(
-            r"module\s+" + re.escape(top) + r"\b.*\bendmodule", stripped, re.S
+            r"module\s+" + re.escape(top) + r"\b.*\bendmodule", stripped, re.DOTALL
         )
         or len(re.findall(r"\bmodule\b", stripped)) != 1
         or re.search(r"#(?!\s*\(\s*parameter)", stripped)

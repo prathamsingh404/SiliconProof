@@ -1,4 +1,5 @@
 import pytest
+
 from siliconproof.runner import Runner, outcome
 
 

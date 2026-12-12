@@ -1,5 +1,7 @@
 from pathlib import Path
+
 import pytest
+
 from siliconproof.core import Contract, approved, register, source
 
 SPEC = Path("examples/counter/spec.json")
