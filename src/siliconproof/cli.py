@@ -185,8 +185,11 @@ def execute(a, root: Path) -> dict:
         item, checks = ref, gold_checks
     else:
         metadata = (
-            read(root / "generation/call-0/response.json")["metadata"]
-            if op == "generate" and (root / "generation/call-0/response.json").exists()
+            read(sorted((root / "generation").glob("call-*/response.json"))[-1])[
+                "metadata"
+            ]
+            if op == "generate"
+            and any((root / "generation").glob("call-*/response.json"))
             else {}
         )
         item = register(

@@ -31,3 +31,10 @@ def test_replay(tmp_path):
         Local("x", "https://remote.invalid").generate(
             Request(prompt="", output_schema={}), 5
         )
+
+
+def test_filename_does_not_count_as_rtl(tmp_path):
+    c, _ = approved(Path("examples/alu/spec.json"))
+    with pytest.raises(ValueError):
+        generate(tmp_path, c, Replay(Path("research/live/alu-initial.json")))
+    assert (tmp_path / "call-1/error.json").exists()

@@ -1,0 +1,54 @@
+{
+  "output_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "assumptions": {
+        "items": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "title": "Assumptions",
+        "type": "array"
+      },
+      "explanation": {
+        "maxLength": 4096,
+        "minLength": 1,
+        "title": "Explanation",
+        "type": "string"
+      },
+      "limitations": {
+        "items": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "title": "Limitations",
+        "type": "array"
+      },
+      "module": {
+        "pattern": "^[a-zA-Z_][a-zA-Z0-9_]{0,62}$",
+        "title": "Module",
+        "type": "string"
+      },
+      "source": {
+        "description": "The complete SystemVerilog code from module through endmodule. Never a filename.",
+        "maxLength": 65536,
+        "minLength": 24,
+        "title": "Source",
+        "type": "string"
+      }
+    },
+    "required": [
+      "module",
+      "source",
+      "assumptions",
+      "explanation",
+      "limitations"
+    ],
+    "title": "Generation",
+    "type": "object"
+  },
+  "prompt": "Generate RTL. In the source string write the full code, starting with module alu and ending with endmodule. Never output a file path. This design is purely combinational. Use only the ports in the contract. No clock or reset. Use continuous assignments or always_comb.\n{\"schema_version\":1,\"revision\":1,\"reason\":\"Initial reviewed fixture\",\"design_id\":\"alu\",\"module\":\"alu\",\"description\":\"Unsigned 4-bit ALU, op 0 add, 1 subtract, 2 XOR, 3 AND.\",\"ports\":{\"a\":{\"direction\":\"input\",\"width\":4,\"signed\":false},\"b\":{\"direction\":\"input\",\"width\":4,\"signed\":false},\"op\":{\"direction\":\"input\",\"width\":2,\"signed\":false},\"y\":{\"direction\":\"output\",\"width\":4,\"signed\":false}},\"parameters\":{},\"legal\":{},\"clock\":null,\"reset\":null,\"latency\":0,\"initial\":\"Stateless\",\"boundaries\":\"All bit patterns legal. Truncate to port width.\",\"simultaneous\":\"Evaluate all inputs together.\",\"assumptions\":[],\"forbidden\":[\"Observable divergence from specified output sequence\"],\"requirements\":{\"alu-REQ-001\":\"Unsigned 4-bit ALU, op 0 add, 1 subtract, 2 XOR, 3 AND.\",\"alu-REQ-002\":\"All bit patterns legal. Truncate to port width.\",\"alu-REQ-003\":\"Evaluate all inputs together.\"},\"properties\":{\"matches_oracle\":[\"alu-REQ-001\",\"alu-REQ-002\",\"alu-REQ-003\"]},\"cover\":\"All inputs high\",\"period_ns\":null,\"approval\":\"approved\",\"oracle_sha256\":\"df86fde0fbe477f6122770c3176af6bc0aab692e7bcdad035db80c6d38d6fe0f\"}\nJSON schema: {\"additionalProperties\": false, \"properties\": {\"module\": {\"pattern\": \"^[a-zA-Z_][a-zA-Z0-9_]{0,62}$\", \"title\": \"Module\", \"type\": \"string\"}, \"source\": {\"description\": \"The complete SystemVerilog code from module through endmodule. Never a filename.\", \"maxLength\": 65536, \"minLength\": 24, \"title\": \"Source\", \"type\": \"string\"}, \"assumptions\": {\"items\": {\"maxLength\": 4096, \"minLength\": 1, \"type\": \"string\"}, \"title\": \"Assumptions\", \"type\": \"array\"}, \"explanation\": {\"maxLength\": 4096, \"minLength\": 1, \"title\": \"Explanation\", \"type\": \"string\"}, \"limitations\": {\"items\": {\"maxLength\": 4096, \"minLength\": 1, \"type\": \"string\"}, \"title\": \"Limitations\", \"type\": \"array\"}}, \"required\": [\"module\", \"source\", \"assumptions\", \"explanation\", \"limitations\"], \"title\": \"Generation\", \"type\": \"object\"}",
+  "prompt_hash": "c9baddfa8676db3fd0174f526edbe6ed65e0bc9d2f18725abd81cacbc1fef8b9"
+}

@@ -60,3 +60,40 @@ def test_status(tmp_path, kind, flags, rc):
 def test_no_invalid_contract(tmp_path):
     assert main(["spec", "validate", "examples/counter/spec.json"]) == 0
     assert main(["spec", "validate", str(tmp_path / "missing.json")]) == 3
+
+
+@pytest.mark.eda
+def test_model_handoff(tmp_path):
+    folder = "research/live/generated-counter/"
+    assert (
+        main(
+            [
+                "repair",
+                "--spec",
+                "examples/counter/spec.json",
+                "--rtl",
+                folder + "initial.sv",
+                "--replay",
+                folder + "response.json",
+                "--attempts",
+                "1",
+                "--out",
+                str(tmp_path),
+            ]
+        )
+        == 0
+    )
+    assert (
+        main(
+            [
+                "generate",
+                "--spec",
+                "examples/alu/spec.json",
+                "--replay",
+                "research/live/alu-response.json",
+                "--out",
+                str(tmp_path),
+            ]
+        )
+        == 0
+    )

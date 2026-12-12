@@ -1,0 +1,97 @@
+{
+  "candidate": "633d9f400063bb54b36b83f9242d9d5320b02c4df139453f37c5c15806c9e389",
+  "checks": [
+    {
+      "details": {
+        "diagnostics": [],
+        "warnings": []
+      },
+      "stage": "lint",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "parameters": {},
+        "ports": {
+          "clk": [
+            "input",
+            1,
+            false
+          ],
+          "count": [
+            "output",
+            3,
+            false
+          ],
+          "en": [
+            "input",
+            1,
+            false
+          ],
+          "rst": [
+            "input",
+            1,
+            false
+          ]
+        }
+      },
+      "stage": "interface",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "cases": 96,
+        "expected": [
+          "000"
+        ],
+        "index": 5,
+        "observed": [
+          "101"
+        ]
+      },
+      "stage": "simulation",
+      "status": "FAIL"
+    },
+    {
+      "details": {
+        "assumptions": [
+          "First sample has rst high, then unrestricted"
+        ],
+        "depth": 12,
+        "mode": "bmc",
+        "properties": {
+          "matches_oracle": [
+            "counter-REQ-001",
+            "counter-REQ-002",
+            "counter-REQ-003",
+            "counter-REQ-004",
+            "counter-REQ-005"
+          ]
+        },
+        "raw": "FAIL",
+        "solver": "Z3 version 4.15.5 - 64 bit",
+        "traces": [
+          "bmc/job/engine_0/trace.vcd"
+        ]
+      },
+      "stage": "bmc",
+      "status": "FAIL"
+    },
+    {
+      "details": {
+        "cases": 6,
+        "expected": [
+          "000"
+        ],
+        "index": 5,
+        "observed": [
+          "101"
+        ]
+      },
+      "stage": "replay",
+      "status": "FAIL"
+    }
+  ],
+  "contract": "f78e78547377d7a0059362914788179d5b5e4776e03270c63b5471861f1001ca",
+  "verified": false
+}

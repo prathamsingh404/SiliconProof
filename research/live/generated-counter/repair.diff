@@ -1,0 +1,11 @@
+--- parent.sv
++++ design.sv
+@@ -9,7 +9,7 @@
+         if (rst) begin
+             count <= 3'b000;
+         end else if (en) begin
+-            count <= count + 1;
++            count <= (count == 4) ? 3'b000 : count + 1;
+         end
+     end
+ 

@@ -1,0 +1,54 @@
+{
+  "output_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "assumptions": {
+        "items": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "title": "Assumptions",
+        "type": "array"
+      },
+      "explanation": {
+        "maxLength": 4096,
+        "minLength": 1,
+        "title": "Explanation",
+        "type": "string"
+      },
+      "limitations": {
+        "items": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "title": "Limitations",
+        "type": "array"
+      },
+      "module": {
+        "pattern": "^[a-zA-Z_][a-zA-Z0-9_]{0,62}$",
+        "title": "Module",
+        "type": "string"
+      },
+      "source": {
+        "description": "The complete SystemVerilog code from module through endmodule. Never a filename.",
+        "maxLength": 65536,
+        "minLength": 24,
+        "title": "Source",
+        "type": "string"
+      }
+    },
+    "required": [
+      "module",
+      "source",
+      "assumptions",
+      "explanation",
+      "limitations"
+    ],
+    "title": "Generation",
+    "type": "object"
+  },
+  "prompt": "Generate RTL. In the source string write the full code, starting with module counter and ending with endmodule. Never output a file path. Return JSON only. One synthesizable SystemVerilog module, exact port widths and signedness. No attributes, directives, initial blocks, delays, system tasks, assertions or external modules. Use explicit width constants. Use always_ff @(posedge clk) with synchronous reset for clocked logic and continuous assignments or always_comb for combinational logic.\n{\"schema_version\":1,\"revision\":1,\"reason\":\"Initial reviewed fixture\",\"design_id\":\"counter\",\"module\":\"counter\",\"description\":\"Enabled unsigned modulo-five counter\",\"ports\":{\"clk\":{\"direction\":\"input\",\"width\":1,\"signed\":false},\"rst\":{\"direction\":\"input\",\"width\":1,\"signed\":false},\"en\":{\"direction\":\"input\",\"width\":1,\"signed\":false},\"count\":{\"direction\":\"output\",\"width\":3,\"signed\":false}},\"parameters\":{},\"legal\":{},\"clock\":\"posedge clk\",\"reset\":\"sync active-high rst first edge\",\"latency\":1,\"initial\":\"Ignore outputs until first reset edge\",\"boundaries\":\"Count ranges from 0 to 4. Enabled 4 wraps to 0.\",\"simultaneous\":\"Reset dominates enable.\",\"assumptions\":[\"First sample has rst high, then unrestricted\"],\"forbidden\":[\"Observable divergence from specified output sequence\"],\"requirements\":{\"counter-REQ-001\":\"Reset sets count to zero\",\"counter-REQ-002\":\"Count stays below five\",\"counter-REQ-003\":\"Enable increments counts below four\",\"counter-REQ-004\":\"Disabled holds\",\"counter-REQ-005\":\"Enabled four wraps to zero\"},\"properties\":{\"matches_oracle\":[\"counter-REQ-001\",\"counter-REQ-002\",\"counter-REQ-003\",\"counter-REQ-004\",\"counter-REQ-005\"]},\"cover\":\"Enabled four followed by zero without reset\",\"period_ns\":10.0,\"approval\":\"approved\",\"oracle_sha256\":\"1109c4d109ec3ddd02f44164c02abf8d5db071b2a9c56e28b80ad7108cb2ccec\"}\nJSON schema: {\"additionalProperties\": false, \"properties\": {\"module\": {\"pattern\": \"^[a-zA-Z_][a-zA-Z0-9_]{0,62}$\", \"title\": \"Module\", \"type\": \"string\"}, \"source\": {\"description\": \"The complete SystemVerilog code from module through endmodule. Never a filename.\", \"maxLength\": 65536, \"minLength\": 24, \"title\": \"Source\", \"type\": \"string\"}, \"assumptions\": {\"items\": {\"maxLength\": 4096, \"minLength\": 1, \"type\": \"string\"}, \"title\": \"Assumptions\", \"type\": \"array\"}, \"explanation\": {\"maxLength\": 4096, \"minLength\": 1, \"title\": \"Explanation\", \"type\": \"string\"}, \"limitations\": {\"items\": {\"maxLength\": 4096, \"minLength\": 1, \"type\": \"string\"}, \"title\": \"Limitations\", \"type\": \"array\"}}, \"required\": [\"module\", \"source\", \"assumptions\", \"explanation\", \"limitations\"], \"title\": \"Generation\", \"type\": \"object\"}",
+  "prompt_hash": "102e983bd0beb7545d6b73b4a7916c478382cc68009df66ec6c487573fb69ca0"
+}

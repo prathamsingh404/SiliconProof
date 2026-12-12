@@ -1,0 +1,54 @@
+{
+  "output_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "assumptions": {
+        "items": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "title": "Assumptions",
+        "type": "array"
+      },
+      "explanation": {
+        "maxLength": 4096,
+        "minLength": 1,
+        "title": "Explanation",
+        "type": "string"
+      },
+      "limitations": {
+        "items": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "title": "Limitations",
+        "type": "array"
+      },
+      "module": {
+        "pattern": "^[a-zA-Z_][a-zA-Z0-9_]{0,62}$",
+        "title": "Module",
+        "type": "string"
+      },
+      "source": {
+        "description": "The complete SystemVerilog code from module through endmodule. Never a filename.",
+        "maxLength": 65536,
+        "minLength": 24,
+        "title": "Source",
+        "type": "string"
+      }
+    },
+    "required": [
+      "module",
+      "source",
+      "assumptions",
+      "explanation",
+      "limitations"
+    ],
+    "title": "Generation",
+    "type": "object"
+  },
+  "prompt": "Generate RTL. In the source string write the full code, starting with module mux and ending with endmodule. Never output a file path. This design is purely combinational. Use only the ports in the contract. No clock or reset. Use continuous assignments or always_comb.\n{\"schema_version\":1,\"revision\":1,\"reason\":\"Initial reviewed fixture\",\"design_id\":\"mux\",\"module\":\"mux\",\"description\":\"Select bit sel of d with bit zero least significant.\",\"ports\":{\"d\":{\"direction\":\"input\",\"width\":4,\"signed\":false},\"sel\":{\"direction\":\"input\",\"width\":2,\"signed\":false},\"y\":{\"direction\":\"output\",\"width\":1,\"signed\":false}},\"parameters\":{},\"legal\":{},\"clock\":null,\"reset\":null,\"latency\":0,\"initial\":\"Stateless\",\"boundaries\":\"All bit patterns legal. Truncate to port width.\",\"simultaneous\":\"Evaluate all inputs together.\",\"assumptions\":[],\"forbidden\":[\"Observable divergence from specified output sequence\"],\"requirements\":{\"mux-REQ-001\":\"Select bit sel of d with bit zero least significant.\",\"mux-REQ-002\":\"All bit patterns legal. Truncate to port width.\",\"mux-REQ-003\":\"Evaluate all inputs together.\"},\"properties\":{\"matches_oracle\":[\"mux-REQ-001\",\"mux-REQ-002\",\"mux-REQ-003\"]},\"cover\":\"All inputs high\",\"period_ns\":null,\"approval\":\"approved\",\"oracle_sha256\":\"667dde860df5d0dfe78b8e8eb534dce0e1b87d544b51a18acc8f5f1eb1d52ec7\"}\nJSON schema: {\"additionalProperties\": false, \"properties\": {\"module\": {\"pattern\": \"^[a-zA-Z_][a-zA-Z0-9_]{0,62}$\", \"title\": \"Module\", \"type\": \"string\"}, \"source\": {\"description\": \"The complete SystemVerilog code from module through endmodule. Never a filename.\", \"maxLength\": 65536, \"minLength\": 24, \"title\": \"Source\", \"type\": \"string\"}, \"assumptions\": {\"items\": {\"maxLength\": 4096, \"minLength\": 1, \"type\": \"string\"}, \"title\": \"Assumptions\", \"type\": \"array\"}, \"explanation\": {\"maxLength\": 4096, \"minLength\": 1, \"title\": \"Explanation\", \"type\": \"string\"}, \"limitations\": {\"items\": {\"maxLength\": 4096, \"minLength\": 1, \"type\": \"string\"}, \"title\": \"Limitations\", \"type\": \"array\"}}, \"required\": [\"module\", \"source\", \"assumptions\", \"explanation\", \"limitations\"], \"title\": \"Generation\", \"type\": \"object\"}",
+  "prompt_hash": "6e8f1720ba240d41de12718db0af93629b1cbca63e2a63028441bd2daa9fa03c"
+}

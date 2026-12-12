@@ -10,16 +10,26 @@ from typing import Protocol
 from urllib.parse import urlparse
 
 import httpx
+from pydantic import Field, model_validator
 
 from .core import Contract, Name, Record, Text, dump, sha, source
 
 
 class Generation(Record):
     module: Name
-    source: str
+    source: str = Field(
+        min_length=24,
+        max_length=65536,
+        description="The complete SystemVerilog code from module through endmodule. Never a filename.",
+    )
     assumptions: list[Text]
     explanation: Text
     limitations: list[Text]
+
+    @model_validator(mode="after")
+    def check_source(self):
+        source(self.source, self.module)
+        return self
 
 
 class Repair(Record):
@@ -168,7 +178,17 @@ def generate(d: Path, c: Contract, provider: Provider) -> str:
     if c.approval != "approved":
         raise ValueError("unapproved contract")
     result = ask(
-        d, provider, "Generate RTL. " + RULES + "\n" + c.model_dump_json(), Generation
+        d,
+        provider,
+        f"Generate RTL. In the source string write the full code, starting with module {c.module} and ending with endmodule. Never output a file path. "
+        + (
+            RULES
+            if c.clock
+            else "This design is purely combinational. Use only the ports in the contract. No clock or reset. Use continuous assignments or always_comb."
+        )
+        + "\n"
+        + c.model_dump_json(),
+        Generation,
     )
     if result.module != c.module:
         raise ValueError("wrong module")

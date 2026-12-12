@@ -1,0 +1,19 @@
+{
+  "candidate": "fbc1e32c4ca2218efd444fc73d307de2396bf5d697d0983fd0347af8b0887ea4",
+  "checks": [
+    {
+      "details": {
+        "diagnostics": [
+          "%Error: design.sv:7:21: First value of [a:b] isn't a constant, maybe you want +: or -:",
+          "%Error: design.sv:7:28: Second value of [a:b] isn't a constant, maybe you want +: or -:",
+          "%Error: Exiting due to 2 error(s)"
+        ],
+        "warnings": []
+      },
+      "stage": "lint",
+      "status": "FAIL"
+    }
+  ],
+  "contract": "6c1fda33458a1498d931e37dcc23d65423f560f9caa67c5e49651702d2086420",
+  "verified": false
+}

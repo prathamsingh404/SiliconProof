@@ -1,0 +1,73 @@
+{
+  "action": "repair",
+  "attempts": [
+    {
+      "changed_lines": 2,
+      "decision": "accepted",
+      "evidence": "attempt-1",
+      "failure": "simulation",
+      "original": "633d9f400063bb54b36b83f9242d9d5320b02c4df139453f37c5c15806c9e389",
+      "proposed": "52f397dc039f6de85cb5a83ce8af77ee5f9daf905b36e1f599e9c8b2e4d95898",
+      "seconds": 1.9240118990001065
+    }
+  ],
+  "candidate": "52f397dc039f6de85cb5a83ce8af77ee5f9daf905b36e1f599e9c8b2e4d95898",
+  "finished": "2026-12-12T13:53:01.595579+00:00",
+  "implementation": [
+    {
+      "details": {
+        "area_um2": null,
+        "cells": 8,
+        "combinational": 5,
+        "distribution": {
+          "$_ANDNOT_": 1,
+          "$_AND_": 1,
+          "$_MUX_": 1,
+          "$_NOR_": 1,
+          "$_SDFFE_PP0P_": 3,
+          "$_XOR_": 1
+        },
+        "latches": 0,
+        "library_hash": null,
+        "memory_cells": 0,
+        "netlist_hash": "4699253000b6ea95dc6c20df0adea08557a2cbc488017b8373a56a03e1a32c1d",
+        "registers": 3,
+        "wires": 9
+      },
+      "stage": "synthesis",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "assumptions": [
+          "First sample has rst high, then unrestricted"
+        ],
+        "comparison_sha256": "d9ecc0679243f9dedd92610df834aaaeb5e1e1fc53aba2755b85909bd20afb3f",
+        "depth": 12,
+        "mode": "prove",
+        "properties": [
+          "equal_outputs_each_observed_cycle"
+        ],
+        "raw": "PASS",
+        "solver": "Z3 version 4.15.5 - 64 bit",
+        "traces": []
+      },
+      "stage": "netlist_equivalence",
+      "status": "PROVEN"
+    }
+  ],
+  "profile": "verified",
+  "stages": {
+    "bmc": "BOUNDED_PASS",
+    "cover": "PASS",
+    "interface": "PASS",
+    "lint": "PASS",
+    "netlist_equivalence": "PROVEN",
+    "prove": "PROVEN",
+    "regression-0": "PASS",
+    "simulation": "PASS",
+    "synthesis": "PASS"
+  },
+  "started": "2026-12-12T13:52:57.582529+00:00",
+  "status": "VERIFIED"
+}
