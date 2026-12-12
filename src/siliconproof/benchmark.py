@@ -1,6 +1,8 @@
 import json
+import re
 import statistics
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from .core import approved, dump, register
@@ -12,6 +14,9 @@ from .synthesis import equivalence, synth
 def measure(folder: Path, root: Path, config: dict) -> dict:
     c, g = approved(folder / "spec.json")
     r = Runner(config["seconds_per_tool"], config["seconds_per_design"])
+    root.mkdir(parents=True, exist_ok=False)
+    (root / "spec.json").write_text(c.model_dump_json(indent=2))
+    (root / "oracle.sv").write_text(g)
     row = dict(name=c.module, contract=c.digest)
     for kind in ["reference", "faulty"]:
         rtl = (folder / (kind + ".sv")).read_text()
@@ -25,6 +30,15 @@ def measure(folder: Path, root: Path, config: dict) -> dict:
             if s.status == "PASS":
                 row["cells"] = s.details["cells"]
                 checks.append(equivalence(d, c, rtl, r, depth=config["depth"]))
+        if kind == "reference":
+            dump(
+                d / "implementation.json",
+                [
+                    x.model_dump()
+                    for x in checks
+                    if x.stage in ("synthesis", "netlist_equivalence")
+                ],
+            )
         row[kind] = dict(
             id=item.id,
             results={x.stage: x.status for x in checks},
@@ -71,19 +85,37 @@ def aggregate(rows: list[dict]) -> dict:
     return result
 
 
-def benchmark(root: Path, config_file: Path, suite: str) -> dict:
+def benchmark(root: Path, config_file: Path, suite: str, jobs: int = 2) -> dict:
     config = json.loads(config_file.read_text())
     rows = []
-    for name in config[suite]:
+    names = config[suite]
+    if (
+        not 1 <= jobs <= 4
+        or not isinstance(names, list)
+        or len(names) != len(set(names))
+        or any(
+            not isinstance(k, str) or not re.fullmatch("[a-z][a-z0-9_]{0,62}", k)
+            for k in names
+        )
+    ):
+        raise ValueError("invalid worker count or design list")
+    if config.get("seed") != 42:
+        raise ValueError("study v1 uses stimulus seed 42")
+    dump(root / "study.json", config)
+
+    def run_one(name):
         try:
-            row = measure(
+            return measure(
                 config_file.parent.parent / "examples" / name, root / name, config
             )
         except (ValueError, OSError, KeyError) as exc:
-            row = dict(name=name, error=str(exc))
-        rows.append(row)
-        dump(
-            root / "benchmark.json",
-            dict(suite=suite, rows=rows, summary=aggregate(rows)),
-        )
+            return dict(name=name, error=str(exc))
+
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        for row in pool.map(run_one, names):
+            rows.append(row)
+            dump(
+                root / "benchmark.json",
+                dict(suite=suite, rows=rows, summary=aggregate(rows)),
+            )
     return dict(suite=suite, rows=rows, summary=aggregate(rows))

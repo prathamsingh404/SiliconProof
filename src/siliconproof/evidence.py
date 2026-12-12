@@ -209,7 +209,10 @@ def verify(root: Path) -> Manifest:
             or sha((d / "design.sv").read_bytes()) != item.id
         ):
             raise ValueError("candidate mismatch")
-        if contract and item.contract_hash != contract:
+        local_contract = contract
+        if not contract and (d.parent / "spec.json").exists():
+            local_contract = approved(d.parent / "spec.json")[0].digest
+        if local_contract and item.contract_hash != local_contract:
             raise ValueError("stale candidate")
         ids.append(item.id)
         if item.parent and item.parent not in m.candidates:
@@ -227,8 +230,39 @@ def verify(root: Path) -> Manifest:
                 if not re.fullmatch("[a-z0-9_-]+", check.stage):
                     raise ValueError("bad stage")
                 dut = d / check.stage / "design.sv"
+                if (
+                    check.status in {"PROVEN", "PASS", "BOUNDED_PASS"}
+                    and check.stage not in {"interface"}
+                    and not dut.is_file()
+                ):
+                    raise ValueError("missing successful stage input")
+                if check.stage in {"bmc", "prove", "cover"} and check.status in {
+                    "PROVEN",
+                    "PASS",
+                    "BOUNDED_PASS",
+                }:
+                    if not (dut.parent / "job/PASS").is_file() or (
+                        dut.parent / "job/status"
+                    ).read_text().split()[:1] != ["PASS"]:
+                        raise ValueError("solver status mismatch")
                 if dut.exists() and sha(dut.read_bytes()) != item.id:
                     raise ValueError("verification input mismatch")
+    if m.status in {"VERIFIED", "EQUIVALENT", "IMPLEMENTED", "SYNTHESIZED"}:
+        key = report.get("candidate", "")
+        if key not in ids or not read(root / key / "checks.json")["verified"]:
+            raise ValueError("unverified final candidate")
+        if m.status != "VERIFIED":
+            extra = read(root / key / "implementation.json")
+            statuses = {x["stage"]: x["status"] for x in extra}
+            required = (
+                {"equivalence": "PROVEN"}
+                if m.status == "EQUIVALENT"
+                else {"synthesis": "PASS", "netlist_equivalence": "PROVEN"}
+            )
+            if m.status == "IMPLEMENTED":
+                required["physical"] = "PASS"
+            if not required.items() <= statuses.items():
+                raise ValueError("incomplete implementation evidence")
     if sorted(ids) != m.candidates or (
         report.get("candidate") and report["candidate"] not in ids
     ):

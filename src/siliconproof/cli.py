@@ -79,6 +79,7 @@ def parser() -> argparse.ArgumentParser:
             x.add_argument(
                 "--suite", choices=["development", "evaluation"], default="development"
             )
+            x.add_argument("--jobs", type=int, choices=range(1, 5), default=2)
             x.add_argument("--study", type=Path, default=Path("research/study.json"))
             continue
         x.add_argument(
@@ -129,7 +130,7 @@ def verdict(checks: list[Check]) -> str:
 def execute(a, root: Path) -> dict:
     op = a.action
     if op == "benchmark":
-        data = benchmark(root, a.study, a.suite)
+        data = benchmark(root, a.study, a.suite, a.jobs)
         summary = data["summary"]
         ok = summary["n"] > 0 and all(
             summary[k] == summary["n"]

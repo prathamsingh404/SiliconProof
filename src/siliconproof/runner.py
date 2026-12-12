@@ -103,7 +103,7 @@ class Runner:
             "--nproc=128",
             "--fsize=67108864",
             "--core=0",
-            "bwrap",
+            shutil.which("bwrap") or "bwrap",
             "--unshare-all",
             "--die-with-parent",
             "--cap-drop",
@@ -183,7 +183,7 @@ class Runner:
                     status = "TIMEOUT"
                 elif (
                     (not road and not (cad / "bin" / tool).is_file())
-                    or not shutil.which("bwrap")
+                    or not version("bwrap")
                     or os.getuid() == 0
                 ):
                     stderr.write(b"Missing SP_CAD/tool, bwrap or non-root user")

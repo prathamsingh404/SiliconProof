@@ -26,11 +26,17 @@ OPTIONAL = {
 
 @cache
 def version(tool: str) -> str | None:
-    if not shutil.which(tool):
+    binary = shutil.which(tool)
+    if tool in TOOLS and tool != "bwrap" and os.getenv("SP_CAD"):
+        binary = os.path.join(os.environ["SP_CAD"], "bin", tool)
+    if not binary:
         return None
     try:
         p = subprocess.run(
-            [tool, (TOOLS | OPTIONAL)[tool]], capture_output=True, text=True, timeout=6
+            [binary, (TOOLS | OPTIONAL)[tool]],
+            capture_output=True,
+            text=True,
+            timeout=6,
         )
         return (p.stdout or p.stderr).splitlines()[0] if not p.returncode else None
     except (OSError, IndexError, subprocess.TimeoutExpired):

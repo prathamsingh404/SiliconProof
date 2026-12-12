@@ -76,7 +76,8 @@ class Contract(Record):
     @model_validator(mode="after")
     def consistent(self):
         if (
-            not self.requirements
+            set(self.properties) != {"matches_oracle"}
+            or not self.requirements
             or not all(self.properties.values())
             or set(sum(self.properties.values(), [])) != set(self.requirements)
         ):
@@ -105,6 +106,8 @@ class Contract(Record):
             for k in self.ports
         ):
             raise ValueError("port name collides with harness")
+        if set(self.parameters) & set(self.ports):
+            raise ValueError("port and parameter names overlap")
         if self.module in ("oracle", "tb", "formal", "gold"):
             raise ValueError("reserved module")
         return self
