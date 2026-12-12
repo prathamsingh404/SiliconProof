@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "design_id": "counter",
+  "module": "counter",
+  "revision": 1,
+  "reason": "Initial reviewed fixture",
+  "description": "Enabled unsigned modulo-five counter",
+  "ports": {
+    "clk": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "rst": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "en": {
+      "direction": "input",
+      "width": 1,
+      "signed": false
+    },
+    "count": {
+      "direction": "output",
+      "width": 3,
+      "signed": false
+    }
+  },
+  "parameters": {},
+  "legal": {},
+  "clock": "posedge clk",
+  "reset": "sync active-high rst first edge",
+  "latency": 1,
+  "initial": "Ignore outputs until first reset edge",
+  "boundaries": "Count ranges from 0 to 4. Enabled 4 wraps to 0.",
+  "simultaneous": "Reset dominates enable.",
+  "assumptions": [
+    "First sample has rst high, then unrestricted"
+  ],
+  "forbidden": [
+    "Observable divergence from specified output sequence"
+  ],
+  "requirements": {
+    "counter-REQ-001": "Reset sets count to zero",
+    "counter-REQ-002": "Count stays below five",
+    "counter-REQ-003": "Enable increments counts below four",
+    "counter-REQ-004": "Disabled holds",
+    "counter-REQ-005": "Enabled four wraps to zero"
+  },
+  "properties": {
+    "matches_oracle": [
+      "counter-REQ-001",
+      "counter-REQ-002",
+      "counter-REQ-003",
+      "counter-REQ-004",
+      "counter-REQ-005"
+    ]
+  },
+  "cover": "Enabled four followed by zero without reset",
+  "period_ns": 10.0,
+  "approval": "approved",
+  "oracle_sha256": "1109c4d109ec3ddd02f44164c02abf8d5db071b2a9c56e28b80ad7108cb2ccec"
+}

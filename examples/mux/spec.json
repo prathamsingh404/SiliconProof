@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "design_id": "mux",
+  "module": "mux",
+  "revision": 1,
+  "reason": "Initial reviewed fixture",
+  "description": "Select bit sel of d with bit zero least significant.",
+  "ports": {
+    "d": {
+      "direction": "input",
+      "width": 4,
+      "signed": false
+    },
+    "sel": {
+      "direction": "input",
+      "width": 2,
+      "signed": false
+    },
+    "y": {
+      "direction": "output",
+      "width": 1,
+      "signed": false
+    }
+  },
+  "parameters": {},
+  "legal": {},
+  "clock": null,
+  "reset": null,
+  "latency": 0,
+  "initial": "Stateless",
+  "boundaries": "All bit patterns legal. Truncate to port width.",
+  "simultaneous": "Evaluate all inputs together.",
+  "assumptions": [],
+  "forbidden": [
+    "Observable divergence from specified output sequence"
+  ],
+  "requirements": {
+    "mux-REQ-001": "Select bit sel of d with bit zero least significant.",
+    "mux-REQ-002": "All bit patterns legal. Truncate to port width.",
+    "mux-REQ-003": "Evaluate all inputs together."
+  },
+  "properties": {
+    "matches_oracle": [
+      "mux-REQ-001",
+      "mux-REQ-002",
+      "mux-REQ-003"
+    ]
+  },
+  "cover": "All inputs high",
+  "period_ns": null,
+  "approval": "approved",
+  "oracle_sha256": "667dde860df5d0dfe78b8e8eb534dce0e1b87d544b51a18acc8f5f1eb1d52ec7"
+}

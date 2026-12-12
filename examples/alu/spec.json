@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "design_id": "alu",
+  "module": "alu",
+  "revision": 1,
+  "reason": "Initial reviewed fixture",
+  "description": "Unsigned 4-bit ALU, op 0 add, 1 subtract, 2 XOR, 3 AND.",
+  "ports": {
+    "a": {
+      "direction": "input",
+      "width": 4,
+      "signed": false
+    },
+    "b": {
+      "direction": "input",
+      "width": 4,
+      "signed": false
+    },
+    "op": {
+      "direction": "input",
+      "width": 2,
+      "signed": false
+    },
+    "y": {
+      "direction": "output",
+      "width": 4,
+      "signed": false
+    }
+  },
+  "parameters": {},
+  "legal": {},
+  "clock": null,
+  "reset": null,
+  "latency": 0,
+  "initial": "Stateless",
+  "boundaries": "All bit patterns legal. Truncate to port width.",
+  "simultaneous": "Evaluate all inputs together.",
+  "assumptions": [],
+  "forbidden": [
+    "Observable divergence from specified output sequence"
+  ],
+  "requirements": {
+    "alu-REQ-001": "Unsigned 4-bit ALU, op 0 add, 1 subtract, 2 XOR, 3 AND.",
+    "alu-REQ-002": "All bit patterns legal. Truncate to port width.",
+    "alu-REQ-003": "Evaluate all inputs together."
+  },
+  "properties": {
+    "matches_oracle": [
+      "alu-REQ-001",
+      "alu-REQ-002",
+      "alu-REQ-003"
+    ]
+  },
+  "cover": "All inputs high",
+  "period_ns": null,
+  "approval": "approved",
+  "oracle_sha256": "df86fde0fbe477f6122770c3176af6bc0aab692e7bcdad035db80c6d38d6fe0f"
+}
