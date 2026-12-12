@@ -1,0 +1,64 @@
+{
+  "output_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "change": {
+        "maxLength": 4096,
+        "minLength": 1,
+        "title": "Change",
+        "type": "string"
+      },
+      "expected": {
+        "maxLength": 4096,
+        "minLength": 1,
+        "title": "Expected",
+        "type": "string"
+      },
+      "find": {
+        "title": "Find",
+        "type": "string"
+      },
+      "interpretation": {
+        "maxLength": 4096,
+        "minLength": 1,
+        "title": "Interpretation",
+        "type": "string"
+      },
+      "locations": {
+        "items": {
+          "type": "integer"
+        },
+        "title": "Locations",
+        "type": "array"
+      },
+      "replace": {
+        "title": "Replace",
+        "type": "string"
+      },
+      "source": {
+        "title": "Source",
+        "type": "string"
+      },
+      "uncertainty": {
+        "maxLength": 4096,
+        "minLength": 1,
+        "title": "Uncertainty",
+        "type": "string"
+      }
+    },
+    "required": [
+      "interpretation",
+      "locations",
+      "change",
+      "expected",
+      "uncertainty",
+      "source",
+      "find",
+      "replace"
+    ],
+    "title": "Repair",
+    "type": "object"
+  },
+  "prompt": "Repair only the RTL. Return JSON only. One synthesizable SystemVerilog module, exact port widths and signedness. No attributes, directives, initial blocks, delays, system tasks, assertions or external modules. Use explicit width constants. Use always_ff @(posedge clk) with synchronous reset for clocked logic and continuous assignments or always_comb for combinational logic. Prefer one minimal exact substring replacement. Set source to empty for replacements, or find and replace to empty for full regeneration. Do not modify verification.\nContract:\n{\"schema_version\":1,\"revision\":1,\"reason\":\"Initial reviewed fixture\",\"design_id\":\"counter\",\"module\":\"counter\",\"description\":\"Enabled unsigned modulo-five counter\",\"ports\":{\"clk\":{\"direction\":\"input\",\"width\":1,\"signed\":false},\"rst\":{\"direction\":\"input\",\"width\":1,\"signed\":false},\"en\":{\"direction\":\"input\",\"width\":1,\"signed\":false},\"count\":{\"direction\":\"output\",\"width\":3,\"signed\":false}},\"parameters\":{},\"legal\":{},\"clock\":\"posedge clk\",\"reset\":\"sync active-high rst first edge\",\"latency\":1,\"initial\":\"Ignore outputs until first reset edge\",\"boundaries\":\"Count ranges from 0 to 4. Enabled 4 wraps to 0.\",\"simultaneous\":\"Reset dominates enable.\",\"assumptions\":[\"First sample has rst high, then unrestricted\"],\"forbidden\":[\"Observable divergence from specified output sequence\"],\"requirements\":{\"counter-REQ-001\":\"Reset sets count to zero\",\"counter-REQ-002\":\"Count stays below five\",\"counter-REQ-003\":\"Enable increments counts below four\",\"counter-REQ-004\":\"Disabled holds\",\"counter-REQ-005\":\"Enabled four wraps to zero\"},\"properties\":{\"matches_oracle\":[\"counter-REQ-001\",\"counter-REQ-002\",\"counter-REQ-003\",\"counter-REQ-004\",\"counter-REQ-005\"]},\"cover\":\"Enabled four followed by zero without reset\",\"period_ns\":10.0,\"approval\":\"approved\",\"oracle_sha256\":\"1109c4d109ec3ddd02f44164c02abf8d5db071b2a9c56e28b80ad7108cb2ccec\"}\nRTL:\nmodule counter(input logic clk, rst, en, output logic [2:0] count);\n  always_ff @(posedge clk) begin\n    if (rst) count <= 3'd0;\n    else if (en) count <= (count == 3'd5) ? 3'd0 : count + 3'd1;\n  end\nendmodule\n\nEvidence:\n{\"checks\": [{\"stage\": \"simulation\", \"status\": \"FAIL\", \"details\": {\"index\": 5, \"observed\": [\"101\"], \"expected\": [\"000\"], \"cases\": 96}}, {\"stage\": \"bmc\", \"status\": \"FAIL\", \"details\": {\"mode\": \"bmc\", \"depth\": 12, \"solver\": \"Z3 version 4.15.5 - 64 bit\", \"raw\": \"FAIL\", \"traces\": [\"bmc/job/engine_0/trace.vcd\"], \"properties\": {\"matches_oracle\": [\"counter-REQ-001\", \"counter-REQ-002\", \"counter-REQ-003\", \"counter-REQ-004\", \"counter-REQ-005\"]}, \"assumptions\": [\"First sample has rst high, then unrestricted\"]}}], \"witness\": [{\"count\": \"000\", \"cycle\": 0, \"en\": \"0\", \"expected_count\": \"000\", \"rst\": \"1\"}, {\"count\": \"000\", \"cycle\": 1, \"en\": \"1\", \"expected_count\": \"000\", \"rst\": \"0\"}, {\"count\": \"010\", \"cycle\": 3, \"en\": \"1\", \"expected_count\": \"010\", \"rst\": \"0\"}, {\"count\": \"011\", \"cycle\": 4, \"en\": \"1\", \"expected_count\": \"011\", \"rst\": \"0\"}, {\"count\": \"100\", \"cycle\": 5, \"en\": \"1\", \"expected_count\": \"100\", \"rst\": \"0\"}, {\"count\": \"101\", \"cycle\": 6, \"en\": \"0\", \"expected_count\": \"000\", \"rst\": \"0\"}], \"failed\": [\"legal\", \"matches_oracle\"], \"suspects\": [[3, \"if (rst) count <= 3'd0;\"], [4, \"else if (en) count <= (count == 3'd5) ? 3'd0 : count + 3'd1;\"]], \"history\": []}\nJSON schema: {\"additionalProperties\": false, \"properties\": {\"interpretation\": {\"maxLength\": 4096, \"minLength\": 1, \"title\": \"Interpretation\", \"type\": \"string\"}, \"locations\": {\"items\": {\"type\": \"integer\"}, \"title\": \"Locations\", \"type\": \"array\"}, \"change\": {\"maxLength\": 4096, \"minLength\": 1, \"title\": \"Change\", \"type\": \"string\"}, \"expected\": {\"maxLength\": 4096, \"minLength\": 1, \"title\": \"Expected\", \"type\": \"string\"}, \"uncertainty\": {\"maxLength\": 4096, \"minLength\": 1, \"title\": \"Uncertainty\", \"type\": \"string\"}, \"source\": {\"title\": \"Source\", \"type\": \"string\"}, \"find\": {\"title\": \"Find\", \"type\": \"string\"}, \"replace\": {\"title\": \"Replace\", \"type\": \"string\"}}, \"required\": [\"interpretation\", \"locations\", \"change\", \"expected\", \"uncertainty\", \"source\", \"find\", \"replace\"], \"title\": \"Repair\", \"type\": \"object\"}\nThe prior response was invalid. For a patch source MUST be the empty string, never the module name. Change only the wrong constant with an exact three-bit literal (3'd...). Both find and replace should be just the constant.",
+  "prompt_hash": "5c9b50f70984f0f0cc1b7582db8b46c36409d0c52486f7b0d4c46d4921a6b5a6"
+}

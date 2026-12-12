@@ -1,0 +1,103 @@
+{
+  "attempt": {
+    "changed_lines": 0,
+    "decision": "invalid: invalid response or provider failure",
+    "evidence": "attempt-1",
+    "failure": "simulation",
+    "original": "bf559716b88191d40e3f45de03f48e5c8a28258a10b2ffa94e72cc94c5668139",
+    "proposed": null,
+    "seconds": 0.01679931099999976
+  },
+  "checks": [
+    {
+      "details": {
+        "diagnostics": [],
+        "warnings": []
+      },
+      "stage": "lint",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "parameters": {},
+        "ports": {
+          "clk": [
+            "input",
+            1,
+            false
+          ],
+          "count": [
+            "output",
+            3,
+            false
+          ],
+          "en": [
+            "input",
+            1,
+            false
+          ],
+          "rst": [
+            "input",
+            1,
+            false
+          ]
+        }
+      },
+      "stage": "interface",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "cases": 96,
+        "expected": [
+          "000"
+        ],
+        "index": 5,
+        "observed": [
+          "101"
+        ]
+      },
+      "stage": "simulation",
+      "status": "FAIL"
+    },
+    {
+      "details": {
+        "assumptions": [
+          "First sample has rst high, then unrestricted"
+        ],
+        "depth": 12,
+        "mode": "bmc",
+        "properties": {
+          "matches_oracle": [
+            "counter-REQ-001",
+            "counter-REQ-002",
+            "counter-REQ-003",
+            "counter-REQ-004",
+            "counter-REQ-005"
+          ]
+        },
+        "raw": "FAIL",
+        "solver": "Z3 version 4.15.5 - 64 bit",
+        "traces": [
+          "bmc/job/engine_0/trace.vcd"
+        ]
+      },
+      "stage": "bmc",
+      "status": "FAIL"
+    },
+    {
+      "details": {
+        "cases": 6,
+        "expected": [
+          "000"
+        ],
+        "index": 5,
+        "observed": [
+          "101"
+        ]
+      },
+      "stage": "replay",
+      "status": "FAIL"
+    }
+  ]
+}

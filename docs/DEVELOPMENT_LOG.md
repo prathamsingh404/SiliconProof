@@ -88,3 +88,21 @@
 **Research review and unnecessary complexity** — [Ollama chat](https://docs.ollama.com/api/chat) and [structured output](https://docs.ollama.com/capabilities/structured-outputs), [compatible endpoint](https://lmstudio.ai/docs/developer/openai-compat) untested.
 
 **Requirements review and next decision** — Proceed. Test constrained repairs.
+
+## Milestone 5 • Constrain repair and preserve regressions
+
+**Original objective** — Constrain repair and preserve regressions (§41, phase 5).
+
+**Actual implementation and files modified** — repair.py, counter replay and research/live requests, responses and decisions.
+
+**Evidence** — pytest tests/test_repair.py, scripts/infer.py runs/request.json and three replay checks.
+
+**Actual results** — two tests passed. Mixed patch rejected, next response hit token limit, manually tightened patch-only prompt produced accepted correction.
+
+**Architecture and correctness review** — successful response replayed without editing the patch. No autonomous success-rate inference.
+
+**Security review** — no user-selected patch paths, hash and interface rechecked.
+
+**Research review and unnecessary complexity** — JSON formatting alone does not ensure consistent fields. Normalized CRLF and recalculated prompt hash on retry.
+
+**Requirements review and next decision** — Proceed. Measure mutations.

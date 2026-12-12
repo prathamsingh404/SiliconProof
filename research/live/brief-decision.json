@@ -1,0 +1,135 @@
+{
+  "attempt": {
+    "changed_lines": 2,
+    "decision": "accepted",
+    "evidence": "attempt-1",
+    "failure": "simulation",
+    "original": "bf559716b88191d40e3f45de03f48e5c8a28258a10b2ffa94e72cc94c5668139",
+    "proposed": "fa83d3061d261c3b7f338a21a0bd415aa5e9f2f19bc231795b7e1db8e8d20cf2",
+    "seconds": 2.034738831000027
+  },
+  "checks": [
+    {
+      "details": {
+        "diagnostics": [],
+        "warnings": []
+      },
+      "stage": "lint",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "parameters": {},
+        "ports": {
+          "clk": [
+            "input",
+            1,
+            false
+          ],
+          "count": [
+            "output",
+            3,
+            false
+          ],
+          "en": [
+            "input",
+            1,
+            false
+          ],
+          "rst": [
+            "input",
+            1,
+            false
+          ]
+        }
+      },
+      "stage": "interface",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "cases": 96
+      },
+      "stage": "simulation",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "cases": 6
+      },
+      "stage": "regression-0",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "assumptions": [
+          "First sample has rst high, then unrestricted"
+        ],
+        "depth": 12,
+        "mode": "bmc",
+        "properties": {
+          "matches_oracle": [
+            "counter-REQ-001",
+            "counter-REQ-002",
+            "counter-REQ-003",
+            "counter-REQ-004",
+            "counter-REQ-005"
+          ]
+        },
+        "raw": "PASS",
+        "solver": "Z3 version 4.15.5 - 64 bit",
+        "traces": []
+      },
+      "stage": "bmc",
+      "status": "BOUNDED_PASS"
+    },
+    {
+      "details": {
+        "assumptions": [
+          "First sample has rst high, then unrestricted"
+        ],
+        "depth": 12,
+        "mode": "prove",
+        "properties": {
+          "matches_oracle": [
+            "counter-REQ-001",
+            "counter-REQ-002",
+            "counter-REQ-003",
+            "counter-REQ-004",
+            "counter-REQ-005"
+          ]
+        },
+        "raw": "PASS",
+        "solver": "Z3 version 4.15.5 - 64 bit",
+        "traces": []
+      },
+      "stage": "prove",
+      "status": "PROVEN"
+    },
+    {
+      "details": {
+        "assumptions": [
+          "First sample has rst high, then unrestricted"
+        ],
+        "depth": 12,
+        "mode": "cover",
+        "properties": {
+          "matches_oracle": [
+            "counter-REQ-001",
+            "counter-REQ-002",
+            "counter-REQ-003",
+            "counter-REQ-004",
+            "counter-REQ-005"
+          ]
+        },
+        "raw": "PASS",
+        "solver": "Z3 version 4.15.5 - 64 bit",
+        "traces": [
+          "cover/job/engine_0/trace0.vcd"
+        ]
+      },
+      "stage": "cover",
+      "status": "PASS"
+    }
+  ]
+}
