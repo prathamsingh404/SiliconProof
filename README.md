@@ -400,3 +400,7 @@ remain subject to their respective upstream terms.
 Run `python -m pytest -q tests/test_evidence.py` in the development environment. This registers the counter example, verifies the sealed evidence, then changes the design and checks that verification fails. Candidate IDs cover the exact UTF-8 bytes written to disk. Editors that convert line endings after registration will invalidate the evidence.
 
 Hosts without Unix user identification report the CAD environment as unconfigured. Missing system memory information appears as null. Use the supported Linux environment for sandboxed tool runs.
+
+## Separating evidence checks from EDA
+
+The Linux workflow separates Python branch coverage from the sandboxed EDA job. For a local integrity check, run `python -m pytest -q tests/test_evidence.py`. Both tests passed on Windows. A successful integrity check alone cannot certify an RTL implementation.
