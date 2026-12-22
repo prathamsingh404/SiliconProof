@@ -49,7 +49,8 @@ def discover() -> dict:
     except importlib.metadata.PackageNotFoundError:
         cocotb = None
     return dict(
-        configured=os.getuid() != 0
+        configured=hasattr(os, "getuid")
+        and os.getuid() != 0
         and all(
             os.path.isfile(os.path.join(os.getenv("SP_CAD", "/nonexistent"), "bin", k))
             for k in TOOLS
@@ -61,7 +62,11 @@ def discover() -> dict:
         python=platform.python_version(),
         os=platform.platform(),
         cpu_count=os.cpu_count(),
-        ram_bytes=os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES"),
+        ram_bytes=(
+            os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES")
+            if hasattr(os, "sysconf")
+            else None
+        ),
         required={k: version(k) for k in TOOLS},
         optional={k: version(k) for k in OPTIONAL} | {"cocotb": cocotb},
         model_endpoint_configured=bool(os.getenv("SP_ENDPOINT")),

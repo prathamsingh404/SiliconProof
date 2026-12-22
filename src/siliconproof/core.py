@@ -193,7 +193,7 @@ def register(
     )
     d = root / item.id
     d.mkdir(parents=True, exist_ok=False)
-    (d / item.path).write_text(rtl)
+    (d / item.path).write_bytes(rtl.encode("utf-8"))
     dump(d / "candidate.json", item.model_dump())
     return item
 

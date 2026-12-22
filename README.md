@@ -394,3 +394,9 @@ job requires private credentials or model weights.
 Original project code is available under the [MIT license](LICENSE).
 EDA tools, third-party benchmark data, model assets and technology libraries
 remain subject to their respective upstream terms.
+
+## Checking evidence on Windows
+
+Run `python -m pytest -q tests/test_evidence.py` in the development environment. This registers the counter example, verifies the sealed evidence, then changes the design and checks that verification fails. Candidate IDs cover the exact UTF-8 bytes written to disk. Editors that convert line endings after registration will invalidate the evidence.
+
+Hosts without Unix user identification report the CAD environment as unconfigured. Missing system memory information appears as null. Use the supported Linux environment for sandboxed tool runs.

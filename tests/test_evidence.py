@@ -23,3 +23,14 @@ def test_corruption(tmp_path):
     (tmp_path / item.id / item.path).write_text("changed")
     with pytest.raises(ValueError):
         verify(tmp_path)
+
+
+def test_discovery_without_posix_probes(monkeypatch):
+    from siliconproof import doctor
+
+    monkeypatch.delattr(doctor.os, "getuid", raising=False)
+    monkeypatch.delattr(doctor.os, "sysconf", raising=False)
+    monkeypatch.setattr(doctor, "version", lambda tool: None)
+    info = doctor.discover()
+    assert info["configured"] is False
+    assert info["ram_bytes"] is None
