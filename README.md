@@ -404,3 +404,5 @@ Hosts without Unix user identification report the CAD environment as unconfigure
 ## Separating evidence checks from EDA
 
 The Linux workflow separates Python branch coverage from the sandboxed EDA job. For a local integrity check, run `python -m pytest -q tests/test_evidence.py`. Both tests passed on Windows. A successful integrity check alone cannot certify an RTL implementation.
+
+See the [24-example physical campaign](docs/PHYSICAL_CAMPAIGN.md) for route metrics, timeouts, unsupported examples and reproduction commands.

@@ -123,8 +123,9 @@ set_output_delay 0.5 -clock sys [all_outputs]
     status = outcome(runner.run(d, ["yosys", "-s", "map.ys"]))
     if status == "PASS":
         status = outcome(runner.run(d, ["openroad", "flow.tcl"]))
-        log = (d / "openroad.stdout").read_text(errors="replace")
         if status == "PASS":
+            output = d / "openroad.stdout"
+            log = output.read_text(errors="replace") if output.is_file() else ""
             meta.update(parse(log))
             drc = re.findall(r"Number of violations = (\d+)", log)
             meta["router_violations"] = int(drc[-1]) if drc else None

@@ -213,3 +213,7 @@
 **Research review and unnecessary complexity** — The bundled bwrap executable was a failing stub. Tested the system binary first and checked the sandbox startup. No dashboard dependency.
 
 **Requirements review and next decision** — Proceed. Release the documented scope. Next research step is repeated fresh model comparisons on previously unseen contracts.
+
+## Physical evidence review
+
+[Campaign results](PHYSICAL_CAMPAIGN.md) retain both time budgets. A missing OpenROAD stdout file no longer hides timeouts or turns an absent log into an exception. Six regression cases exercise this distinction using synthetic outputs. The separate real sandbox run covered the approved references.
